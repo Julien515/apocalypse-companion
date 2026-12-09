@@ -1,22 +1,21 @@
-# Apocalypse Companion — prototype web mobile 0.2
+# Apocalypse Companion — import complet des PDF
 
-Version PWA conçue pour Safari sur iPhone. Après hébergement HTTPS, ouvrir l'adresse dans Safari puis Partager > Sur l'écran d'accueil.
+Application web progressive (PWA) utilisable depuis Safari sur iPhone et ajoutable à l’écran d’accueil.
 
-## Fonctions présentes
-- Navigation Accueil / Armées / Bibliothèque / Bataille.
-- Création et sauvegarde locale d'armées (nom et faction).
-- Notes de règles/caractéristiques personnalisées.
-- Suivi du tour et cases de validation des quatre phases.
-- Notes de bataille enregistrées localement.
-- Manifeste PWA, icônes et cache hors ligne.
+## Contenu de cette version
+- 40 PDF distincts fournis, doublons exclus.
+- 920 fiches détectées et extraites avec leur transcription de page source intégrale.
+- Profils de caractéristiques indexés pour la recherche ; les fiches manuelles déjà détaillées restent prioritaires.
+- Recherche par unité, mot-clé et faction ; ajout d’unités aux armées ; suivi de bataille et notes locales.
 
-## Limites
-Ceci est une maquette fonctionnelle, pas une application complète. Les fiches PDF fournies ne sont pas encore importées ni vérifiées; les règles officielles détaillées ne sont pas encodées. Les données sont stockées dans le navigateur de l'appareil.
+**Important :** l’extraction des 920 fiches ne signifie pas que chaque arme, option et aptitude a été convertie en champs structurés. Pour ces fiches, le texte intégral de la page PDF est conservé dans « Transcription intégrale de la fiche PDF » afin de permettre la vérification. Vérifiez la fiche source avant utilisation en partie.
 
-## Mise en ligne
-Héberger le contenu de ce dossier sur un hébergement statique HTTPS. Une fois l'URL disponible, l'ouvrir dans Safari et choisir Partager > Sur l'écran d'accueil.
+## Mise à jour GitHub Pages depuis iPhone
+1. Décompresser ce ZIP dans l’app Fichiers.
+2. Ouvrir le dépôt GitHub `Julien515/apocalypse-companion` dans Safari.
+3. Choisir **Add file** puis **Upload files**.
+4. Sélectionner les fichiers et le dossier `apocalypse-companion` décompressé, et téléverser les fichiers à la racine du dépôt (pas le dossier parent).
+5. Valider avec **Commit changes**. GitHub Pages republiera automatiquement le site.
+6. Dans Safari, recharger le site. Si l’ancienne version reste affichée, fermer l’onglet puis rouvrir le site.
 
-
-## Version 0.4 — catalogue initial
-
-Ajout d’un catalogue consultable et filtrable contenant quatre fiches Dark Angels transcrites depuis les pages 2 à 5 du PDF fourni. Ajout des unités aux armées et affichage du total de rangs de puissance. Les autres fiches restent à indexer et vérifier.
+Site : https://julien515.github.io/apocalypse-companion/
