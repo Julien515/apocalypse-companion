@@ -1,0 +1,13 @@
+export type RuleOrigin = 'book' | 'datasheet' | 'house' | 'custom';
+export type UnitCategory = 'light' | 'heavy' | 'super-heavy' | 'aircraft' | 'building' | 'unknown';
+export type Characteristic = { key: string; label: string; value: string | number; unit?: string };
+export type WeaponProfile = { id: string; name: string; type?: string; range?: string; attacks?: string; pap?: string; pac?: string; abilities: string[]; sourcePage?: number };
+export type RuleEntry = { id: string; name: string; description: string; origin: RuleOrigin; verified: boolean; source?: string; page?: number };
+export type UnitProfile = { id: string; name: string; factionId: string; category: UnitCategory; powerRating?: number; modelCount?: string; characteristics: Characteristic[]; weapons: WeaponProfile[]; abilities: RuleEntry[]; keywords: string[]; sourceFile?: string; sourcePage?: number; verified: boolean };
+export type Faction = { id: string; name: string; sourceCount: number; status: 'available' | 'to-index' | 'custom' };
+export type ArmyUnit = { id: string; profileId: string; count: number; notes?: string };
+export type Army = { id: string; name: string; factionIds: string[]; units: ArmyUnit[]; createdAt: string };
+export type BattlePhase = 'preparation' | 'initiative' | 'orders' | 'action' | 'damage' | 'end';
+export type BattlePlayer = { id: string; name: string; teamId: string; armyIds: string[] };
+export type BattleTeam = { id: string; name: string; playerIds: string[] };
+export type Battle = { id: string; name: string; turn: number; phase: BattlePhase; teams: BattleTeam[]; players: BattlePlayer[]; startedAt?: string };
