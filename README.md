@@ -17,6 +17,6 @@ Ceci est une maquette fonctionnelle, pas une application complète. Les fiches P
 Héberger le contenu de ce dossier sur un hébergement statique HTTPS. Une fois l'URL disponible, l'ouvrir dans Safari et choisir Partager > Sur l'écran d'accueil.
 
 
-## Version 0.3 — catalogue initial
+## Version 0.4 — catalogue initial
 
 Ajout d’un catalogue consultable et filtrable contenant quatre fiches Dark Angels transcrites depuis les pages 2 à 5 du PDF fourni. Ajout des unités aux armées et affichage du total de rangs de puissance. Les autres fiches restent à indexer et vérifier.

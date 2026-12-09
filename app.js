@@ -10,6 +10,1335 @@ const units=[
 {id:'da-sammael-corvex',name:'Sammael sur Corvex',faction:'Dark Angels',power:8,profile:{M:'14”',CC:'2+',CT:'2+',A:'1',PV:'2',Cd:'7',Sv:'5+'},weapons:[{name:'Canon à Plasma',type:'Lourde',range:'36”',attacks:'1',pap:'7+',pac:'7+',abilities:'Surcharge'},{name:'L’Épée du Corbeau',type:'Mêlée',range:'Mêlée',attacks:'Util.',pap:'7+',pac:'8+',abilities:'—'}],abilities:['Rites de Bataille','Grand Maître de la Ravenwing','Cercle Intérieur'],factionKeywords:['Imperium','Adeptus Astartes','Dark Angels','Ravenwing'],keywords:['Léger','Motard','Personnage','Grand Master','Vol','Sammael'],source:'FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 4'},
 {id:'da-sammael-sableclaw',name:'Sammael dans Sableclaw',faction:'Dark Angels',power:13,profile:{M:'16”',CC:'2+',CT:'2+',A:'1',PV:'2',Cd:'7',Sv:'5+'},weapons:[{name:'Canon d’Assaut Jumelé',type:'Lourde',range:'24”',attacks:'4',pap:'6+',pac:'8+',abilities:'—'},{name:'Bolter Lourd Jumelé',type:'Lourde',range:'36”',attacks:'2',pap:'7+',pac:'9+',abilities:'—'},{name:'L’Épée du Corbeau',type:'Mêlée',range:'Mêlée',attacks:'Util.',pap:'7+',pac:'8+',abilities:'—'}],abilities:['Rites de Bataille','Grand Maître de la Ravenwing','Cercle Intérieur'],factionKeywords:['Imperium','Adeptus Astartes','Dark Angels','Ravenwing'],keywords:['Lourd','Véhicule','Personnage','Grand Master','Land Speeder','Vol','Sammael'],source:'FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 5'}
 ];
+
+// Lot 2 : fiches Dark Angels, pages 32 à 50. Profils et rangs transcrits; détails d’armes/options à vérifier avant validation complète.
+const batchDarkAngels = [
+  {
+    "id": "da-chapter-ancient",
+    "name": "Chapter Ancient",
+    "faction": "Dark Angels",
+    "power": 5,
+    "profile": {
+      "M": "6”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1",
+      "PV": "1",
+      "Cd": "7",
+      "Sv": "6+"
+    },
+    "weapons": [
+      {
+        "name": "Armes de Corps à Corps",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Bannière Chapitrale"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Personnage",
+      "Ancient",
+      "Chapter Ancient"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 32",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-deathwing-ancient",
+    "name": "Deathwing Ancient",
+    "faction": "Dark Angels",
+    "power": 5,
+    "profile": {
+      "M": "5”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1",
+      "PV": "1",
+      "Cd": "6",
+      "Sv": "4+"
+    },
+    "weapons": [
+      {
+        "name": "Arme Énergétique de Terminator",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Frappe en Profondeur",
+      "Bannière de la Compagnie Deathwing",
+      "Cercle Intérieur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels",
+      "Deathwing"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Personnage",
+      "Ancient",
+      "Terminator"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 33",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-deathwing-apothecary",
+    "name": "Deathwing Apothecary",
+    "faction": "Dark Angels",
+    "power": 5,
+    "profile": {
+      "M": "5”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1",
+      "PV": "1",
+      "Cd": "6",
+      "Sv": "4+"
+    },
+    "weapons": [
+      {
+        "name": "Reductor",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Frappe en Profondeur",
+      "Narthecium",
+      "Cercle Intérieur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels",
+      "Deathwing"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Personnage",
+      "Terminator",
+      "Apothecary"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 34",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-deathwing-champion",
+    "name": "Deathwing Champion",
+    "faction": "Dark Angels",
+    "power": 5,
+    "profile": {
+      "M": "5”",
+      "CC": "2+",
+      "CT": "3+",
+      "A": "1",
+      "PV": "1",
+      "Cd": "6",
+      "Sv": "4+"
+    },
+    "weapons": [
+      {
+        "name": "Hallebarde de Caliban",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Frappe en Profondeur",
+      "L’Honneur ou la Mort",
+      "Cercle Intérieur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels",
+      "Deathwing"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Personnage",
+      "Terminator",
+      "Deathwing Champion"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 35",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-deathwing-terminator-squad",
+    "name": "Deathwing Terminator Squad",
+    "faction": "Dark Angels",
+    "power": 11,
+    "profile": {
+      "M": "5”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1 / 2",
+      "PV": "2 / 4",
+      "Cd": "7",
+      "Sv": "4+"
+    },
+    "weapons": [
+      {
+        "name": "Bolters Storm",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Armes Énergétiques Deathwing",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Canon d’Assaut",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-missiles Cyclone",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-flammes Lourd",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Autocanon Reaper",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Canon à Plasma",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Frappe en Profondeur",
+      "Cercle Intérieur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels",
+      "Deathwing"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Terminator",
+      "Terminator Squad"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 36",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-deathwing-knights",
+    "name": "Deathwing Knights",
+    "faction": "Dark Angels",
+    "power": 12,
+    "profile": {
+      "M": "5”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1 / 2",
+      "PV": "2 / 4",
+      "Cd": "7",
+      "Sv": "3+"
+    },
+    "weapons": [
+      {
+        "name": "Armes de Deathwing Knight",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Frappe en Profondeur",
+      "Cercle Intérieur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels",
+      "Deathwing"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Terminator",
+      "Deathwing Knights"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 37",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-dreadnought",
+    "name": "Dreadnought",
+    "faction": "Dark Angels",
+    "power": 7,
+    "profile": {
+      "M": "6”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "2",
+      "PV": "2",
+      "Cd": "6",
+      "Sv": "6+"
+    },
+    "weapons": [
+      {
+        "name": "Canon d’Assaut",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-flammes Lourd",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Canon à Plasma Lourd",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-missiles",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Multi-fuseur",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Autocanon Jumelé",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Bolter Lourd Jumelé",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-flammes Lourd Jumelé",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Canon Laser Jumelé",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Bolter Storm",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Pieds Blindés",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Arme de Mêlée de Dreadnought",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Lourd",
+      "Véhicule",
+      "Dreadnought"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 38",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-venerable-dreadnought",
+    "name": "Venerable Dreadnought",
+    "faction": "Dark Angels",
+    "power": 8,
+    "profile": {
+      "M": "6”",
+      "CC": "2+",
+      "CT": "2+",
+      "A": "2",
+      "PV": "2",
+      "Cd": "6",
+      "Sv": "6+"
+    },
+    "weapons": [
+      {
+        "name": "Canon d’Assaut",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-flammes Lourd",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Canon à Plasma Lourd",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-missiles",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Multi-fuseur",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Autocanon Jumelé",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Bolter Lourd Jumelé",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-flammes Lourd Jumelé",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Canon Laser Jumelé",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Bolter Storm",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Pieds Blindés",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Arme de Mêlée de Dreadnought",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Ignore les Dégâts (6+)"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Lourd",
+      "Véhicule",
+      "Dreadnought",
+      "Venerable Dreadnought"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 39",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-contemptor-dreadnought",
+    "name": "Contemptor Dreadnought",
+    "faction": "Dark Angels",
+    "power": 8,
+    "profile": {
+      "M": "9”",
+      "CC": "2+",
+      "CT": "2+",
+      "A": "2",
+      "PV": "2",
+      "Cd": "6",
+      "Sv": "5+"
+    },
+    "weapons": [
+      {
+        "name": "Canon d’Assaut Modèle Kheres",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Multi-fuseur",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Combi-Bolter",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Arme de Mêlée de Dreadnought",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Lourd",
+      "Véhicule",
+      "Dreadnought",
+      "Contemptor Dreadnought"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 40",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-redemptor-dreadnought",
+    "name": "Redemptor Dreadnought",
+    "faction": "Dark Angels",
+    "power": 10,
+    "profile": {
+      "M": "8”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "2",
+      "PV": "3",
+      "Cd": "6",
+      "Sv": "6+"
+    },
+    "weapons": [
+      {
+        "name": "Lance-flammes Lourd",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Canon Gatling Onslaught Lourd",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Nacelle Lance-roquettes Icarus",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Macro-incinérateur à Plasma",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Canon Gatling Onslaught",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Système d’Armes Défensives",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Poing de Redemptor",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Lourd",
+      "Véhicule",
+      "Dreadnought",
+      "Redemptor Dreadnought"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 41",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-ravenwing-ancient",
+    "name": "Ravenwing Ancient",
+    "faction": "Dark Angels",
+    "power": 6,
+    "profile": {
+      "M": "14”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1",
+      "PV": "1",
+      "Cd": "6",
+      "Sv": "5+"
+    },
+    "weapons": [
+      {
+        "name": "Serre à Plasma",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-grenades Ravenwing",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Armes de Corps à Corps",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Bannière de la Ravenwing",
+      "Cercle Intérieur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels",
+      "Ravenwing"
+    ],
+    "keywords": [
+      "Léger",
+      "Motard",
+      "Personnage",
+      "Ancient"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 42",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-ravenwing-apothecary",
+    "name": "Ravenwing Apothecary",
+    "faction": "Dark Angels",
+    "power": 6,
+    "profile": {
+      "M": "14”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1",
+      "PV": "1",
+      "Cd": "6",
+      "Sv": "5+"
+    },
+    "weapons": [
+      {
+        "name": "Serre à Plasma",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-grenades Ravenwing",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Armes de Corps à Corps",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Narthecium",
+      "Cercle Intérieur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels",
+      "Ravenwing"
+    ],
+    "keywords": [
+      "Léger",
+      "Motard",
+      "Personnage",
+      "Apothecary"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 43",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-ravenwing-champion",
+    "name": "Ravenwing Champion",
+    "faction": "Dark Angels",
+    "power": 6,
+    "profile": {
+      "M": "14”",
+      "CC": "2+",
+      "CT": "3+",
+      "A": "1",
+      "PV": "1",
+      "Cd": "6",
+      "Sv": "5+"
+    },
+    "weapons": [
+      {
+        "name": "Lance-grenades Ravenwing",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Serre à Plasma",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lame Relique",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "L’Honneur ou la Mort",
+      "Cercle Intérieur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels",
+      "Ravenwing"
+    ],
+    "keywords": [
+      "Léger",
+      "Motard",
+      "Personnage",
+      "Ravenwing Champion"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 44",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-aggressor-squad",
+    "name": "Aggressor Squad",
+    "faction": "Dark Angels",
+    "power": 8,
+    "profile": {
+      "M": "5”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1 / 2",
+      "PV": "2 / 4",
+      "Cd": "6",
+      "Sv": "5+"
+    },
+    "weapons": [
+      {
+        "name": "Gantelets Boltstorm Automatiques",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Gantelets Flamestorm",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lance-grenades Fragstorm",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Gantelets d’Aggressor",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Primaris",
+      "Mk X Gravis",
+      "Aggressor Squad"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 45",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-servitors",
+    "name": "Servitors",
+    "faction": "Dark Angels",
+    "power": 2,
+    "profile": {
+      "M": "5”",
+      "CC": "5+",
+      "CT": "5+",
+      "A": "1",
+      "PV": "1",
+      "Cd": "4",
+      "Sv": "8+"
+    },
+    "weapons": [
+      {
+        "name": "Servobras",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Bolter Lourd",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Multi-fuseur",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Canon à Plasma",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Blocage Mental"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Servitors"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 46",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-reiver-squad",
+    "name": "Reiver Squad",
+    "faction": "Dark Angels",
+    "power": 6,
+    "profile": {
+      "M": "6”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1 / 2",
+      "PV": "2 / 4",
+      "Cd": "6",
+      "Sv": "6+"
+    },
+    "weapons": [
+      {
+        "name": "Carabines Bolters",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Pistolets Bolters Lourds",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Lames de Reiver",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Armes de Corps à Corps",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Troupes de Terreur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Primaris",
+      "Phobos",
+      "Reiver Squad"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 47",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-scout-bike-squad",
+    "name": "Scout Bike Squad",
+    "faction": "Dark Angels",
+    "power": 7,
+    "profile": {
+      "M": "16”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1 / 2 / 3",
+      "PV": "1 / 2 / 3",
+      "Cd": "6",
+      "Sv": "7+"
+    },
+    "weapons": [
+      {
+        "name": "Bolters Jumelés",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Armes de Corps à Corps",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Léger",
+      "Motard",
+      "Scout Bike Squad"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 48",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-assault-squad",
+    "name": "Assault Squad",
+    "faction": "Dark Angels",
+    "power": 3,
+    "profile": {
+      "M": "6”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1 / 2",
+      "PV": "1 / 2",
+      "Cd": "6",
+      "Sv": "6+"
+    },
+    "weapons": [
+      {
+        "name": "Pistolets Bolters",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Épées Tronçonneuses",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Eviscerator",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Assault Squad"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 49",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  },
+  {
+    "id": "da-inceptor-squad",
+    "name": "Inceptor Squad",
+    "faction": "Dark Angels",
+    "power": 11,
+    "profile": {
+      "M": "10”",
+      "CC": "3+",
+      "CT": "3+",
+      "A": "1 / 2",
+      "PV": "2 / 4",
+      "Cd": "6",
+      "Sv": "5+"
+    },
+    "weapons": [
+      {
+        "name": "Bolters d’Assaut",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Exterminateurs à Plasma",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      },
+      {
+        "name": "Armes de Corps à Corps",
+        "type": "À vérifier sur fiche",
+        "range": "—",
+        "attacks": "—",
+        "pap": "—",
+        "pac": "—",
+        "abilities": "—"
+      }
+    ],
+    "abilities": [
+      "Frappe en Profondeur"
+    ],
+    "factionKeywords": [
+      "Imperium",
+      "Adeptus Astartes",
+      "Dark Angels"
+    ],
+    "keywords": [
+      "Léger",
+      "Infanterie",
+      "Vol",
+      "Réacteur Dorsal",
+      "Primaris",
+      "Mk X Gravis",
+      "Inceptor Squad"
+    ],
+    "source": "FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 50",
+    "dataStatus": "profil transcrit; détails d’armes/options à compléter"
+  }
+];
+units.push(...batchDarkAngels);
+
 let armies=get('ac_armies',[]),rules=get('ac_rules',[]),turn=get('ac_turn',1),done=get('ac_done',[]),notes=get('ac_notes','');
 armies=armies.map((a,i)=>({...a,id:a.id||`army-${i}-${Date.now()}`,units:Array.isArray(a.units)?a.units:[]}));put('ac_armies',armies);
 const phases=[['Initiative','Déterminer l’initiative du tour'],['Ordres','Donner les ordres aux détachements'],['Action','Résoudre les actions des unités'],['Dégâts','Résoudre les dégâts et leurs effets']];
