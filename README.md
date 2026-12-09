@@ -1,21 +1,38 @@
-# Apocalypse Companion — import complet des PDF
+# Apocalypse Companion — mise à jour détachements et ordres
 
-Application web progressive (PWA) utilisable depuis Safari sur iPhone et ajoutable à l’écran d’accueil.
+Application web progressive (PWA) en français, utilisable sur iPhone via Safari et installable sur l'écran d'accueil.
 
-## Contenu de cette version
-- 40 PDF distincts fournis, doublons exclus.
-- 920 fiches détectées et extraites avec leur transcription de page source intégrale.
-- Profils de caractéristiques indexés pour la recherche ; les fiches manuelles déjà détaillées restent prioritaires.
-- Recherche par unité, mot-clé et faction ; ajout d’unités aux armées ; suivi de bataille et notes locales.
+## Nouveautés de cette version
 
-**Important :** l’extraction des 920 fiches ne signifie pas que chaque arme, option et aptitude a été convertie en champs structurés. Pour ces fiches, le texte intégral de la page PDF est conservé dans « Transcription intégrale de la fiche PDF » afin de permettre la vérification. Vérifiez la fiche source avant utilisation en partie.
+- Hiérarchie de construction : **Armée → Détachements → Unités**.
+- Choix manuel du type de détachement par le joueur.
+- Détachements de base : Bataillon, Fer de Lance et Éclaireurs.
+- Détachements spéciaux : Avant-garde, Patrouille, Escadrille, Super-lourd, État-major suprême, Réseau de fortifications, Auxiliaire super-lourd et Ad Hoc.
+- Contrôles de composition minimum/maximum, limites d'exemplaires et rattachement des détachements spéciaux à un détachement de base.
+- Aptitudes de faction issues des pages 52–53 transmises, affichées sur les détachements lorsque la faction est reconnue.
+- Ordres par détachement et par tour : Avance, Assaut et Tir Ajusté.
+- Restrictions d'ordre connues : Escadrille = Avance ; Réseau de fortifications = Tir Ajusté.
+- Historique des ordres, phases de tour et notes de bataille.
+- Calcul de la puissance par détachement et par armée.
+- Export et import JSON des armées, détachements, unités, notes et historique des ordres.
 
-## Mise à jour GitHub Pages depuis iPhone
-1. Décompresser ce ZIP dans l’app Fichiers.
-2. Ouvrir le dépôt GitHub `Julien515/apocalypse-companion` dans Safari.
-3. Choisir **Add file** puis **Upload files**.
-4. Sélectionner les fichiers et le dossier `apocalypse-companion` décompressé, et téléverser les fichiers à la racine du dépôt (pas le dossier parent).
-5. Valider avec **Commit changes**. GitHub Pages republiera automatiquement le site.
-6. Dans Safari, recharger le site. Si l’ancienne version reste affichée, fermer l’onglet puis rouvrir le site.
+## Installation sur GitHub Pages
+
+1. Décompresser l'archive.
+2. Ouvrir le dépôt GitHub `Julien515/apocalypse-companion`.
+3. Remplacer les fichiers à la racine par ceux de cette archive (`index.html`, `style.css`, `app.js`, `sw.js`, `README.md`).
+4. **Conserver `catalogue-pdf.js`, `manifest.webmanifest`, `icon-192.png` et `icon-512.png`** : ils sont inclus dans l'archive pour faciliter un remplacement complet et préserver le catalogue.
+5. Commit les changements. GitHub Pages republiera le site.
+6. Sur iPhone, fermer l'ancien onglet Safari puis rouvrir le site pour charger le nouveau cache PWA.
 
 Site : https://julien515.github.io/apocalypse-companion/
+
+## Données et limites à connaître
+
+- Les anciennes unités enregistrées dans une armée sont conservées et migrées dans la rubrique « unités non affectées ». Il faut les affecter à un détachement et vérifier leur rôle tactique.
+- Le rôle tactique des fiches du catalogue n'est pas encore structuré de façon fiable pour les 920 entrées. Lors de l'ajout, le joueur doit choisir le rôle selon sa fiche de référence. « À définir » ne satisfait aucun choix obligatoire.
+- Les règles de détachement sont transcrites depuis les photographies fournies. Certaines règles détaillées (notamment les transports assignés, les Maîtres de Guerre, les ordres complets et les interactions spéciales) nécessitent encore les pages de référence correspondantes avant automatisation.
+- Les aptitudes de faction sont affichées comme aide de jeu. L'application ne résout pas automatiquement les effets de jeu ni les jets de dés.
+- Les données sont stockées dans `localStorage` sur l'appareil. Effacer les données du site ou changer de navigateur peut les supprimer : effectuer une sauvegarde du navigateur avant une mise à jour majeure.
+
+Projet indépendant, non officiel. Warhammer 40,000 et ses éléments associés appartiennent à leurs ayants droit.
