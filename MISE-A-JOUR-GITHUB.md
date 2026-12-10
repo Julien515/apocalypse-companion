@@ -58,3 +58,12 @@ Import des fiches Harlequins, Heretic Astartes, Imperial Knights, Legiones Daemo
 ## Version 17 — attribution tactique du catalogue
 
 Les rôles déjà vérifiés à partir des symboles officiels sont conservés. Les autres unités reçoivent une proposition tactique fondée sur les mots-clés, le nom et les éléments descriptifs de la fiche (personnage, transport, aéronef, fortification, unité lourde, cavalerie, unité de ligne). Les propositions restent explicitement non vérifiées et leur justification/confiance est stockée pour permettre une validation visuelle ultérieure.
+
+
+## Version 34 — assistants de résolution des règles
+- Ajout d'un assistant de phase de Dégâts : saisie des sauvegardes ratées, jet de Moral, total des dégâts, destruction et dégâts critiques.
+- Ajout d'un suivi de score pour la mission Assaut apocalyptique, avec contrôle des objectifs et score cumulé.
+- Ajout d'un contrôle simple de capacité des Transports.
+- Ajout de rappels intégrés pour le Tir, le Combat, le Terrain Défendable et les Transports.
+- Les saisies de ces modules sont conservées localement sur l'appareil.
+- Les jets de dés restent effectués par les joueurs ; l'outil calcule uniquement les conséquences des résultats saisis.

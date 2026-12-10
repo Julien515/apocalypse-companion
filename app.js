@@ -1609,3 +1609,40 @@ try{renderAll()}catch(err){console.error('Erreur initialisation armées/bataille
 try{renderRules()}catch(err){console.error('Erreur règles sauvegardées:',err);const list=$('#ruleList');if(list)list.innerHTML='<p class="notice">Les notes sauvegardées sont illisibles. La bibliothèque reste disponible.</p>'}
 try{renderBattle()}catch(err){console.error('Erreur initialisation bataille:',err)}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+
+
+/* V34 — assistants de résolution fondés sur les pages de règles fournies. */
+(()=>{
+ const $r=id=>document.getElementById(id), num=id=>Math.max(0,Number($r(id)?.value||0));
+ const key='ac_rules_toolkit_v1';
+ const fields=['rtUnit','rtWounds','rtCommand','rtExplosions','rtDamageBefore','rtFailedSaves','rtMorale','rtAtkObj','rtDefObj','rtAtkScore','rtDefScore','rtMissionTurn','rtTransport','rtCapacity','rtEmbarked','rtPassengers'];
+ const saved=(()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}})();
+ fields.forEach(id=>{if($r(id)&&saved[id]!==undefined)$r(id).value=saved[id]});
+ const persist=()=>{const o={};fields.forEach(id=>{if($r(id))o[id]=$r(id).value});try{localStorage.setItem(key,JSON.stringify(o))}catch{}};
+ fields.forEach(id=>$r(id)?.addEventListener('change',persist));
+ $r('rtResolveDamage')?.addEventListener('click',()=>{
+   const hp=Math.max(1,num('rtWounds')), cmd=Math.max(1,num('rtCommand')), exp=num('rtExplosions');
+   const failed=num('rtFailedSaves'), before=num('rtDamageBefore'), morale=Number($r('rtMorale').value);
+   if(!Number.isInteger(morale)||morale<1||morale>6){$r('rtDamageResult').textContent='Le jet de Moral doit être compris entre 1 et 6.';return}
+   const moraleTotal=morale+exp, moraleFailed=moraleTotal<=cmd, added=failed+(moraleFailed?1:0), total=before+added;
+   const destroyed=total>=hp, critical=!destroyed&&total*2>=hp;
+   $r('rtDamageResult').innerHTML=`<b>${destroyed?'Unité détruite':critical?'Dégâts critiques':'Unité survivante'}</b><br>Test de Moral : ${morale} + ${exp} = ${moraleTotal} contre Commandement ${cmd} — ${moraleFailed?'échec : +1 Dégât':'réussi'}.<br>Dégâts de cette résolution : ${added} (${failed} sauvegarde(s) ratée(s)${moraleFailed?' + 1 Moral':''}).<br>Total : ${total}/${hp} PV.${critical?'<br>Dégâts critiques : divisez par 2 la caractéristique Attaques et −1 aux jets de touche des armes Lourdes.':''}${destroyed?'<br>Retirez l’unité et ses pions du champ de bataille. Si toutes les unités d’un Détachement sont détruites, le Détachement est détruit.':''}`;
+   persist();
+ });
+ $r('rtScoreMission')?.addEventListener('click',()=>{
+   let a=num('rtAtkObj'),d=num('rtDefObj'),as=num('rtAtkScore'),ds=num('rtDefScore'),turn=Math.min(5,Math.max(1,num('rtMissionTurn')));
+   let addA=0,addD=0,why='';
+   if(a>d){addA=1;why='L’Attaquant contrôle le plus d’objectifs.'}
+   else if(d>a){addD=1;why='Le Défenseur contrôle le plus d’objectifs.'}
+   else {addD=1;why='Égalité : le Défenseur marque 1 point.'}
+   as+=addA;ds+=addD;
+   $r('rtAtkScore').value=as;$r('rtDefScore').value=ds;
+   $r('rtMissionResult').innerHTML=`Tour ${turn} : ${why}<br><b>Score cumulé — Attaquant ${as} · Défenseur ${ds}</b>${turn===5?'<br>Fin de durée prévue de la mission. Le joueur avec le plus de points gagne ; égalité : victoire du Défenseur.':''}`;
+   persist();
+ });
+ $r('rtCheckTransport')?.addEventListener('click',()=>{
+   const cap=num('rtCapacity'),emb=num('rtEmbarked'),pass=num('rtPassengers'),available=Math.max(0,cap-emb);
+   $r('rtTransportResult').textContent=pass<=available?`${pass} figurine(s) peuvent embarquer : capacité restante ${available}. Vérifiez aussi les types d’unités autorisés sur la fiche du transport.`:`Impossible : ${pass} figurine(s) demandées pour ${available} place(s) disponibles.`;
+   persist();
+ });
+})();
