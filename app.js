@@ -1515,12 +1515,16 @@ function setOrder(a,d,value){const key=`${turn}:${a.id}:${d.id}`;if(value)orderL
 let battleCasualties=get('ac_battle_casualties',[]);
 if(!Array.isArray(battleCasualties)) battleCasualties=[];
 function activeBattleUnits(a){return (a?.detachments||[]).flatMap(d=>(d.units||[]).map(u=>({...u,detachmentId:d.id,detachmentName:detName(d)}))).filter(u=>!battleCasualties.includes(String(u.instanceId)));}
-function ordersComplete(a){return !!a && (a.detachments||[]).every(d=>!!orderFor(a,d));}
+function activeDetachments(a){
+ const aliveIds=new Set(activeBattleUnits(a).map(u=>String(u.instanceId)));
+ return (a?.detachments||[]).filter(d=>(d.units||[]).some(u=>aliveIds.has(String(u.instanceId))));
+}
+function ordersComplete(a){return !!a && activeDetachments(a).every(d=>!!orderFor(a,d));}
 function phaseComplete(i,a){return i===1?ordersComplete(a):done.includes(i);}
 function battleRuleText(i){
  const texts=[
   ['Initiative','Déterminez quel joueur prend l’initiative selon les règles de votre partie, puis notez le résultat.'],
-  ['Ordres','Attribuez un ordre à chacun des détachements. La phase n’est considérée comme terminée que lorsque tous les détachements ont reçu un ordre.'],
+  ['Ordres','Attribuez un ordre à chaque détachement comportant encore au moins une unité active. Les détachements entièrement détruits sont exclus. La phase se valide automatiquement lorsque tous les détachements actifs ont reçu un ordre.'],
   ['Action','Résolvez les actions des unités encore présentes dans la partie. Utilisez le rappel des profils pour consulter les caractéristiques et aptitudes.'],
   ['Dégâts','Résolvez les dégâts et leurs effets. Retirez ici les profils détruits de la partie en cours ; cela ne supprime pas les unités de votre liste d’armée.']
  ];
@@ -1540,7 +1544,8 @@ function renderBattle(){
  $('#phases').innerHTML=phases.map(([name,desc],i)=>{
   const checked=phaseComplete(i,a);
   const disabled=i===1;
-  return `<label class="phase ${checked?'done':''} ${disabled?'phase-auto':''}"><input type="checkbox" data-phase="${i}" ${checked?'checked':''} ${disabled?'disabled':''}><span>${name}<small>${desc}${i===1?' · validation automatique selon les ordres attribués':''}</small></span></label>`;
+  const phaseLabel=`<label class="phase ${checked?'done':''} ${disabled?'phase-auto':''}"><input type="checkbox" data-phase="${i}" ${checked?'checked':''} ${disabled?'disabled':''}><span>${name}<small>${desc}${i===1?' · validation automatique selon les ordres attribués':''}</small></span></label>`;
+  return phaseLabel+(i===1?`<div class="battle-orders-inline"><p class="sub">Attribuez un ordre à chaque détachement encore actif. Un détachement entièrement détruit n’a plus besoin d’ordre.</p><div id="battleOrders" class="stack"></div></div>`:'');
  }).join('');
  $$('[data-phase]').forEach(c=>c.onchange=()=>{
   const n=+c.dataset.phase;if(n===1)return;
@@ -1548,7 +1553,8 @@ function renderBattle(){
   put('ac_done',done);renderBattle();
  });
  const orders=$('#battleOrders');
- if(orders)orders.innerHTML=a?.detachments.length?a.detachments.map(d=>{
+ const orderable=activeDetachments(a);
+ if(orders)orders.innerHTML=orderable.length?orderable.map(d=>{
   const type=detachmentTypes[d.type],current=orderFor(a,d);
   const opts=[['avance','Avance'],['assaut','Assaut'],['tir','Tir Ajusté']];
   return `<div class="item"><strong>${esc(detName(d))}</strong><small>${(d.units||[]).length} unité(s)</small><div class="orderchoices">${opts.map(([v,label])=>`<button class="${current===v?'primary':'secondary'}" data-order="${esc(d.id)}:${v}" ${type?.orderOnly&&type.orderOnly!==v?'disabled':''}>${label}</button>`).join('')}</div>${type?.orderOnly?`<small>Ordre imposé : ${orderLabel(type.orderOnly)}</small>`:''}<small>Ordre du tour ${turn} : <strong>${orderLabel(current)}</strong></small></div>`;
