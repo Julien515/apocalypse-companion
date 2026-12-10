@@ -82,3 +82,9 @@ Les rôles déjà vérifiés à partir des symboles officiels sont conservés. L
 - Génération des dés de sauvegarde à lancer (D12 pour chaque petit pion, D6 pour chaque grand pion).
 - Indication du test de Moral : 1D6 + nombre total de pions Explosion, comparé au Commandement.
 - Conservation locale des entrées et de leurs valeurs.
+
+
+## Version 37 — aptitudes communes
+- Ajout d'une section « Aptitudes communes » dans l'onglet Règles spéciales.
+- Intégration des aptitudes visibles sur la page 51 fournie : Antiaérien, Barrage, Brasier, Découvert, Destructeur, Discrétion, Feu Sorcier, Frappe en Profondeur, Ignore les Dégâts, Infiltrateurs, Objectif Sécurisé, Sniper, Supersonique, Surcharge, Tir Rapide, Troupes de Terreur et Usage Unique.
+- Ajout d'un champ de recherche filtrant les aptitudes par nom ou par contenu.

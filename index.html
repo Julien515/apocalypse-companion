@@ -130,6 +130,66 @@
     </div>
   </section>
 
+
+  <section class="rule-module common-abilities" id="commonAbilities">
+    <h3>Aptitudes communes</h3>
+    <p class="small-note">Référence issue de la page 51 photographiée. Les aptitudes sont classées par ordre alphabétique. Leur effet s’applique lorsqu’il est indiqué sur la fiche technique ou le profil concerné.</p>
+    <input type="search" id="commonAbilitySearch" placeholder="Rechercher une aptitude…" aria-label="Rechercher une aptitude">
+    <div class="common-abilities-grid" id="commonAbilitiesList">
+      <article class="common-ability" data-ability="antiaerien">
+        <h4>Antiaérien</h4><p>Ajoutez 2 aux jets de touche pour les attaques effectuées avec cette arme qui ciblent une unité Aérodyne.</p>
+      </article>
+      <article class="common-ability" data-ability="barrage">
+        <h4>Barrage</h4><p>Les attaques effectuées avec cette arme peuvent cibler des unités qui ne sont pas visibles de l’unité qui tire.</p>
+      </article>
+      <article class="common-ability" data-ability="brasier">
+        <h4>Brasier</h4><p>Les attaques effectuées avec cette arme touchent automatiquement (ne faites pas de jet de touche).</p>
+      </article>
+      <article class="common-ability" data-ability="decouvert">
+        <h4>Découvert</h4><p>Les unités embarquées dans cette unité peuvent effectuer une action de Tir, en mesurant les distances et la visibilité depuis cette unité, sauf si elle est au contact socle à socle avec une unité ennemie. Tout modificateur négatif qui s’appliquerait à cette unité lorsqu’elle effectue une action de Tir s’applique aussi aux unités qui y sont embarquées lorsqu’elles effectuent une action de Tir.</p>
+      </article>
+      <article class="common-ability" data-ability="destructeur">
+        <h4>Destructeur</h4><p>Si un jet de blessure pour une attaque effectuée avec cette arme réussit, placez 2 pions Explosion à côté de l’unité ciblée au lieu de 1.</p>
+      </article>
+      <article class="common-ability" data-ability="discretion">
+        <h4>Discrétion</h4><p>Soustrayez 1 aux jets de touche pour les attaques effectuées avec les armes de tir qui ciblent cette unité.</p>
+      </article>
+      <article class="common-ability" data-ability="feu-sorcier">
+        <h4>Feu Sorcier</h4><p>Vous pouvez relancer les jets de blessure pour les attaques effectuées avec cette arme qui ciblent les unités dont la caractéristique Commandement est inférieure à celle de l’unité qui tire.</p>
+      </article>
+      <article class="common-ability" data-ability="frappe-profondeur">
+        <h4>Frappe en Profondeur</h4><p>Au déploiement, cette unité peut être placée en Réserves Tactiques au lieu d’être placée sur le champ de bataille. Lorsque cette unité arrive en tant que renforts, placez-la n’importe où sur le champ de bataille à plus de 9" de toute unité ennemie. Pas plus de la moitié du nombre total des unités de votre armée ne peut être placée en Réserves Tactiques, même si toutes les unités de votre armée ont cette aptitude.</p>
+      </article>
+      <article class="common-ability" data-ability="ignore-degats">
+        <h4>Ignore les Dégâts (X+)</h4><p>Chaque fois que vous ratez un jet de sauvegarde pour cette unité, jetez un D6. Si le résultat est égal ou supérieur au chiffre entre parenthèses, aucun pion Dégâts n’est placé près de cette unité. Par exemple, si l’unité a l’aptitude « Ignore les Dégâts (5+) », un jet de 5 ou plus est requis pour ne pas placer un pion Dégâts. Si une unité a plus d’une aptitude Ignore les Dégâts, elle ne peut en utiliser qu’une seule chaque fois que vous ratez un jet de sauvegarde pour elle.</p>
+      </article>
+      <article class="common-ability" data-ability="infiltrateurs">
+        <h4>Infiltrateurs</h4><p>Lorsque cette unité est placée sur le champ de bataille, elle peut l’être n’importe où entièrement à 24" ou moins de son Commandant de Détachement, y compris en dehors de sa zone de déploiement (elle ne peut pas être placée dans la zone de déploiement de l’adversaire du joueur en contrôle, ni à 9" ou moins d’une unité ennemie, et ne peut être placée en garnison dans un élément de Terrain Défendable que si ce dernier est entièrement à 24" ou moins de son Commandant de Détachement).</p><p>Ne placez à côté de cette unité un pion Hors Commandement que si, au début de la phase d’Ordres, elle est à plus de 24" de son Commandant de Détachement (ce pion est retiré si, à la fin d’une action de Mouvement, l’unité est à 24" ou moins de son Commandant de Détachement).</p><p>Si cette unité est en garnison d’un Terrain Défendable, les jets de sauvegarde non modifiés de 5+ obtenus pour cette unité réussissent automatiquement, quelle que soit sa caractéristique de Sauvegarde.</p>
+      </article>
+      <article class="common-ability" data-ability="objectif-securise">
+        <h4>Objectif Sécurisé</h4><p>Si une ou plusieurs unités de votre armée avec cette aptitude sont à 6" ou moins d’un pion Objectif, et qu’aucune unité ennemie avec cette aptitude ne se trouve à 6" ou moins du même pion Objectif, vous contrôlez ce pion Objectif.</p>
+      </article>
+      <article class="common-ability" data-ability="sniper">
+        <h4>Sniper</h4><p>Ajoutez 2 aux jets de touche pour les attaques effectuées avec cette arme ciblant les Personnages.</p>
+      </article>
+      <article class="common-ability" data-ability="supersonique">
+        <h4>Supersonique</h4><p>Soustrayez 1 aux jets de touche pour les attaques effectuées avec des armes de tir qui ciblent cette unité. Les jets de touche pour les attaques effectuées avec des armes de mêlée qui ciblent cette unité échouent automatiquement (ne faites pas de jet de touche), sauf si l’unité qui attaque peut Voler.</p>
+      </article>
+      <article class="common-ability" data-ability="surcharge">
+        <h4>Surcharge</h4><p>Avant qu’une unité attaque avec cette arme, elle peut la surcharger. Si elle le fait, alors jusqu’à la fin du tour, ajoutez 1 aux jets de blessure pour les attaques effectuées avec cette arme, mais pour chaque jet de touche non modifié de 1 obtenu pour une attaque avec cette arme, placez 1 pion Explosion à côté de l’unité qui tire.</p>
+      </article>
+      <article class="common-ability" data-ability="tir-rapide">
+        <h4>Tir Rapide</h4><p>Doublez la caractéristique d’Attaques de cette arme si la cible est à mi-distance de la portée maximale de cette arme.</p>
+      </article>
+      <article class="common-ability" data-ability="troupes-terreur">
+        <h4>Troupes de Terreur</h4><p>Soustrayez 1 à la caractéristique Commandement des unités tant qu’elles sont à 6" ou moins d’au moins une unité ennemie ayant cette aptitude.</p>
+      </article>
+      <article class="common-ability" data-ability="usage-unique">
+        <h4>Usage Unique</h4><p>Cette arme ne peut être utilisée pour effectuer des attaques qu’une fois par bataille.</p>
+      </article>
+    </div>
+  </section>
+
   <details class="rules-reference">
     <summary>Rappels des règles intégrées</summary>
     <div class="reference-columns">
@@ -140,4 +200,4 @@
     </div>
   </details>
 </div></section>
-</main><footer>APOCALYPSE COMPANION <span>·</span> Projet indépendant, non officiel</footer><script defer src="app.js?v=36"></script></body></html>
+</main><footer>APOCALYPSE COMPANION <span>·</span> Projet indépendant, non officiel</footer><script defer src="app.js?v=37"></script></body></html>

@@ -135,3 +135,15 @@
 .damage-instruction:last-child{border-bottom:0}
 .text-button{border:0;background:transparent;text-decoration:underline;cursor:pointer;color:var(--text)}
 @media(max-width:700px){.damage-roster{grid-template-columns:1fr}}
+
+
+/* V37 — bibliothèque des aptitudes communes */
+.common-abilities{margin-top:14px}
+.common-abilities>input[type="search"]{width:100%;max-width:460px;margin:8px 0 14px}
+.common-abilities-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.common-ability{border:1px solid var(--line,#ccc);border-radius:10px;padding:12px;min-width:0}
+.common-ability[hidden]{display:none}
+.common-ability h4{margin:0 0 7px}
+.common-ability p{margin:0 0 7px;line-height:1.5}
+.common-ability p:last-child{margin-bottom:0}
+@media(max-width:700px){.common-abilities-grid{grid-template-columns:1fr}}

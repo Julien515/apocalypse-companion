@@ -1706,3 +1706,17 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
  });
  render();instructions();
 })();
+
+
+/* V37 — recherche dans les aptitudes communes */
+(()=>{
+ const input=document.getElementById('commonAbilitySearch');
+ const list=document.getElementById('commonAbilitiesList');
+ if(!input||!list)return;
+ input.addEventListener('input',()=>{
+   const q=input.value.trim().toLocaleLowerCase('fr');
+   list.querySelectorAll('.common-ability').forEach(card=>{
+     card.hidden=!card.textContent.toLocaleLowerCase('fr').includes(q);
+   });
+ });
+})();
