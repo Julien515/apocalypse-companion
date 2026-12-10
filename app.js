@@ -1397,6 +1397,7 @@ if(typeof notes!=='string') notes=String(notes??'');
 
 let battleArmyId=get('ac_battle_army','');
 let orderLog=get('ac_order_log',{});
+let pendingOrderSelections={}; // Choix provisoire, non enregistré avant confirmation.
 const phases=[['Initiative','Déterminer l’initiative du tour'],['Ordres','Donner les ordres aux détachements'],['Action','Résoudre les actions des unités'],['Dégâts','Résoudre les dégâts et leurs effets']];
 const roleNames=['QG','Troupes','Élite','Attaque rapide','Soutien','Aéronef','Fortification','Seigneur des Batailles','Transport assigné'];
 const detachmentTypes={
@@ -1564,15 +1565,26 @@ function renderBattle(){
  const orders=$('#battleOrders');
  const orderable=activeDetachments(a);
  if(orders&&stageIndex===1)orders.innerHTML+=orderable.length?orderable.map(d=>{
-  const type=detachmentTypes[d.type],current=orderFor(a,d);
+  const type=detachmentTypes[d.type],current=orderFor(a,d),selectionKey=`${turn}:${a.id}:${d.id}`,pending=pendingOrderSelections[selectionKey]||'';
   const opts=[['avance','Avance'],['assaut','Assaut'],['tir','Tir Ajusté']];
-  const orderVisual={avance:{icon:'➜',hint:'Se déplacer et prendre position',className:'advance'},assaut:{icon:'⚔',hint:'Engager l’ennemi au combat',className:'assault'},tir:{icon:'◎',hint:'Privilégier les attaques à distance',className:'shoot'}};
-  return `<article class="order-card ${current?'has-order':''}"><div class="order-card-head"><div class="order-emblem">▦</div><div class="order-title"><strong>${esc(detName(d))}</strong><small>${(d.units||[]).length} unité(s) encore active(s)</small></div><span class="order-status ${current?'assigned':'pending'}">${current?'ORDRE ATTRIBUÉ':'À ATTRIBUER'}</span></div><div class="orderchoices">${opts.map(([v,label])=>{const visual=orderVisual[v];return `<button class="order-button ${visual.className} ${current===v?'selected':''}" data-order="${esc(d.id)}:${v}" ${type?.orderOnly&&type.orderOnly!==v?'disabled':''}><span class="order-icon">${visual.icon}</span><span class="order-button-label">${label}</span><small>${visual.hint}</small></button>`}).join('')}</div>${type?.orderOnly?`<div class="order-locked">🔒 Ordre imposé : <strong>${orderLabel(type.orderOnly)}</strong></div>`:''}<div class="order-current">${current?`<span>Ordre du tour ${turn}</span><strong>${orderLabel(current)}</strong>`:`<span>Choisissez un ordre pour ce détachement</span>`}</div></article>`;
- }).join(''):'<p class="notice">Aucun détachement dans cette armée.</p>';
+  // Les choix restent strictement ceux déjà présents dans l'application.
+  const orderVisual={avance:{hint:'Ordre officiel · consulter la règle de référence',className:'advance',art:'↗'},assaut:{hint:'Ordre officiel · consulter la règle de référence',className:'assault',art:'⚔'},tir:{hint:'Ordre officiel · consulter la règle de référence',className:'shoot',art:'◎'}};
+  return `<article class="order-card ${current?'has-order':''}"><div class="order-card-head"><div class="order-emblem">▦</div><div class="order-title"><strong>${esc(detName(d))}</strong><small>${activeBattleUnits(a).filter(u=>String(u.detachmentId)===String(d.id)).length} unité(s) encore active(s)</small></div><span class="order-status ${current?'assigned':'pending'}">${current?'ORDRE ATTRIBUÉ':'À ATTRIBUER'}</span></div><div class="orderchoices">${opts.map(([v,label])=>{const visual=orderVisual[v];return `<button type="button" class="order-button ${visual.className} ${pending===v?'selected':''}" data-order="${esc(d.id)}:${v}" ${type?.orderOnly&&type.orderOnly!==v?'disabled':''} aria-pressed="${pending===v?'true':'false'}"><span class="order-illustration ${visual.className}">${visual.art}</span><span class="order-button-label">${label}</span><small>${visual.hint}</small></button>`}).join('')}</div>${type?.orderOnly?`<div class="order-locked">🔒 Ordre imposé : <strong>${orderLabel(type.orderOnly)}</strong></div>`:''}<div class="order-current">${current?`<span>Ordre enregistré pour le tour ${turn}</span><strong>${orderLabel(current)}</strong>`:`<span>Aucun ordre confirmé pour ce tour</span>`}</div>${pending?`<div class="order-confirm-row"><span>Choix à confirmer : <strong>${orderLabel(pending)}</strong></span><button type="button" class="primary order-confirm" data-confirm-order="${esc(d.id)}">Confirmer l’ordre</button><button type="button" class="textbutton order-cancel" data-cancel-order="${esc(d.id)}">Annuler</button></div>`:''}</article>`;
+ }).join(''):'<p class="notice">Aucun détachement actif à qui attribuer un ordre.</p>';
  $$('[data-order]').forEach(b=>b.onclick=()=>{
   const [did,v]=b.dataset.order.split(':'),army=getArmy(battleArmyId),d=getDetachment(army,did);if(!army||!d)return;
   const allowed=detachmentTypes[d.type]?.orderOnly;if(allowed&&allowed!==v)return;
-  setOrder(army,d,v);renderBattle();
+  pendingOrderSelections[`${turn}:${army.id}:${d.id}`]=v;renderBattle();
+ });
+ $$('[data-confirm-order]').forEach(b=>b.onclick=()=>{
+  const army=getArmy(battleArmyId),d=getDetachment(army,b.dataset.confirmOrder);if(!army||!d)return;
+  const key=`${turn}:${army.id}:${d.id}`,value=pendingOrderSelections[key];if(!value)return;
+  const allowed=detachmentTypes[d.type]?.orderOnly;if(allowed&&allowed!==value)return;
+  setOrder(army,d,value);delete pendingOrderSelections[key];renderBattle();
+ });
+ $$('[data-cancel-order]').forEach(b=>b.onclick=()=>{
+  const army=getArmy(battleArmyId),d=getDetachment(army,b.dataset.cancelOrder);if(!army||!d)return;
+  delete pendingOrderSelections[`${turn}:${army.id}:${d.id}`];renderBattle();
  });
  const action=$('#battleActionProfiles');
  const fullBattleUnit=(u)=>{const source=units.find(x=>String(x.id)===String(u.id)&&(!u.faction||x.faction===u.faction));return source?{...source,...u,profile:source.profile||u.profile,weapons:source.weapons||[],abilities:source.abilities||[],keywords:source.keywords||u.keywords||[],factionKeywords:source.factionKeywords||u.factionKeywords||[],sourceText:source.sourceText||''}:u};

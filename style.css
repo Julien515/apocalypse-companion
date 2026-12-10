@@ -170,3 +170,17 @@
 .battle-reference-grid{order:3}.battle-dashboard .order-card{margin-top:12px}
 @media(max-width:850px){.battle-dashboard{grid-template-columns:1fr}.battle-progress-card{min-height:0}.battle-phase-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.battle-phase-step{padding-bottom:6px}.battle-secondary-grid,.battle-reference-grid{grid-template-columns:1fr}}
 @media(min-width:851px){.battle-rail{position:sticky;top:74px;align-self:stretch;min-height:calc(100vh - 110px)}.battle-progress-card{display:flex;flex-direction:column}.battle-phase-rail{flex:1}}
+
+
+/* V56 — cartes d'ordres illustrées et confirmation explicite */
+.orderchoices .order-button{min-height:142px;gap:7px;padding:10px 7px}
+.order-illustration{width:58px;height:52px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);font-size:30px;font-weight:900;background:linear-gradient(145deg,var(--panel2),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.order-illustration.advance{color:#d8b66e;background:linear-gradient(145deg,rgba(196,154,72,.24),var(--panel2))}
+.order-illustration.assault{color:#d98a78;background:linear-gradient(145deg,rgba(189,107,86,.24),var(--panel2))}
+.order-illustration.shoot{color:#83b4d7;background:linear-gradient(145deg,rgba(103,153,189,.24),var(--panel2))}
+.orderchoices .order-button.selected{outline:2px solid var(--gold);outline-offset:1px;transform:translateY(-2px)}
+.order-confirm-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:11px}
+.order-confirm-row>span{flex:1;color:var(--muted)}
+.order-confirm-row>span strong{display:block;color:var(--gold);font-size:13px;margin-top:3px}
+.order-confirm{white-space:nowrap}.order-cancel{padding:8px}
+@media(max-width:520px){.orderchoices .order-button{min-height:132px}.order-illustration{width:48px;height:44px;font-size:26px}.order-confirm-row{align-items:stretch}.order-confirm-row>span{flex-basis:100%}.order-confirm-row .primary{flex:1}}
