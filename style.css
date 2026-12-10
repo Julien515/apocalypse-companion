@@ -184,3 +184,24 @@
 .order-confirm-row>span strong{display:block;color:var(--gold);font-size:13px;margin-top:3px}
 .order-confirm{white-space:nowrap}.order-cancel{padding:8px}
 @media(max-width:520px){.orderchoices .order-button{min-height:132px}.order-illustration{width:48px;height:44px;font-size:26px}.order-confirm-row{align-items:stretch}.order-confirm-row>span{flex-basis:100%}.order-confirm-row .primary{flex:1}}
+
+
+/* V57 — synthèse globale, rappel de phase et composition des détachements */
+.orders-overview{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(145deg,var(--panel2),rgba(255,255,255,.018))}
+.orders-overview-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.orders-overview-top h3{margin:3px 0 0;font-size:17px}
+.orders-overview-count{font-size:20px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.orders-progress-track{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 9px}
+.orders-progress-track span{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .2s ease}
+.orders-overview-stats{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.orders-overview-stats strong{color:var(--text);font-size:13px;margin-right:3px}
+.orders-rules-reminder{margin-top:13px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
+.orders-rules-reminder summary,.order-detachment-details summary{cursor:pointer;font-weight:700;color:var(--text)}
+.orders-rules-reminder p{margin:9px 0 0;line-height:1.5}
+.orders-rules-reminder .sub{font-size:11px;color:var(--muted)}
+.order-detachment-details{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:11px}
+.order-unit-list{display:grid;gap:6px;margin-top:8px}
+.order-unit-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 9px;border-radius:8px;background:var(--panel2)}
+.order-unit-row span:first-child{display:grid;gap:2px}
+.order-unit-row small{color:var(--muted)}
+.order-unit-row span:last-child{white-space:nowrap;color:var(--gold);font-weight:700}
