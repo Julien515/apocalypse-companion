@@ -1512,14 +1512,80 @@ function renderUnits(){
 function orderLabel(v){return ({avance:'Avance',assaut:'Assaut',tir:'Tir Ajusté'})[v]||'Non défini'}
 function orderFor(a,d){return orderLog[`${turn}:${a.id}:${d.id}`]||''}
 function setOrder(a,d,value){const key=`${turn}:${a.id}:${d.id}`;if(value)orderLog[key]=value;else delete orderLog[key];put('ac_order_log',orderLog)}
-function renderBattle(){const armySel=$('#battleArmy');if(armySel){armySel.innerHTML=armies.length?armies.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join(''):'<option value="">Aucune armée</option>';if(battleArmyId&&getArmy(battleArmyId))armySel.value=battleArmyId;else{battleArmyId=armies[0]?.id||'';armySel.value=battleArmyId;put('ac_battle_army',battleArmyId)}}$('#turnNum').textContent=turn;$('#phases').innerHTML=phases.map(([name,desc],i)=>`<label class="phase ${done.includes(i)?'done':''}"><input type="checkbox" data-phase="${i}" ${done.includes(i)?'checked':''}><span>${name}<small>${desc}</small></span></label>`).join('');$$('[data-phase]').forEach(c=>c.onchange=()=>{const n=+c.dataset.phase;done=c.checked?[...new Set([...done,n])]:done.filter(x=>x!==n);put('ac_done',done);renderBattle()});const a=getArmy(battleArmyId),orders=$('#battleOrders');if(orders)orders.innerHTML=a?.detachments.length?a.detachments.map(d=>{const type=detachmentTypes[d.type],current=orderFor(a,d);const opts=[['avance','Avance','arrow-up'],['assaut','Assaut','swords'],['tir','Tir Ajusté','crosshair']];return `<div class="item"><strong>${esc(detName(d))}</strong><small>${(d.units||[]).length} unité(s)</small><div class="orderchoices">${opts.map(([v,label,ic])=>`<button class="${current===v?'primary':'secondary'}" data-order="${esc(d.id)}:${v}" ${type?.orderOnly&&type.orderOnly!==v?'disabled':''}>${label}</button>`).join('')}</div>${type?.orderOnly?`<small>Ordre imposé par la règle : ${orderLabel(type.orderOnly)}</small>`:''}<small>Ordre du tour ${turn} : <strong>${orderLabel(current)}</strong></small></div>`}).join(''):'<p class="notice">Aucun détachement dans cette armée. Ajoutez-en dans Mes armées.</p>';
-$$('[data-order]').forEach(b=>b.onclick=()=>{const [did,v]=b.dataset.order.split(':');const army=getArmy(battleArmyId),d=getDetachment(army,did);if(!army||!d)return;const allowed=detachmentTypes[d.type]?.orderOnly;if(allowed&&allowed!==v)return;setOrder(army,d,v);renderBattle()});const hist=$('#orderHistory');if(hist){const entries=Object.entries(orderLog).filter(([k])=>k.includes(`:${battleArmyId}:`)).sort((x,y)=>Number(x[0].split(':')[0])-Number(y[0].split(':')[0]));hist.innerHTML=entries.length?entries.map(([k,v])=>{const [t,,did]=k.split(':'),d=getDetachment(a,did);return `<div class="item"><strong>Tour ${t} · ${esc(d?detName(d):'Détachement supprimé')}</strong><small>${orderLabel(v)}</small></div>`}).join(''):'<small>Aucun ordre enregistré.</small>'}}
+let battleCasualties=get('ac_battle_casualties',[]);
+if(!Array.isArray(battleCasualties)) battleCasualties=[];
+function activeBattleUnits(a){return (a?.detachments||[]).flatMap(d=>(d.units||[]).map(u=>({...u,detachmentId:d.id,detachmentName:detName(d)}))).filter(u=>!battleCasualties.includes(String(u.instanceId)));}
+function ordersComplete(a){return !!a && (a.detachments||[]).every(d=>!!orderFor(a,d));}
+function phaseComplete(i,a){return i===1?ordersComplete(a):done.includes(i);}
+function battleRuleText(i){
+ const texts=[
+  ['Initiative','Déterminez quel joueur prend l’initiative selon les règles de votre partie, puis notez le résultat.'],
+  ['Ordres','Attribuez un ordre à chacun des détachements. La phase n’est considérée comme terminée que lorsque tous les détachements ont reçu un ordre.'],
+  ['Action','Résolvez les actions des unités encore présentes dans la partie. Utilisez le rappel des profils pour consulter les caractéristiques et aptitudes.'],
+  ['Dégâts','Résolvez les dégâts et leurs effets. Retirez ici les profils détruits de la partie en cours ; cela ne supprime pas les unités de votre liste d’armée.']
+ ];
+ return texts[i]||['',''];
+}
+function renderBattle(){
+ const armySel=$('#battleArmy');
+ if(armySel){
+  const previous=battleArmyId;
+  armySel.innerHTML=armies.length?armies.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join(''):'<option value="">Aucune armée</option>';
+  if(previous&&getArmy(previous))armySel.value=previous;
+  else{battleArmyId=armies[0]?.id||'';armySel.value=battleArmyId;put('ac_battle_army',battleArmyId)}
+ }
+ const a=getArmy(battleArmyId),alive=activeBattleUnits(a),all= (a?.detachments||[]).flatMap(d=>(d.units||[]).map(u=>({...u,detachmentId:d.id,detachmentName:detName(d)})));
+ $('#turnNum').textContent=turn;
+ const orderDone=ordersComplete(a);
+ $('#phases').innerHTML=phases.map(([name,desc],i)=>{
+  const checked=phaseComplete(i,a);
+  const disabled=i===1;
+  return `<label class="phase ${checked?'done':''} ${disabled?'phase-auto':''}"><input type="checkbox" data-phase="${i}" ${checked?'checked':''} ${disabled?'disabled':''}><span>${name}<small>${desc}${i===1?' · validation automatique selon les ordres attribués':''}</small></span></label>`;
+ }).join('');
+ $$('[data-phase]').forEach(c=>c.onchange=()=>{
+  const n=+c.dataset.phase;if(n===1)return;
+  done=c.checked?[...new Set([...done,n])]:done.filter(x=>x!==n);
+  put('ac_done',done);renderBattle();
+ });
+ const orders=$('#battleOrders');
+ if(orders)orders.innerHTML=a?.detachments.length?a.detachments.map(d=>{
+  const type=detachmentTypes[d.type],current=orderFor(a,d);
+  const opts=[['avance','Avance'],['assaut','Assaut'],['tir','Tir Ajusté']];
+  return `<div class="item"><strong>${esc(detName(d))}</strong><small>${(d.units||[]).length} unité(s)</small><div class="orderchoices">${opts.map(([v,label])=>`<button class="${current===v?'primary':'secondary'}" data-order="${esc(d.id)}:${v}" ${type?.orderOnly&&type.orderOnly!==v?'disabled':''}>${label}</button>`).join('')}</div>${type?.orderOnly?`<small>Ordre imposé : ${orderLabel(type.orderOnly)}</small>`:''}<small>Ordre du tour ${turn} : <strong>${orderLabel(current)}</strong></small></div>`;
+ }).join(''):'<p class="notice">Aucun détachement dans cette armée.</p>';
+ $$('[data-order]').forEach(b=>b.onclick=()=>{
+  const [did,v]=b.dataset.order.split(':'),army=getArmy(battleArmyId),d=getDetachment(army,did);if(!army||!d)return;
+  const allowed=detachmentTypes[d.type]?.orderOnly;if(allowed&&allowed!==v)return;
+  setOrder(army,d,v);renderBattle();
+ });
+ const action=$('#battleActionProfiles');
+ if(action)action.innerHTML=alive.length?alive.map(u=>`<article class="battle-profile"><div><strong>${esc(u.name)}</strong><small>${esc(u.detachmentName)} · ${esc(u.role||'Rôle non renseigné')} · ${Number(u.power)||0} PR</small><div class="battle-stats">${Object.entries(u.profile||{}).map(([k,v])=>`<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div></div></article>`).join(''):'<p class="notice">Aucun profil actif à rappeler. Les unités retirées sont considérées détruites pour cette partie.</p>';
+ const damage=$('#battleDamageProfiles');
+ if(damage)damage.innerHTML=alive.length?alive.map(u=>`<div class="battle-casualty-row"><span><strong>${esc(u.name)}</strong><small>${esc(u.detachmentName)} · ${esc(u.role||'')}</small></span><button class="textbutton" data-kill-unit="${esc(u.instanceId)}">Retirer (détruit)</button></div>`).join(''):'<p class="notice">Tous les profils ont été retirés de la partie en cours.</p>';
+ $$('[data-kill-unit]').forEach(b=>b.onclick=()=>{
+  const uid=String(b.dataset.killUnit),unit=alive.find(u=>String(u.instanceId)===uid);
+  if(!unit||!confirm(`Retirer ${unit.name} de la partie en cours ? Cette action ne modifiera pas la liste d’armée.`))return;
+  battleCasualties=[...new Set([...battleCasualties,uid])];put('ac_battle_casualties',battleCasualties);renderBattle();
+ });
+ const rulePanel=$('#battleRules');
+ if(rulePanel){
+  const currentIndex=phases.findIndex((_,i)=>!phaseComplete(i,a));
+  const idx=currentIndex<0?phases.length-1:currentIndex;
+  const [ruleTitle,ruleText]=battleRuleText(idx);
+  rulePanel.innerHTML=`<div class="eyebrow">RAPPEL DE L’ÉTAPE</div><h3>${esc(ruleTitle)}</h3><p>${esc(ruleText)}</p><small>Rappel d’organisation basé sur les étapes configurées dans l’application ; consultez votre livre de règles pour les règles détaillées et les séquences officielles.</small>`;
+ }
+ const allDone=phases.every((_,i)=>phaseComplete(i,a));
+ const next=$('#nextTurn');
+ if(next){next.disabled=!allDone;next.textContent=allDone?'Tour suivant →':'Terminez les étapes pour passer au tour suivant';}
+ const hist=$('#orderHistory');
+ if(hist){const entries=Object.entries(orderLog).filter(([k])=>k.includes(`:${battleArmyId}:`)).sort((x,y)=>Number(x[0].split(':')[0])-Number(y[0].split(':')[0]));hist.innerHTML=entries.length?entries.map(([k,v])=>{const [t,,did]=k.split(':'),d=getDetachment(a,did);return `<div class="item"><strong>Tour ${t} · ${esc(d?detName(d):'Détachement supprimé')}</strong><small>${orderLabel(v)}</small></div>`}).join(''):'<small>Aucun ordre enregistré.</small>'}
+}
 $('#saveArmy').onclick=()=>{const name=$('#armyName').value.trim();if(!name){alert('Donnez un nom à votre armée.');return}armies.push({id:`army-${Date.now()}`,name,faction:$('#faction').value,detachments:[],unassignedUnits:[]});saveArmies();$('#armyName').value='';renderAll()};
 $('#createDetachment').onclick=()=>{const a=getArmy($('#detachmentArmy').value),type=$('#detachmentType').value,t=detachmentTypes[type];if(!a||!t){alert('Sélectionnez une armée et un type de détachement.');return}let parentId='';if(t.kind==='special'){parentId=$('#parentDetachment').value;if(!parentId){alert('Un détachement spécial doit être rattaché à un détachement de base.');return}const siblings=a.detachments.filter(d=>d.parentId===parentId&&detachmentTypes[d.type]?.kind==='special');if(siblings.length>=3){alert('Cette formation de base possède déjà trois détachements spéciaux.');return}}if(t.unique&&a.detachments.some(d=>d.type===type)){alert('Ce détachement est limité à un exemplaire par armée.');return}a.detachments.push({id:`det-${Date.now()}`,type,parentId,customName:$('#detachmentName').value.trim(),units:[]});$('#detachmentName').value='';saveArmies();renderAll();alert(`${t.name} ajouté à ${a.name}.`)};
-$('#exportData').onclick=()=>{const backup={format:'apocalypse-companion-backup',version:1,exportedAt:new Date().toISOString(),data:{ac_armies:armies,ac_rules:rules,ac_turn:turn,ac_done:done,ac_notes:notes,ac_battle_army:battleArmyId,ac_order_log:orderLog}};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=`apocalypse-companion-${new Date().toISOString().slice(0,10)}.json`;link.click();URL.revokeObjectURL(url)};
-$('#importData').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const backup=JSON.parse(await file.text()),data=backup.data||backup;if(!Array.isArray(data.ac_armies))throw new Error('Fichier de sauvegarde invalide : liste des armées absente.');if(!confirm('Importer cette sauvegarde et remplacer les données locales actuelles ?'))return;armies=data.ac_armies;rules=Array.isArray(data.ac_rules)?data.ac_rules:[];turn=Math.max(1,Number(data.ac_turn)||1);done=Array.isArray(data.ac_done)?data.ac_done:[];notes=String(data.ac_notes||'');battleArmyId=String(data.ac_battle_army||armies[0]?.id||'');orderLog=data.ac_order_log&&typeof data.ac_order_log==='object'?data.ac_order_log:{};saveArmies();put('ac_rules',rules);put('ac_turn',turn);put('ac_done',done);put('ac_notes',notes);put('ac_battle_army',battleArmyId);put('ac_order_log',orderLog);renderAll();renderRules();$('#battleNotes').value=notes;alert('Sauvegarde importée.')}catch(err){alert(err.message||'Impossible de lire ce fichier JSON.')}finally{e.target.value=''}};
+$('#exportData').onclick=()=>{const backup={format:'apocalypse-companion-backup',version:1,exportedAt:new Date().toISOString(),data:{ac_armies:armies,ac_rules:rules,ac_turn:turn,ac_done:done,ac_notes:notes,ac_battle_army:battleArmyId,ac_order_log:orderLog,ac_battle_casualties:battleCasualties}};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=`apocalypse-companion-${new Date().toISOString().slice(0,10)}.json`;link.click();URL.revokeObjectURL(url)};
+$('#importData').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const backup=JSON.parse(await file.text()),data=backup.data||backup;if(!Array.isArray(data.ac_armies))throw new Error('Fichier de sauvegarde invalide : liste des armées absente.');if(!confirm('Importer cette sauvegarde et remplacer les données locales actuelles ?'))return;armies=data.ac_armies;rules=Array.isArray(data.ac_rules)?data.ac_rules:[];turn=Math.max(1,Number(data.ac_turn)||1);done=Array.isArray(data.ac_done)?data.ac_done:[];notes=String(data.ac_notes||'');battleArmyId=String(data.ac_battle_army||armies[0]?.id||'');orderLog=data.ac_order_log&&typeof data.ac_order_log==='object'?data.ac_order_log:{};battleCasualties=Array.isArray(data.ac_battle_casualties)?data.ac_battle_casualties:[];put('ac_battle_casualties',battleCasualties);saveArmies();put('ac_rules',rules);put('ac_turn',turn);put('ac_done',done);put('ac_notes',notes);put('ac_battle_army',battleArmyId);put('ac_order_log',orderLog);renderAll();renderRules();$('#battleNotes').value=notes;alert('Sauvegarde importée.')}catch(err){alert(err.message||'Impossible de lire ce fichier JSON.')}finally{e.target.value=''}};
 $('#saveRule').onclick=()=>{const title=$('#ruleTitle').value.trim(),text=$('#ruleText').value.trim();if(!title||!text){alert('Renseignez le titre et le contenu.');return}rules.push({title,text});put('ac_rules',rules);$('#ruleTitle').value='';$('#ruleText').value='';renderRules()};
-$('#nextTurn').onclick=()=>{turn++;done=[];put('ac_turn',turn);put('ac_done',done);renderBattle()};$('#prevTurn').onclick=()=>{turn=Math.max(1,turn-1);done=[];put('ac_turn',turn);put('ac_done',done);renderBattle()};$('#battleNotes').value=notes;$('#saveNotes').onclick=()=>{notes=$('#battleNotes').value;put('ac_notes',notes);alert('Notes enregistrées sur cet appareil.')};
+$('#nextTurn').onclick=()=>{const a=getArmy(battleArmyId);if(!phases.every((_,i)=>phaseComplete(i,a))){alert('Terminez toutes les étapes du tour et attribuez un ordre à chaque détachement avant de continuer.');return}turn++;done=[];put('ac_turn',turn);put('ac_done',done);renderBattle()};$('#prevTurn').onclick=()=>{turn=Math.max(1,turn-1);done=[];put('ac_turn',turn);put('ac_done',done);renderBattle()};$('#battleNotes').value=notes;$('#saveNotes').onclick=()=>{notes=$('#battleNotes').value;put('ac_notes',notes);alert('Notes enregistrées sur cet appareil.')};
 $('#unitSearch').oninput=renderUnits;$('#unitFaction').onchange=renderUnits;$('#unitRoleFilter').onchange=renderUnits;$('#armyTarget').onchange=()=>{renderDetachmentTarget();renderUnits()};$('#detachmentTarget').onchange=renderUnits;$('#databaseSearch').oninput=renderDatabase;$('#databaseFaction').onchange=renderDatabase;
 [...new Set(units.map(u=>u.faction))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;$('#databaseFaction').appendChild(o)});
 [...new Set(units.map(u=>unitRoleFor(u)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r;$('#unitRoleFilter').appendChild(o)});$('#detachmentArmy').onchange=renderParentDetachment;$('#detachmentType').onchange=()=>{const t=detachmentTypes[$('#detachmentType').value];$('#parentDetachment').disabled=t?.kind!=='special';renderParentDetachment()};$('#battleArmy').onchange=()=>{battleArmyId=$('#battleArmy').value;put('ac_battle_army',battleArmyId);renderBattle()};

@@ -40,3 +40,22 @@
 .overview-unit strong{display:block;overflow-wrap:anywhere}
 .overview-unit .textbutton{flex-shrink:0}
 @media(max-width:850px){.builder-layout{grid-template-columns:1fr}.army-total-panel,.army-overview{position:static}.army-overview{max-height:none;overflow:visible}.builder-right{order:2}.builder-left{order:1}}
+
+/* v28 — interface bataille en deux colonnes et suivi des profils */
+.battle-layout{display:grid;grid-template-columns:minmax(245px,.72fr) minmax(0,1.8fr);gap:16px;align-items:start}
+.battle-sidebar{position:sticky;top:66px;display:grid;gap:12px}
+.battle-main{min-width:0}
+.battle-rules h3{margin:8px 0}
+.battle-rules p{line-height:1.55}
+.battle-rules small{display:block;color:var(--muted);line-height:1.4;margin-top:12px}
+.phase-auto{opacity:.9}
+.phase input:disabled{cursor:not-allowed}
+.battle-profile,.battle-casualty-row{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.battle-profile>div,.battle-casualty-row>span{display:block;min-width:0}
+.battle-profile small,.battle-casualty-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.battle-stats{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.battle-stats span{font-size:11px;padding:4px 7px;background:var(--panel2);border-radius:6px}
+.battle-casualty-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.battle-casualty-row button{flex-shrink:0}
+#nextTurn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:850px){.battle-layout{grid-template-columns:1fr}.battle-sidebar{position:static}.battle-casualty-row{align-items:flex-start}}
