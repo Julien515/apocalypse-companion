@@ -4,3 +4,9 @@
 .orderchoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.orderchoices button{padding:10px 5px;font-size:11px}.orderchoices button:disabled{opacity:.35;cursor:not-allowed}.armyitem .card{margin:10px 0;background:#101820}.armyitem .notice{margin:8px 0}.armyitem .status{margin:8px 0}.unitinarmy .card .unitinarmy{margin-top:8px}.item .unithead{align-items:flex-start}.item .unithead small{display:block;margin-top:4px}
 
 .roleline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-5px 0 12px;font-size:11px;color:var(--muted)}.roleline strong{color:var(--gold);font-size:12px}.roleline em{font-style:normal;font-size:9px;border:1px solid #53634f;color:#b9d1a5;border-radius:20px;padding:3px 7px}
+
+/* v18 — visibilité renforcée du rôle tactique dans chaque fiche bibliothèque */
+.unitcard .roleline{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px;padding:8px 10px;background:rgba(197,157,83,.10);border:1px solid rgba(197,157,83,.38);border-radius:8px;font-size:12px}
+.unitcard .roleline span{color:var(--muted);font-weight:700}
+.unitcard .roleline strong{display:inline-block!important;color:var(--gold);font-size:14px;font-weight:900}
+.unitcard .roleline em{font-size:10px}
