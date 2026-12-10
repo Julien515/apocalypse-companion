@@ -205,3 +205,23 @@
 .order-unit-row span:first-child{display:grid;gap:2px}
 .order-unit-row small{color:var(--muted)}
 .order-unit-row span:last-child{white-space:nowrap;color:var(--gold);font-weight:700}
+
+/* V59 — rappel central de la règle d'initiative */
+.initiative-rule-card{padding:clamp(16px,3vw,24px);margin:4px 0 14px;border:1px solid var(--line,#d8d2c8);border-left:4px solid var(--accent,#c65b2b);border-radius:12px;background:var(--soft,#f3f1ed)}
+.initiative-rule-card h3{margin:5px 0 14px;font-size:1.25rem}
+.initiative-rule-card p{line-height:1.55;margin:10px 0}
+.initiative-rule-card strong{font-weight:800}
+.initiative-tie-break{margin:16px 0;padding:12px 14px;border-radius:9px;background:var(--panel,#fff);border:1px solid var(--line,#d8d2c8)}
+.initiative-tie-break ul{margin:8px 0 0;padding-left:22px}
+.initiative-tie-break li{margin:7px 0;line-height:1.45}
+
+/* V60 — marqueurs de statut des unités pendant la phase d'Ordres */
+.unit-marker-rule{margin:12px 0 18px;padding:14px 16px;border:1px solid var(--line,#d8d2c8);border-radius:10px;background:var(--soft,#f3f1ed)}
+.unit-marker-rule p{margin:7px 0;line-height:1.45}
+.order-unit-row-marked{align-items:flex-start}
+.order-unit-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+.unit-marker-controls{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:5px}
+.unit-marker-controls label{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;cursor:pointer}
+.unit-marker-controls input{accent-color:var(--accent,#c65b2b)}
+.unit-marker-controls label small{font-size:.78em;color:var(--muted,#777)}
+.unit-marker-controls input:disabled+*{opacity:.5}

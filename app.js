@@ -1578,7 +1578,7 @@ function ordersComplete(a){return !!a && activeDetachments(a).every(d=>!!orderFo
 function phaseComplete(i,a){return i===1?ordersComplete(a):done.includes(i);}
 function battleRuleText(i){
  const texts=[
-  ['Initiative','Déterminez quel joueur prend l’initiative selon les règles de votre partie, puis notez le résultat.'],
+  ['Initiative','Au début de chaque tour, les deux joueurs lancent 1D12. Le meilleur résultat donne l’Initiative pour le reste du tour. En cas d’égalité, l’Initiative revient au joueur qui ne l’avait pas au tour précédent. Au premier tour, en cas d’égalité, elle revient au joueur qui a terminé son déploiement en premier.'],
   ['Ordres','Attribuez un ordre à chaque détachement comportant encore au moins une unité active. Les détachements entièrement détruits sont exclus. La phase se valide automatiquement lorsque tous les détachements actifs ont reçu un ordre.'],
   ['Action','Résolvez les actions des unités encore présentes dans la partie. Utilisez le rappel des profils pour consulter les caractéristiques et aptitudes.'],
   ['Dégâts','Résolvez les dégâts et leurs effets. Retirez ici les profils détruits de la partie en cours ; cela ne supprime pas les unités de votre liste d’armée.']
@@ -1605,7 +1605,25 @@ function renderBattle(){
  const stageHeading=$('#battleStageHeading');
  if(stageHeading){const [stageName,stageDesc]=phases[stageIndex]||['Tour terminé','Toutes les étapes sont terminées.'];stageHeading.innerHTML=`<h3>${esc(stageName)}</h3><p class="sub">${esc(stageDesc)}</p>`;}
  const stageOrders=$('#battleOrders');
- if(stageOrders)stageOrders.innerHTML=stageIndex===1?'<p class="sub">Attribuez un ordre à chaque détachement encore actif. Un détachement entièrement détruit n’a plus besoin d’ordre.</p>':'<p class="notice">Les informations et actions de cette étape sont affichées ici. Les jets de dés et décisions restent entre les mains du joueur.</p>';
+ if(stageOrders){
+  if(stageIndex===0){
+   stageOrders.innerHTML=`<section class="initiative-rule-card">
+    <div class="eyebrow">RÈGLE DU TOUR</div>
+    <h3>Déterminer l’Initiative</h3>
+    <p>Au début de chaque tour, avant toute autre action, les deux joueurs lancent <strong>1D12</strong>.</p>
+    <p>Le joueur qui obtient le meilleur résultat a l’Initiative pour le reste du tour.</p>
+    <div class="initiative-tie-break"><strong>En cas d’égalité</strong>
+     <ul><li>À partir du deuxième tour : le joueur qui n’avait pas l’Initiative au tour précédent la prend.</li>
+     <li>Au premier tour : le joueur qui a terminé de déployer son armée en premier prend l’Initiative.</li></ul>
+    </div>
+    <p class="sub">Lancez les dés physiquement, comparez les résultats et cochez l’étape une fois la décision prise.</p>
+   </section>`;
+  }else if(stageIndex===1){
+   stageOrders.innerHTML='<p class="sub">Attribuez un ordre à chaque détachement encore actif. Un détachement entièrement détruit n’a plus besoin d’ordre.</p>';
+  }else{
+   stageOrders.innerHTML='<p class="notice">Les informations et actions de cette étape sont affichées ici. Les jets de dés et décisions restent entre les mains du joueur.</p>';
+  }
+ }
  $$('[data-phase]').forEach(c=>c.onchange=()=>{
   const n=+c.dataset.phase;if(n===1)return;
   done=c.checked?[...new Set([...done,n])]:done.filter(x=>x!==n);
@@ -1618,20 +1636,29 @@ function renderBattle(){
   const pendingCount=orderable.length-assignedCount;
   const unitCount=activeBattleUnits(a).length;
   const ruleReminder=battleRuleText(1);
+  const unitMarkers=get(`ac_unit_markers_${a?.id||'none'}`,{});
   orders.innerHTML=`<section class="orders-overview">
    <div class="orders-overview-top"><div><span class="eyebrow">SUIVI DES ORDRES</span><h3>Vue d’ensemble</h3></div><span class="orders-overview-count">${assignedCount} / ${orderable.length}</span></div>
    <div class="orders-progress-track"><span style="width:${orderable.length?Math.round(assignedCount/orderable.length*100):100}%"></span></div>
    <div class="orders-overview-stats"><span><strong>${assignedCount}</strong> attribué(s)</span><span><strong>${pendingCount}</strong> restant(s)</span><span><strong>${unitCount}</strong> unité(s) active(s)</span></div>
    <details class="orders-rules-reminder"><summary>Rappel de la phase et des règles</summary><p>${esc(ruleReminder[1])}</p><p class="sub">Les choix et leurs effets doivent rester conformes au livre de règles de votre édition. Ce rappel ne remplace pas le texte officiel.</p></details>
-  </section>`+orders.innerHTML;
+  </section><section class="unit-marker-rule"><strong>Suivi des unités</strong><p><b>Renfort :</b> unité qui n’est pas encore sur la table. Décochez ce marqueur lorsqu’elle est déployée.</p><p><b>Hors de commandement :</b> unité sur la table située à plus de 12″ de son Commandant de Détachement. Si le Commandant est en Réserve Tactique, les unités de son Détachement sont considérées à plus de 12″.</p><p class="sub">Ces marqueurs sont manuels : l’application ne mesure pas les distances et ne déplace aucune unité.</p></section>`+orders.innerHTML;
  }
  if(orders&&stageIndex===1)orders.innerHTML+=orderable.length?orderable.map(d=>{
   const type=detachmentTypes[d.type],current=orderFor(a,d),selectionKey=`${turn}:${a.id}:${d.id}`,pending=pendingOrderSelections[selectionKey]||'';
   const opts=[['avance','Avance'],['assaut','Assaut'],['tir','Tir Ajusté']];
   // Les choix restent strictement ceux déjà présents dans l'application.
   const orderVisual={avance:{hint:'Ordre officiel · consulter la règle de référence',className:'advance',art:'↗'},assaut:{hint:'Ordre officiel · consulter la règle de référence',className:'assault',art:'⚔'},tir:{hint:'Ordre officiel · consulter la règle de référence',className:'shoot',art:'◎'}};
-  return `<article class="order-card ${current?'has-order':''}"><div class="order-card-head"><div class="order-emblem">▦</div><div class="order-title"><strong>${esc(detName(d))}</strong><small>${activeBattleUnits(a).filter(u=>String(u.detachmentId)===String(d.id)).length} unité(s) encore active(s)</small></div><span class="order-status ${current?'assigned':'pending'}">${current?'ORDRE ATTRIBUÉ':'À ATTRIBUER'}</span></div><div class="orderchoices">${opts.map(([v,label])=>{const visual=orderVisual[v];return `<button type="button" class="order-button ${visual.className} ${pending===v?'selected':''}" data-order="${esc(d.id)}:${v}" ${type?.orderOnly&&type.orderOnly!==v?'disabled':''} aria-pressed="${pending===v?'true':'false'}"><span class="order-illustration ${visual.className}">${visual.art}</span><span class="order-button-label">${label}</span><small>${visual.hint}</small></button>`}).join('')}</div>${type?.orderOnly?`<div class="order-locked">🔒 Ordre imposé : <strong>${orderLabel(type.orderOnly)}</strong></div>`:''}<div class="order-current">${current?`<span>Ordre enregistré pour le tour ${turn}</span><strong>${orderLabel(current)}</strong>`:`<span>Aucun ordre confirmé pour ce tour</span>`}</div>${pending?`<div class="order-confirm-row"><span>Choix à confirmer : <strong>${orderLabel(pending)}</strong></span><button type="button" class="primary order-confirm" data-confirm-order="${esc(d.id)}">Confirmer l’ordre</button><button type="button" class="textbutton order-cancel" data-cancel-order="${esc(d.id)}">Annuler</button></div>`:''}<details class="order-detachment-details"><summary>Voir la composition du détachement</summary><div class="order-unit-list">${(d.units||[]).filter(u=>activeBattleUnits(a).some(aliveUnit=>String(aliveUnit.instanceId)===String(u.instanceId))).map(u=>{const source=units.find(x=>String(x.id)===String(u.id)&&(!u.faction||x.faction===u.faction))||u;return `<div class="order-unit-row"><span><strong>${esc(source.name||u.name||'Unité')}</strong><small>${esc(source.role||u.role||'Rôle non renseigné')}</small></span><span>${Number(source.power||u.power)||0} PR</span></div>`}).join('')||'<p class="sub">Aucune unité active.</p>'}</div></details></article>`;
+  return `<article class="order-card ${current?'has-order':''}"><div class="order-card-head"><div class="order-emblem">▦</div><div class="order-title"><strong>${esc(detName(d))}</strong><small>${activeBattleUnits(a).filter(u=>String(u.detachmentId)===String(d.id)).length} unité(s) encore active(s)</small></div><span class="order-status ${current?'assigned':'pending'}">${current?'ORDRE ATTRIBUÉ':'À ATTRIBUER'}</span></div><div class="orderchoices">${opts.map(([v,label])=>{const visual=orderVisual[v];return `<button type="button" class="order-button ${visual.className} ${pending===v?'selected':''}" data-order="${esc(d.id)}:${v}" ${type?.orderOnly&&type.orderOnly!==v?'disabled':''} aria-pressed="${pending===v?'true':'false'}"><span class="order-illustration ${visual.className}">${visual.art}</span><span class="order-button-label">${label}</span><small>${visual.hint}</small></button>`}).join('')}</div>${type?.orderOnly?`<div class="order-locked">🔒 Ordre imposé : <strong>${orderLabel(type.orderOnly)}</strong></div>`:''}<div class="order-current">${current?`<span>Ordre enregistré pour le tour ${turn}</span><strong>${orderLabel(current)}</strong>`:`<span>Aucun ordre confirmé pour ce tour</span>`}</div>${pending?`<div class="order-confirm-row"><span>Choix à confirmer : <strong>${orderLabel(pending)}</strong></span><button type="button" class="primary order-confirm" data-confirm-order="${esc(d.id)}">Confirmer l’ordre</button><button type="button" class="textbutton order-cancel" data-cancel-order="${esc(d.id)}">Annuler</button></div>`:''}<details class="order-detachment-details"><summary>Voir la composition du détachement</summary><div class="order-unit-list">${(d.units||[]).filter(u=>activeBattleUnits(a).some(aliveUnit=>String(aliveUnit.instanceId)===String(u.instanceId))).map(u=>{const source=units.find(x=>String(x.id)===String(u.id)&&(!u.faction||x.faction===u.faction))||u;return `<div class="order-unit-row order-unit-row-marked"><span class="order-unit-main"><strong>${esc(source.name||u.name||'Unité')}</strong><small>${esc(source.role||u.role||'Rôle non renseigné')} · ${Number(source.power||u.power)||0} PR</small><span class="unit-marker-controls"><label><input type="checkbox" data-unit-marker="reinforcement:${esc(u.instanceId)}" ${unitMarkers[String(u.instanceId)]?.reinforcement?'checked':''}> Renfort <small>(hors table)</small></label><label><input type="checkbox" data-unit-marker="outofcommand:${esc(u.instanceId)}" ${unitMarkers[String(u.instanceId)]?.outofcommand?'checked':''} ${unitMarkers[String(u.instanceId)]?.reinforcement?'disabled':''}> Hors de commandement</label></span></span></div>`}).join('')||'<p class="sub">Aucune unité active.</p>'}</div></details></article>`;
  }).join(''):'<p class="notice">Aucun détachement actif à qui attribuer un ordre.</p>';
+ $$('[data-unit-marker]').forEach(c=>c.onchange=()=>{
+  const [kind,uid]=c.dataset.unitMarker.split(':'),army=getArmy(battleArmyId);if(!army||!uid)return;
+  const key=`ac_unit_markers_${army.id}`,markers=get(key,{});
+  markers[uid]=markers[uid]||{reinforcement:false,outofcommand:false};
+  markers[uid][kind]=c.checked;
+  if(kind==='reinforcement'&&c.checked)markers[uid].outofcommand=false;
+  put(key,markers);renderBattle();
+ });
  $$('[data-order]').forEach(b=>b.onclick=()=>{
   const [did,v]=b.dataset.order.split(':'),army=getArmy(battleArmyId),d=getDetachment(army,did);if(!army||!d)return;
   const allowed=detachmentTypes[d.type]?.orderOnly;if(allowed&&allowed!==v)return;
