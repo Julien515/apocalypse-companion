@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111820"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Apocalypse"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=61"><title>Apocalypse Companion</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111820"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Apocalypse"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=65"><title>Apocalypse Companion</title>
 
 <style>
 .deck-meter{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:700}.deck-progress{height:9px;background:var(--line,#ddd);border-radius:9px;overflow:hidden;margin:8px 0 12px}.deck-progress span{display:block;height:100%;width:0;background:var(--accent,#c65b2b);transition:width .2s}.card-entry{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.card-entry .card-copy{min-width:0;flex:1}.card-entry h4{margin:0 0 6px}.card-entry p{margin:4px 0}.card-entry button{flex-shrink:0}.card-meta{font-size:.82em;opacity:.78}.card-restriction{font-size:.84em;color:var(--accent,#a54b25);font-weight:600}.deck-card{padding:12px}.deck-card .textbutton{white-space:nowrap}.rules-grid>div{min-width:0}@media(max-width:760px){.rules-grid{grid-template-columns:1fr}}
@@ -212,13 +212,271 @@
   </details>
 </div></section>
 
-<section id="data" class="panel"><div class="eyebrow">BASE DE DONNÉES</div><h2>Data</h2><div class="card"><label for="dataMode">Que souhaitez-vous consulter ?</label><select id="dataMode"><option value="database">Fiches techniques</option><option value="cards">Atouts de commandement</option></select></div><div id="dataDatabaseView" class="data-view"><div class="eyebrow">RÉFÉRENCES COMPLÈTES</div><h2>Base de données</h2><div class="card"><h3>Toutes les fiches techniques</h3><p>Catalogue intégral en consultation libre. Les fiches de cette section n'ont pas besoin d'être ajoutées à une armée ou à un détachement.</p><label for="databaseSearch">Rechercher une unité ou un mot-clé</label><input id="databaseSearch" placeholder="Nom, aptitude, mot-clé…"><label for="databaseFaction">Faction</label><select id="databaseFaction"><option>Toutes</option></select><p id="databaseCount" class="catalogcount"></p></div><div id="databaseList" class="stack"></div></div><div id="dataCardsView" class="data-view">
+<section id="data" class="panel"><div class="eyebrow">BASE DE DONNÉES</div><h2>Data</h2><div class="card"><label for="dataMode">Que souhaitez-vous consulter ?</label><select id="dataMode"><option value="database">Fiches techniques</option><option value="cards">Atouts de commandement</option><option value="rules">Règles du jeu</option></select></div><div id="dataDatabaseView" class="data-view"><div class="eyebrow">RÉFÉRENCES COMPLÈTES</div><h2>Base de données</h2><div class="card"><h3>Toutes les fiches techniques</h3><p>Catalogue intégral en consultation libre. Les fiches de cette section n'ont pas besoin d'être ajoutées à une armée ou à un détachement.</p><label for="databaseSearch">Rechercher une unité ou un mot-clé</label><input id="databaseSearch" placeholder="Nom, aptitude, mot-clé…"><label for="databaseFaction">Faction</label><select id="databaseFaction"><option>Toutes</option></select><p id="databaseCount" class="catalogcount"></p></div><div id="databaseList" class="stack"></div></div><div id="dataCardsView" class="data-view">
  <div class="eyebrow">BIBLIOTHÈQUE DE CARTES</div><h2>Atouts de commandement</h2>
  <div class="card"><p>Cartes universelles issues des photos fournies. Elles sont accessibles à toutes les factions, sauf condition indiquée sur la carte (par exemple : présence d’un Psyker).</p>
  <label for="commandCardSearch">Rechercher une carte</label><input id="commandCardSearch" placeholder="Nom, effet, mot-clé…">
  <p id="commandCardCount" class="catalogcount"></p></div><div id="commandCardList" class="stack"></div>
 </div>
-</section></main><footer>APOCALYPSE COMPANION <span>·</span> Projet indépendant, non officiel</footer><script defer src="app.js?v=61"></script>
+<div id="dataRulesView" class="data-view">
+ <div class="eyebrow">GUIDE DE RÉFÉRENCE · PAGES FOURNIES DU LIVRE</div>
+ <h2>Résumé des règles du jeu</h2>
+ <p class="rules-intro">Résumé pratique établi à partir des pages photographiées du livre de règles. Il reprend les informations visibles dans ces extraits ; les pages reçues permettent maintenant de détailler Combat, Dégâts et plusieurs règles de terrain ; les règles non visibles dans les extraits restent à compléter.</p>
+ <details class="rules-section" open><summary>1. Principes et matériel</summary>
+  <ul>
+   <li>Une partie se joue en plusieurs tours. Chaque tour est divisé en phases ; quand toutes les phases sont terminées, le tour s’achève et le suivant commence.</li>
+   <li>Le matériel mentionné comprend un mètre-ruban gradué en pouces, des dés D6 et D12, des pions Ordre, Hors de Commandement, Dégâts, Explosion et Objectif, ainsi que les Atouts de Commandement.</li>
+   <li>Les pions servent d’aide-mémoire et ne sont ni des figurines ni des éléments de terrain. Déplacez-les avec l’unité ; retirez-les quand l’unité est détruite. Si elle quitte puis revient sur le champ de bataille, replacez ses pions.</li>
+   <li>Les jets de plusieurs dés s’additionnent. Pour diviser un résultat, arrondissez au supérieur avant d’appliquer les modificateurs. Les modificateurs se cumulent, mais ne peuvent jamais réduire un jet en dessous de 1.</li>
+   <li>Une relance intervient avant les modificateurs ; un résultat ne peut être relancé qu’une fois. Un « tir au dé » se fait au D12, sans relance ni modificateur ; en cas d’égalité, les deux joueurs relancent.</li>
+  </ul>
+ </details>
+ <details class="rules-section"><summary>2. Unités, détachements et commandants</summary>
+  <ul>
+   <li>Une unité regroupe une ou plusieurs figurines issues d’une même fiche technique ; elle ne mélange pas plusieurs fiches. Les unités de votre armée sont amies, celles contrôlées par l’adversaire sont ennemies.</li>
+   <li>Les figurines d’une unité doivent rester en groupe : chaque figurine doit être à ½″ ou moins d’au moins une autre figurine de son unité. Pour une unité de cinq figurines ou plus, chaque figurine doit être à ½″ ou moins d’au moins deux autres figurines.</li>
+   <li>Si toutes les figurines ne peuvent pas être placées, l’unité ne peut pas être déployée et est considérée comme détruite.</li>
+   <li>Les unités sont organisées en Détachements, chacun dirigé par un Commandant. Après le déploiement, le Commandant est l’unité ayant la caractéristique Commandement la plus élevée du détachement ; en cas d’égalité, choisissez.</li>
+   <li>Un Commandant peut être représenté par un pion. Un détachement composé d’une seule unité n’a pas besoin de pion : cette unité est son Commandant.</li>
+   <li>Un Personnage ayant le mot-clé Personnage devient Seigneur de Guerre s’il est Commandant de Détachement. Les Seigneurs de Guerre génèrent des Atouts de Commandement supplémentaires selon la règle de génération.</li>
+  </ul>
+ </details>
+ <details class="rules-section"><summary>3. Préparer la bataille</summary>
+  <ul>
+   <li>Choisissez une mission : elle définit le champ de bataille, le choix et le déploiement des armées, les règles spéciales et les conditions de victoire.</li>
+   <li>Préparez le champ de bataille et les éléments de terrain avant le déploiement. La taille recommandée dépend du Niveau de Puissance total des deux armées.</li>
+   <li>Après le déploiement, nommez les Commandants de chaque détachement, puis le Maître de Guerre si les conditions sont remplies.</li>
+   <li>Chaque joueur prépare un paquet de 30 Atouts de Commandement, sous réserve des restrictions de faction et des restrictions propres aux cartes.</li>
+   <li>Résolvez les aptitudes de prébataille avant de commencer le premier tour ; les joueurs les résolvent à tour de rôle en commençant par le gagnant du tir au dé.</li>
+  </ul>
+ </details>
+ <details class="rules-section"><summary>4. Séquence d’un tour</summary>
+  <ol>
+   <li><strong>Initiative :</strong> les deux joueurs lancent 1D12. Le meilleur résultat prend l’Initiative pour le tour. En cas d’égalité, elle revient au joueur qui ne l’avait pas au tour précédent ; au premier tour, au joueur ayant terminé son déploiement en premier.</li>
+   <li><strong>Ordres :</strong> marquez les unités Hors de Commandement, placez les renforts, générez les Atouts de Commandement, puis donnez secrètement un ordre à chaque détachement.</li>
+   <li><strong>Action :</strong> en commençant par le joueur ayant l’Initiative, les joueurs activent leurs détachements à tour de rôle et exécutent leurs ordres.</li>
+   <li><strong>Dégâts :</strong> résolvez les dégâts des unités des détachements et testez leur courage. Les détails complets de cette phase ne figurent pas dans les pages reçues.</li>
+  </ol>
+ </details>
+ <details class="rules-section"><summary>5. Phase d’Ordres</summary>
+  <h4>Hors de Commandement</h4><p>Placez un pion à côté de chaque unité sur le champ de bataille située à plus de 12″ de son Commandant et qui n’a pas déjà ce pion. Si le Commandant est en Réserve Tactique, les unités de son détachement sont considérées à plus de 12″. Ces unités risquent d’être mises en déroute et retirées du champ de bataille.</p>
+  <h4>Renforts</h4><p>Les unités en Réserve Tactique peuvent arriver comme renforts pendant cette phase. Si les deux joueurs en ont, ils les placent une par une à tour de rôle, en commençant par le joueur ayant l’Initiative. Une unité arrivant en renfort peut effectuer normalement ses actions pendant le tour. Une unité encore en Réserve Tactique à la fin du quatrième tour est considérée comme détruite.</p>
+  <h4>Atouts de Commandement</h4><p>Chaque joueur génère 1 Atout, plus 1 pour chaque Seigneur de Guerre de son armée présent sur le champ de bataille, y compris embarqué ou en garnison dans un Terrain Défendable. Piochez la première carte du paquet. Les cartes jouées sont défaussées ; mélangez la défausse si le paquet est épuisé. À la fin de chaque phase, défaussez jusqu’à n’avoir que 10 cartes en main.</p>
+  <h4>Donner des ordres</h4><p>Les joueurs choisissent secrètement un ordre pour chaque détachement et placent le pion face cachée près de son Commandant. Un détachement ne peut pas recevoir d’ordre si son Commandant est en Réserve Tactique. Les ordres sont révélés lorsque tous ont été donnés.</p>
+  <ul><li><strong>Avance :</strong> chaque unité peut effectuer une action de Mouvement ; lorsque les mouvements souhaités sont terminés, chaque unité peut effectuer une action de Tir ou de Combat.</li><li><strong>Tir Ajusté :</strong> chaque unité peut effectuer une action de Tir ou de Combat. Ajoutez 1 aux jets de touche des armes de tir et soustrayez 1 aux jets de touche des armes de mêlée.</li><li><strong>Assaut :</strong> chaque unité peut effectuer une action de Mouvement en doublant sa caractéristique Mouvement ; après les mouvements souhaités, chaque unité peut effectuer une action de Combat.</li></ul>
+  <p><strong>Absence d’ordre :</strong> un détachement sans pion Ordre ne peut pas exécuter d’ordre pendant la phase Action ; ses unités ne peuvent effectuer aucune action.</p>
+  <p><strong>Actions gratuites :</strong> une action gratuite permise par une règle ou un Atout ne compte pas comme action de l’ordre, ne modifie pas le nombre d’actions accordées et n’est pas affectée par les modificateurs propres aux ordres.</p>
+  <p><strong>Machines de guerre :</strong> les unités Super-Lourdes d’un détachement sous Avance ou Tir Ajusté peuvent effectuer une action de Tir et une action de Combat au lieu de choisir l’une des deux.</p>
+ </details>
+ <details class="rules-section"><summary>6. Phase d’Action : alternance et activation</summary>
+  <ul>
+   <li>Le joueur ayant l’Initiative commence. Les joueurs choisissent à tour de rôle un détachement et exécutent son ordre. Un joueur ne peut pas passer son tour lorsqu’il doit choisir un de ses détachements.</li>
+   <li>Chaque unité du détachement effectue les actions prévues par l’ordre, dans l’ordre choisi par le joueur. Une fois la première action de toutes les unités terminée, chacune peut effectuer sa deuxième action si l’ordre en prévoit une.</li>
+   <li>Quand toutes les actions du détachement sont terminées, retirez son pion Ordre. Si tous les détachements d’un joueur ont terminé, l’adversaire active ses détachements restants l’un après l’autre. La phase se termine lorsque tous les détachements ont exécuté leurs ordres.</li>
+   <li>Les actions possibles mentionnées dans l’extrait sont Mouvement, Tir et Combat. Les règles détaillées de Combat ne sont pas présentes dans les pages reçues.</li>
+  </ul>
+ </details>
+ <details class="rules-section"><summary>7. Mouvement, contact et retraite</summary>
+  <ul>
+   <li>Lors d’une action de Mouvement, déplacez toutes les figurines de l’unité dans la ou les directions souhaitées, jusqu’à une distance inférieure ou égale à leur caractéristique Mouvement. Aucune partie du socle ne peut dépasser cette distance et une figurine ne peut pas traverser d’autres figurines.</li>
+   <li>L’unité doit finir son mouvement en groupe. Si c’est impossible, le mouvement ne peut pas être effectué.</li>
+   <li>Les figurines ne traversent pas les éléments de terrain, mais peuvent les franchir verticalement en comptant la distance dans le mouvement total. Elles ne peuvent pas finir un mouvement à mi-hauteur.</li>
+   <li>Les unités ayant Vol peuvent se déplacer à travers les figurines et les éléments de terrain comme s’ils n’existaient pas, mais ne peuvent pas finir leur mouvement sur une autre figurine.</li>
+   <li>Une unité qui commence son mouvement en contact socle à socle avec une unité ennemie (sauf Aérodyne) doit rester immobile, battre en retraite ou engager.</li>
+   <li><strong>Battre en retraite :</strong> toutes les figurines doivent finir leur mouvement à plus de 1″ de toute figurine ennemie. Une unité qui bat en retraite ne peut pas effectuer d’action de Tir ou de Combat, sauf si elle est Titanesque ou peut Voler.</li>
+   <li><strong>Engager :</strong> chaque figurine peut se déplacer jusqu’à 3″ et doit finir au moins aussi près de la figurine ennemie la plus proche qu’au début du mouvement.</li>
+  </ul>
+ </details>
+ <details class="rules-section"><summary>8. Transports</summary>
+  <ul>
+   <li>La capacité d’un Transport indique combien de figurines amies et de quel type il peut embarquer. La capacité ne peut pas être dépassée ; indiquez à l’adversaire quelle unité embarque lors du déploiement.</li>
+   <li>Une unité qui finit un mouvement entièrement à 6″ ou moins d’un Transport ami peut embarquer. Retirez-la du champ de bataille et gardez-la de côté. Elle ne peut pas embarquer et débarquer au même tour.</li>
+   <li>Les unités embarquées ne font normalement rien et ne sont pas affectées par les règles visant d’autres unités à portée, sauf indication contraire. Pour déterminer si une unité est Hors de Commandement, mesurez depuis le Transport si elle-même ou son Commandant est embarqué.</li>
+   <li>Une unité embarquée peut débarquer par une action de Mouvement si le Transport n’a pas encore effectué d’action de Mouvement à cette phase. Placez toutes ses figurines en groupe, entièrement à 6″ ou moins du Transport ; elle ne peut pas se déplacer davantage pendant cette action.</li>
+   <li>Si un Transport est détruit, les unités à bord débarquent immédiatement avant son retrait. Une unité qui ne peut pas débarquer est détruite. Jetez un D6 pour chaque unité placée : sur 1, placez un pion Explosion à côté de cette unité.</li>
+  </ul>
+ </details>
+ <details class="rules-section"><summary>9. Tir et modificateurs visibles dans les extraits</summary>
+  <ul>
+   <li>Une unité effectuant une action de Tir tire avec toutes ses armes de tir, l’une après l’autre. Le nombre d’attaques est égal à la caractéristique Attaques de l’arme ; effectuez un jet de touche pour chaque attaque.</li>
+   <li>Choisissez une cible ennemie à portée de l’arme et visible de l’unité qui tire. En cas de doute sur la visibilité, baissez-vous pour vérifier si une partie de la cible est visible.</li>
+   <li>Une unité ne peut pas tirer sur des unités ennemies en contact socle à socle avec une ou plusieurs unités amies, sauf exceptions mentionnées pour les Bâtiments, Aérodyne, Super-Lourds et unités occupant un Terrain Défendable.</li>
+   <li>Une unité ne peut pas effectuer d’action de Tir si elle est elle-même en contact socle à socle avec une unité ennemie, sauf si elle a le mot-clé Bâtiment, Aérodyne ou Super-Lourd.</li>
+   <li>Les Personnages Légers ennemis sont des cibles masquées à moins qu’ils soient l’unité ennemie la plus proche de l’unité qui tire.</li>
+   <li><strong>Cible masquée :</strong> −1 aux jets de touche des armes de tir contre une cible masquée.</li>
+   <li><strong>Antiaérien :</strong> +2 aux jets de touche avec cette arme contre une unité Aérodyne.</li>
+   <li><strong>Sniper :</strong> +2 aux jets de touche avec cette arme contre les Personnages.</li>
+   <li><strong>Supersonique :</strong> −1 aux jets de touche des attaques d’armes de tir qui ciblent cette unité.</li>
+   <li><strong>Barrage :</strong> l’arme peut cibler une unité qui n’est pas visible de l’unité qui tire.</li>
+  </ul>
+ </details>
+ <details class="rules-section"><summary>10. Mesures et distances</summary>
+  <ul>
+   <li>Les distances sont mesurées en pouces entre les points les plus proches des socles. Pour une figurine sans socle, mesurez depuis le point le plus proche de sa coque.</li>
+   <li>Une figurine sans socle est en contact socle à socle si n’importe quelle partie de sa coque touche n’importe quelle partie de l’autre figurine.</li>
+   <li>Lorsqu’une règle affecte une unité entièrement à une certaine distance, elle ne s’applique que si toutes les figurines de l’unité sont entièrement à cette distance.</li>
+  </ul>
+ </details>
+
+ <details class="rules-section"><summary>11. Action de Combat et résolution des attaques</summary>
+  <h4>Choix des cibles</h4>
+  <ul>
+   <li>Lors d’une action de Combat, l’unité combat avec toutes ses armes de mêlée, une après l’autre.</li>
+   <li>Choisissez d’abord les unités ennemies ciblées. Une cible doit être en contact socle à socle avec l’unité qui combat. Si aucune unité ennemie n’est en contact socle à socle, l’unité ne peut pas effectuer d’action de Combat.</li>
+   <li>Si l’unité possède plusieurs armes de mêlée, elle peut cibler la même unité avec toutes ses armes ou répartir ses armes entre différentes unités ennemies. Déclarez quelle arme cible quelle unité avant de lancer les dés et résolvez toutes les attaques contre une cible avant de passer à la suivante.</li>
+  </ul>
+  <h4>Nombre d’attaques</h4>
+  <p>Pour chaque arme de mêlée, effectuez un nombre d’attaques égal à sa caractéristique Attaques. Si cette caractéristique est supérieure à 1, répartissez les attaques sur la même cible ou entre différentes unités ennemies. Déclarez cette répartition avant de lancer les dés. Effectuez un jet de touche par attaque.</p>
+  <h4>Étapes d’une attaque</h4>
+  <ol>
+   <li><strong>Jet de touche :</strong> lancez 1D6 par attaque. L’attaque touche si le résultat est égal ou supérieur à la Capacité de Tir de l’unité (Tir) ou à sa Capacité de Combat (Combat). Un 1 non modifié rate toujours ; un 6 non modifié réussit toujours. Pour une cible masquée au Tir, soustrayez 1 au jet de touche.</li>
+   <li><strong>Jet de blessure :</strong> pour chaque touche, lancez 1D12. Le résultat doit être égal ou supérieur à la Puissance antipersonnel (PAp) contre une unité Légère, ou à la Puissance antichar (PAc) contre une unité Lourde ou Super-Lourde. Un 1 non modifié rate toujours ; un 12 non modifié réussit toujours.</li>
+  </ol>
+  <h4>Attaques multiples</h4>
+  <p>Pour résoudre plusieurs attaques en même temps, elles doivent utiliser la même arme et cibler la même unité. Vous pouvez alors lancer ensemble tous les dés de touche, puis tous les dés de blessure.</p>
+  <h4>Pions Explosion</h4>
+  <p>Chaque attaque qui blesse avec succès ajoute un pion Explosion près de l’unité cible. S’il y a déjà un petit pion Explosion près de cette unité, remplacez-le par un grand pion Explosion ; les pions grands et petits comptent chacun comme un pion pour le test de Moral. Les pions Explosion sont résolus pendant la phase de Dégâts.</p>
+ </details>
+ <details class="rules-section"><summary>12. Phase de Dégâts : sauvegardes, Moral et destruction</summary>
+  <p>En commençant par le joueur ayant l’Initiative, les joueurs choisissent à tour de rôle une unité de leur armée ayant un ou plusieurs pions Explosion et résolvent ses dégâts. Les unités Super-Lourdes ayant des pions Explosion doivent être résolues avant les autres unités.</p>
+  <ol>
+   <li><strong>Vérifier la déroute :</strong> si l’unité a un pion Hors de Commandement à côté d’elle, elle est en déroute : retirez-la du champ de bataille avec tous ses pions. Une unité en déroute compte comme détruite.</li>
+   <li><strong>Jets de sauvegarde :</strong> effectuez un jet par pion Explosion : 1D6 pour chaque grand pion et 1D12 pour chaque petit pion. Le jet réussit si le résultat est égal ou supérieur à la caractéristique Sauvegarde de l’unité. Chaque sauvegarde ratée ajoute un pion Dégât. Un 1 non modifié rate toujours ; un résultat suffisamment élevé peut donc être impossible à atteindre, auquel cas le jet rate.</li>
+   <li><strong>Test de Moral :</strong> si l’unité n’est pas détruite après les sauvegardes, lancez 1D6 et ajoutez le nombre de pions Explosion (petits et grands ont la même valeur). Si le total est inférieur ou égal à la caractéristique Commandement, le test réussit. Sinon, il échoue et ajoute 1 pion Dégât. Retirez ensuite tous les pions Explosion de l’unité.</li>
+  </ol>
+  <h4>Conséquences des pions Dégât</h4>
+  <ul>
+   <li>Si le nombre de pions Dégât atteint la caractéristique Points de Vie de l’unité, celle-ci est immédiatement détruite et retirée du champ de bataille avec tous ses pions. Si toutes les unités d’un Détachement sont détruites, le Détachement l’est aussi.</li>
+   <li>Si le nombre de pions Dégât est supérieur à la moitié des Points de Vie de l’unité, elle subit des dégâts critiques : divisez par deux sa caractéristique Attaques et soustrayez 1 aux jets de touche de ses attaques effectuées avec des armes Lourdes. Placez un pion Dégâts Critiques comme aide-mémoire.</li>
+   <li>Lorsqu’un Commandant est détruit, nommez immédiatement un nouveau Commandant parmi les unités restantes du Détachement : choisissez celle ayant la caractéristique Commandement la plus élevée suivante ; en cas d’égalité, vous choisissez. Le nouveau Commandant ne devient pas Seigneur de Guerre, même s’il est un Personnage.</li>
+  </ul>
+  <h4>Destruction d’une unité Super-Lourde</h4>
+  <p>Quand une unité Super-Lourde est détruite, son contrôleur lance 1D12 avant de la retirer. Sur 10+, elle explose ou s’effondre : placez un pion Explosion près de chaque unité (sauf Super-Lourde) située à 6″ ou moins. Si l’unité détruite est un Transport, les unités à bord doivent tenter de débarquer avant que les pions Explosion soient attribués.</p>
+ </details>
+ <details class="rules-section"><summary>13. Terrain : obstacles, terrain défendable et bâtiments</summary>
+  <h4>Catégories et préparation</h4>
+  <p>Il existe trois catégories : Obstacles, Terrain Défendable et Bâtiments. Avant la bataille, mettez-vous d’accord sur la catégorie de chaque élément et, pour le Terrain Défendable, sur son empreinte au sol. Cette empreinte sert à mesurer les distances et à déterminer si une unité peut être en garnison.</p>
+  <h4>Obstacles</h4>
+  <ul>
+   <li>Les obstacles gênent les mouvements et peuvent bloquer la visibilité. Ils ne peuvent pas être choisis comme cibles d’une attaque.</li>
+   <li>Si une unité de Nuée, d’Infanterie ou de Bête est entièrement à 3″ ou moins d’un obstacle, et que l’unité qui tire est plus proche de cet obstacle que de sa cible, la cible est masquée.</li>
+   <li>Une unité peut combattre un ennemi au contact socle à socle avec un obstacle si l’unité qui attaque est elle-même au contact de ce même obstacle et à 2″ ou moins de la cible. Dans ce cas, les unités ne sont pas considérées comme étant en contact socle à socle pour les autres règles de combat décrites dans l’extrait.</li>
+  </ul>
+  <h4>Terrain Défendable et garnison</h4>
+  <ul>
+   <li>Le Terrain Défendable comprend notamment les Ruines, Bois, Débris de Bataille, Cratères et terrains Sector Mechanicus. Il gêne les mouvements et peut bloquer la visibilité ; il ne peut pas être la cible d’une attaque.</li>
+   <li>Les unités de Nuée, d’Infanterie et de Bête peuvent être placées en garnison si elles terminent une action de Mouvement à 6″ ou moins de l’élément, qu’aucune unité ennemie n’est au contact socle à socle avec lui et qu’il y a assez de place pour toutes les figurines. Les figurines doivent être entièrement sur ou dans l’empreinte ; elles n’ont pas à rester à ½″ les unes des autres tant qu’elles sont en garnison.</li>
+   <li>La portée et la visibilité d’une unité en garnison sont mesurées depuis l’empreinte de l’élément. Elle peut effectuer des actions de Tir et de Combat et être ciblée.</li>
+   <li>Une unité en garnison dans un Terrain Défendable est une cible masquée. Si son jet de sauvegarde non modifié est de 6+, il réussit quelle que soit sa caractéristique Sauvegarde.</li>
+   <li>Une unité en garnison peut quitter l’élément pendant une action de Mouvement : placez toutes ses figurines en groupe, entièrement à 6″ ou moins de l’élément. Elle ne peut pas se déplacer davantage pendant cette action. Si des ennemis sont au contact socle à socle avec l’élément, l’unité qui en sort compte comme ayant battu en retraite.</li>
+   <li>Les aptitudes d’aura d’une figurine en garnison ne s’étendent pas au-delà de l’empreinte. En revanche, toutes les unités en garnison dans le même élément sont automatiquement à portée de ses aptitudes d’aura.</li>
+   <li>Au déploiement, une unité peut être placée en garnison si l’élément est entièrement dans sa zone de déploiement.</li>
+  </ul>
+  <h4>Bâtiments</h4>
+  <p>Les Bâtiments sont des unités ayant le rôle tactique Fortification. Sauf indication contraire, un bâtiment est une unité amie ou ennemie. Il gêne les mouvements, peut bloquer la visibilité et peut être la cible d’une attaque.</p>
+ </details>
+ <details class="rules-section"><summary>14. Profils d’armes et catégories d’unités</summary>
+  <ul>
+   <li>Les armes sont classées en armes de mêlée, armes Légères et armes Lourdes. Les armes de mêlée ne servent qu’aux actions de Combat contre des unités ennemies en contact socle à socle.</li>
+   <li><strong>Portée :</strong> distance maximale d’une arme de tir. La mention « Mêlée » indique une arme de mêlée.</li>
+   <li><strong>Attaques (A) :</strong> nombre de dés à lancer. « Util. » signifie que la valeur est égale à la caractéristique Attaques actuelle de l’unité ; « +1 » ou « ×2 » modifie cette caractéristique.</li>
+   <li><strong>Puissance (PAp / PAc) :</strong> PAp est utilisée contre les unités Légères ; PAc contre les unités Lourdes ou Super-Lourdes.</li>
+   <li>Les unités appartiennent à l’une des catégories Légère, Lourde ou Super-Lourde. Cette catégorie détermine quelle valeur de Puissance est utilisée contre elles.</li>
+   <li>Les mots-clés de Faction et les autres mots-clés apparaissent sur les fiches techniques. Une règle qui cite un mot-clé ne s’applique qu’aux unités qui le possèdent.</li>
+  </ul>
+ </details>
+
+
+ <details class="rules-section"><summary>15. Organisation des Détachements et rôles tactiques</summary>
+  <h4>Principes généraux</h4>
+  <ul>
+   <li>Toutes les unités d’une armée doivent être organisées en Détachements. Il existe des Détachements de Base et des Détachements Spéciaux.</li>
+   <li>Une armée peut inclure n’importe quel nombre de Détachements de Base. Elle peut inclure jusqu’à trois Détachements Spéciaux pour chaque Détachement de Base.</li>
+   <li>Une unité ne peut appartenir qu’à un seul Détachement à la fois. Respectez les restrictions et limites propres au Détachement, notamment la Faction et le Rôle Tactique.</li>
+   <li>Les rôles tactiques visibles dans les pages fournies sont : QG, Troupes, Élite, Attaque Rapide, Soutien, Transport Assigné, Aéronef, Fortification et Seigneur des Batailles.</li>
+   <li>Dans les schémas, les choix rouges sont obligatoires (il faut en prendre au moins le minimum) ; les choix gris sont facultatifs, jusqu’au maximum indiqué. Les unités supplémentaires d’un même rôle doivent être intégrées à un autre Détachement.</li>
+  </ul>
+  <h4>Détachements de Base visibles dans les photos</h4>
+  <ul>
+   <li><strong>Bataillon :</strong> QG 0–3 ; Troupes 3–6 ; Élite 0–6 ; Attaque Rapide 0–3 ; Soutien 0–3. Jusqu’à 1 Transport Assigné pour chaque autre choix effectué. Même Faction requise. Bonus : aptitude de Faction correspondante et Objectif Sécurisé pour toutes les unités de Troupes du Détachement.</li>
+   <li><strong>Fer de lance :</strong> QG 0–2 ; Troupes 0–3 ; Élite 0–2 ; Attaque Rapide 0–2 ; Soutien 3–6. Jusqu’à 1 Transport Assigné pour chaque autre choix effectué. Même Faction requise ; aptitude de Faction correspondante.</li>
+   <li><strong>Détachement à dominante Élite (titre partiellement coupé sur la photo) :</strong> QG 0–2 ; Troupes 0–3 ; Élite 3–6 ; Attaque Rapide 0–2 ; Soutien 0–2. Jusqu’à 1 Transport Assigné pour chaque autre choix effectué. Même Faction requise ; aptitude de Faction correspondante.</li>
+   <li><strong>Super-Lourd :</strong> 3–5 Seigneurs des Batailles. Même Faction requise ; aptitude de Faction correspondante.</li>
+  </ul>
+  <h4>Détachements Spéciaux visibles dans les photos</h4>
+  <ul>
+   <li><strong>Patrouille :</strong> QG 0–2 ; Troupes 1–3 ; Élite 0–2 ; Attaque Rapide 0–2 ; Soutien 0–2. Jusqu’à 1 Transport Assigné pour chaque autre choix effectué. Même Faction requise. Si le Détachement inclut au moins 3 unités, ses unités gagnent l’aptitude de Faction correspondante.</li>
+   <li><strong>Escadrille :</strong> 1–5 Aéronefs. Même Faction requise ; ce Détachement ne peut recevoir que l’ordre Avance. Si le Détachement inclut au moins 3 unités, ses unités gagnent l’aptitude de Faction correspondante.</li>
+   <li><strong>Auxiliaire Super-Lourd :</strong> 1 Seigneur des Batailles ; aucune restriction et aucun bonus de Commandement.</li>
+   <li><strong>Réseau de Fortifications :</strong> 1–3 Fortifications ; ne peut recevoir que l’ordre Tir Ajusté.</li>
+   <li><strong>État-Major Suprême :</strong> QG 3–5 ; Élite 0–1 ; Seigneur des Batailles 0–1. Même Faction requise. Un seul par armée ; le Maître de Guerre doit être une unité de ce Détachement. Aptitude de Faction correspondante.</li>
+   <li><strong>Ad Hoc :</strong> un seul par armée, comprenant toutes les unités qui ne peuvent intégrer aucun des Détachements décrits. Aucune restriction ni bonus de Commandement. Le Commandant de ce Détachement ne peut pas être le Seigneur de Guerre.</li>
+  </ul>
+  <p><em>Attention :</em> un autre schéma de Détachement apparaît partiellement sur la photo, mais son titre n’est pas lisible. Ses choix visibles sont QG 0–2, Troupes 0–3, Élite 0–2, Attaque Rapide 0–2 et Soutien 0–2 ; il n’est donc pas nommé ici.</p>
+ </details>
+ <details class="rules-section"><summary>16. Aptitudes communes</summary>
+  <ul>
+   <li><strong>Antiaérien :</strong> ajoutez 2 aux jets de touche avec cette arme contre une unité Aéronef.</li>
+   <li><strong>Barrage :</strong> cette arme peut cibler des unités non visibles de l’unité qui tire.</li>
+   <li><strong>Brasier :</strong> les attaques de cette arme touchent automatiquement ; aucun jet de touche.</li>
+   <li><strong>Découvert :</strong> les unités embarquées peuvent tirer en mesurant portée et visibilité depuis le Transport, sauf si celui-ci est au contact socle à socle d’un ennemi. Les modificateurs négatifs de Tir du Transport s’appliquent aussi aux unités embarquées qui tirent.</li>
+   <li><strong>Destructeur :</strong> une blessure réussie avec cette arme place 2 pions Explosion au lieu d’un.</li>
+   <li><strong>Discrétion :</strong> soustrayez 1 aux jets de touche des armes de tir qui ciblent cette unité.</li>
+   <li><strong>Feu Sorcier :</strong> relancez les jets de blessure de cette arme contre les unités dont le Commandement est inférieur à celui de l’unité qui tire.</li>
+   <li><strong>Frappe en Profondeur :</strong> au déploiement, l’unité peut être placée en Réserves Tactiques. Lorsqu’elle arrive en renfort, placez-la n’importe où sur le champ de bataille à plus de 9″ de toute unité ennemie. Au plus la moitié des unités de l’armée peut être placée en Réserves Tactiques.</li>
+   <li><strong>Ignore les Dégâts (X+) :</strong> pour chaque sauvegarde ratée, lancez 1D6 ; sur un résultat égal ou supérieur au seuil X, aucun pion Dégât n’est placé. Une unité ayant plusieurs aptitudes Ignore les Dégâts ne peut en utiliser qu’une seule à chaque sauvegarde ratée.</li>
+   <li><strong>Infiltrateurs :</strong> au déploiement, l’unité peut être placée entièrement à 24″ ou moins de son Commandant de Détachement, hors de la zone de déploiement, à plus de 9″ de toute unité ennemie et pas dans la zone de déploiement adverse. Elle ne peut être placée en garnison que si l’élément est entièrement à 24″ ou moins de son Commandant. Elle ne reçoit pas de pion Commandement si elle est à plus de 24″ au début de la phase d’Ordres ; retirez-le si elle dépasse ensuite cette distance à la fin d’un Mouvement. En garnison, ses jets de sauvegarde non modifiés de 5+ réussissent automatiquement.</li>
+   <li><strong>Objectif Sécurisé :</strong> si une ou plusieurs unités avec cette aptitude sont à 6″ ou moins d’un pion Objectif et qu’aucune unité ennemie avec cette aptitude n’est à 6″ ou moins du même pion, vous contrôlez cet objectif.</li>
+   <li><strong>Sniper :</strong> ajoutez 2 aux jets de touche avec cette arme contre les Personnages.</li>
+   <li><strong>Supersonique :</strong> soustrayez 1 aux jets de touche des armes de tir qui ciblent cette unité. Les attaques de mêlée contre elle touchent automatiquement, sauf si l’attaquant peut Voler.</li>
+   <li><strong>Surcharge :</strong> avant d’attaquer, l’unité peut surcharger cette arme. Si elle le fait, ajoutez 1 aux jets de blessure avec cette arme jusqu’à la fin du tour ; chaque jet de touche non modifié de 1 inflige à la place 1 pion Explosion à l’unité qui tire.</li>
+   <li><strong>Tir Rapide :</strong> doublez les Attaques de l’arme si la cible est à mi-portée ou moins.</li>
+   <li><strong>Troupes de Terreur :</strong> soustrayez 1 au Commandement des unités tant qu’elles sont à 6″ ou moins d’au moins une unité ennemie avec cette aptitude.</li>
+   <li><strong>Usage Unique :</strong> cette arme ne peut effectuer des attaques qu’une seule fois par bataille.</li>
+  </ul>
+ </details>
+ <details class="rules-section"><summary>17. Aptitudes de Faction</summary>
+  <p>Un bonus de Commandement de Détachement donne aux unités une aptitude de Faction en fonction du mot-clé de Faction partagé. Aucune aptitude n’est accordée si le seul mot-clé de Faction commun est Imperium, Chaos, Aeldari ou Tyranids.</p>
+  <ul>
+   <li><strong>Adepta Sororitas — Martyre :</strong> chaque fois qu’une unité Personnage Adepta Sororitas de ce Détachement est détruite, générez 1 Atout de Commandement.</li>
+   <li><strong>Adeptus Astartes — Et Ils ne Connaîtront pas la Peur :</strong> relancez les tests de Moral ratés des unités Adeptus Astartes de ce Détachement.</li>
+   <li><strong>Adeptus Custodes — Élus de l’Empereur :</strong> les unités Adeptus Custodes de ce Détachement ne subissent pas de malus pour avoir subi des dégâts critiques.</li>
+   <li><strong>Adeptus Mechanicus — Bénédictions de l’Omnimessie :</strong> relancez les jets de sauvegarde de 1 des unités Adeptus Mechanicus de ce Détachement.</li>
+   <li><strong>Astra Militarum — Commandement Verbal :</strong> les unités Astra Militarum de ce Détachement peuvent utiliser la caractéristique Commandement de leur Commandant au lieu de la leur.</li>
+   <li><strong>Asuryani — Transe Guerrière :</strong> après un ordre Assaut et les actions de Mouvement, les unités Asuryani peuvent effectuer une action de Tir à la place d’une action de Combat ; elles ne peuvent alors attaquer qu’avec des armes Légères.</li>
+   <li><strong>Drukhari — La Puissance par la Souffrance :</strong> les unités Drukhari de ce Détachement ont Ignore les Dégâts (6+).</li>
+   <li><strong>Genestealer Cults — Embuscade du Culte :</strong> les unités Genestealer Cults Légères ont Frappe en Profondeur. Après une action de Mouvement, une unité Genestealer Cults Légère peut se replier dans l’ombre au lieu de se déplacer : retirez-la du champ de bataille, jusqu’à 3 pions Dégât peuvent être retirés, puis replacez-la lors d’un tour suivant. Les conditions de distance aux ennemis et aux pions Explosion décrites dans le livre s’appliquent ; les unités en Réserves Tactiques qui se replient comptent comme détruites si elles ne sont pas replacées.</li>
+   <li><strong>Heretic Astartes — Que Brûle la Galaxie :</strong> relancez les jets de blessure de 1 pour les attaques des unités Heretic Astartes de ce Détachement.</li>
+   <li><strong>Imperial Knights — Lances de Knights :</strong> une unité Imperial Knights de ce Détachement devient un Personnage et Seigneur de Guerre si elle est le Commandant. Elle gagne un Trait de Maître de Guerre ; si elle est déjà votre Maître de Guerre, elle en a deux. Relancez les doublons lors de leur détermination.</li>
+   <li><strong>Legiones Daemonica — Invulnérabilité Démoniaque :</strong> lorsqu’une unité Legiones Daemonica de ce Détachement subit des dégâts, vous pouvez lancer 1D12 pour l’un de ses jets de sauvegarde au lieu d’1D6.</li>
+   <li><strong>Necrons — Métal Vivant :</strong> au début de chaque tour, lancez 1D6 pour chaque pion Dégât près de chaque unité Necrons du Détachement ; pour chaque résultat de 5+, retirez 1 pion Dégât de l’unité concernée.</li>
+   <li><strong>Orks — Waaagh! :</strong> chaque fois qu’un jet de touche non modifié de 6+ est obtenu pour une attaque d’une unité Orks, vous pouvez immédiatement effectuer 1 attaque supplémentaire contre la même cible avec la même arme. Cette attaque supplémentaire ne peut pas en générer d’autres.</li>
+   <li><strong>Questor Traitoris — Cours Déchues :</strong> une unité Questor Traitoris de ce Détachement devient un Personnage et Seigneur de Guerre si elle est le Commandant. Elle gagne un Trait de Maître de Guerre ; si elle est déjà votre Maître de Guerre, elle en a deux. Relancez les doublons.</li>
+   <li><strong>T’au Empire — Pour le Bien Suprême :</strong> avec l’ordre Tir Ajusté, jusqu’à la fin du tour, les unités T’au peuvent tirer même si des ennemis sont au contact socle à socle avec elles et peuvent cibler les unités ennemies au contact avec des unités T’au amies. Elles subissent toutefois −1 aux jets de touche pour ces attaques.</li>
+   <li><strong>Flottes-Ruches Tyranids — Synapse :</strong> les unités de ce Détachement réussissent automatiquement leurs tests de Moral tant qu’elles sont à 12″ ou moins d’une unité Synapse amie.</li>
+  </ul>
+ </details>
+ <details class="rules-section"><summary>18. Traits de Maître de Guerre (D12)</summary>
+  <p>Si le Maître de Guerre a le mot-clé Seigneur de Guerre et partage au moins un mot-clé de Faction avec toutes les autres unités de l’armée (sauf les unités Fortifications), lancez 1D12 lorsqu’il est désigné pour déterminer son Trait :</p>
+  <ol>
+   <li><strong>Maître Stratège :</strong> augmentez de 2 la limite d’Atouts de Commandement de votre main tant que cette unité est en vie.</li>
+   <li><strong>Fureur Vertueuse :</strong> ajoutez 1 à la caractéristique Attaques de cette unité.</li>
+   <li><strong>Adepte de la Discrétion :</strong> cette unité ne peut être ciblée par une attaque de tir que si elle est l’unité ennemie la plus proche de l’unité qui tire.</li>
+   <li><strong>Armes de Maître :</strong> ajoutez 1 aux jets de blessure des attaques de cette unité.</li>
+   <li><strong>Tacticien Suprême :</strong> au début de la phase d’Ordres, si cette unité est sur le champ de bataille ou embarquée dans un Transport sur le champ de bataille, lancez 1D6 ; sur 4+, générez 1 Atout de Commandement supplémentaire.</li>
+   <li><strong>Commandant Héroïque :</strong> augmentez de 6″ la portée des aptitudes d’aura de cette unité qui affectent les unités amies.</li>
+   <li><strong>Présence Exaltante :</strong> ajoutez 1 au Commandement des unités amies tant qu’elles sont à 12″ ou moins de cette unité.</li>
+   <li><strong>Réputation Effroyable :</strong> les unités ennemies soustraient 1 à leur Commandement tant qu’elles sont à 6″ ou moins de cette unité.</li>
+   <li><strong>Discipline Martiale :</strong> lorsque les unités battent en retraite, les unités amies à 6″ ou moins de cette unité peuvent tout de même effectuer des actions de Tir ou de Combat pendant cette phase.</li>
+   <li><strong>Preneur de Têtes :</strong> relancez les jets de blessure des attaques de cette unité qui ciblent des Personnages ennemis.</li>
+   <li><strong>Survivant Né :</strong> ajoutez 1 aux Points de Vie de cette unité.</li>
+   <li><strong>Champ de Force Relique :</strong> une fois par phase de Dégâts, vous pouvez lancer 1D12 pour l’un des jets de sauvegarde de cette unité au lieu d’1D6.</li>
+  </ol>
+ </details>
+
+ <div class="card rules-caveat"><strong>Portée de ce résumé</strong><p>Ce guide est limité aux pages photographiées (pages photographiées des règles de base, des Détachements, des aptitudes communes, des aptitudes de Faction et des Traits de Maître de Guerre). Il ne remplace pas le livre : les règles détaillées des missions, de certaines aptitudes et des éléments de terrain non visibles dans les photos ne sont pas encore documentées ici. Les règles de la mission et les fiches techniques peuvent ajouter des exceptions.</p></div>
+</div>
+</section></main><footer>APOCALYPSE COMPANION <span>·</span> Projet indépendant, non officiel</footer><script defer src="app.js?v=65"></script>
 <script id="command-decks-v54">
 (()=> {
  const $=id=>document.getElementById(id), get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
@@ -300,7 +558,7 @@
  };
  
  const dataMode=$('dataMode');
- const showDataView=()=>{const mode=dataMode?.value||'database';$('dataDatabaseView')?.classList.toggle('active',mode==='database');$('dataCardsView')?.classList.toggle('active',mode==='cards');};
+ const showDataView=()=>{const mode=dataMode?.value||'database';$('dataDatabaseView')?.classList.toggle('active',mode==='database');$('dataCardsView')?.classList.toggle('active',mode==='cards');$('dataRulesView')?.classList.toggle('active',mode==='rules');};
  dataMode?.addEventListener('change',showDataView);showDataView();
 
 })();

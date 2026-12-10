@@ -1686,15 +1686,32 @@ function renderBattle(){
    <div class="eyebrow">PHASE ACTION · TOUR ${turn}</div>
    <h3>Activation alternée</h3>
    <p>Les joueurs activent leurs détachements <strong>à tour de rôle</strong> : un joueur active un détachement, puis l’autre joueur active un des siens, et ainsi de suite jusqu’à ce que tous les détachements aient été activés ou que les joueurs décident de ne plus en activer.</p>
-   <p class="sub">L’application suit uniquement les activations de l’armée sélectionnée. Elle ne choisit pas le joueur qui doit activer et ne résout aucune action automatiquement.</p>
+   <p class="sub">L’application suit uniquement les activations de l’armée sélectionnée. Elle ne choisit pas le joueur qui doit activer et ne résout aucune action automatiquement. Les deux joueurs révèlent leurs ordres après les avoir attribués secrètement, puis activent leurs détachements en alternance.</p>
+   <details class="action-shooting-modifiers" open>
+    <summary>Rappel des modificateurs de tir</summary>
+    <ul>
+     <li><strong>Cible masquée :</strong> −1 aux jets de touche des attaques effectuées avec des armes de tir contre une cible masquée.</li>
+     <li><strong>Antiaérien :</strong> +2 aux jets de touche des attaques effectuées avec cette arme contre une unité Aérodyne.</li>
+     <li><strong>Sniper :</strong> +2 aux jets de touche des attaques effectuées avec cette arme contre les Personnages.</li>
+     <li><strong>Supersonique :</strong> −1 aux jets de touche des attaques effectuées avec des armes de tir qui ciblent cette unité.</li>
+    </ul>
+    <p class="sub">Aptitude Barrage : l’arme peut cibler une unité qui n’est pas visible de l’unité qui tire. Vérifiez les aptitudes inscrites sur les fiches des unités et des armes avant chaque tir.</p>
+    <p class="sub">Ces rappels ne calculent pas automatiquement les modificateurs : appliquez ceux qui correspondent à la situation et aux règles de votre partie.</p>
+   </details>
    <div class="orders-overview-stats"><span><strong>${activated}</strong> activé(s)</span><span><strong>${actionDet.length-activated}</strong> restant(s)</span><span><strong>${actionDet.length}</strong> détachement(s) actif(s)</span></div>
    <div class="orders-progress-track"><span style="width:${actionDet.length?Math.round(activated/actionDet.length*100):0}%"></span></div>
   </section>`+(actionDet.length?actionDet.map(d=>{
    const id=String(d.id),isDone=!!actionMarks[id],assigned=orderFor(a,d);
    const liveUnits=activeBattleUnits(a).filter(u=>String(u.detachmentId)===id);
+   const orderDetails={
+    avance:'Chaque unité peut effectuer 1 action de Mouvement. Lorsque toutes les unités que vous souhaitez déplacer ont terminé, chacune peut ensuite effectuer 1 action de Tir ou 1 action de Combat.',
+    tir:'Chaque unité peut effectuer 1 action de Tir ou 1 action de Combat. Pour cette action, ajoutez 1 aux jets de touche des attaques avec des armes de tir et soustrayez 1 aux jets de touche des attaques avec des armes de mêlée.',
+    assaut:'Chaque unité peut effectuer 1 action de Mouvement en doublant sa caractéristique de Mouvement. Lorsque les unités que vous souhaitez déplacer ont terminé, chacune peut ensuite effectuer 1 action de Combat.'
+   };
    return `<article class="action-detachment-card ${isDone?'action-done':''}">
     <div class="action-detachment-head"><div><strong>${esc(detName(d))}</strong><small>${liveUnits.length} unité(s) active(s)</small></div><span class="order-status ${isDone?'assigned':'pending'}">${isDone?'ACTION EFFECTUÉE':'EN ATTENTE'}</span></div>
     <div class="action-order-reminder"><span>Ordre attribué à la phase précédente</span><strong>${esc(orderLabel(assigned))}</strong></div>
+    <p class="action-order-detail">${esc(orderDetails[assigned]||'Aucun ordre enregistré pour ce détachement. Vérifiez son ordre avant de résoudre son activation.')}</p>
     <label class="action-done-check"><input type="checkbox" data-action-done="${esc(id)}" ${isDone?'checked':''}><span>Action du détachement effectuée</span></label>
    </article>`;
   }).join(''):'<p class="notice">Aucun détachement actif à activer pour cette armée.</p>');
