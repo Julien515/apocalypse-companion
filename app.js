@@ -1339,8 +1339,14 @@ const batchDarkAngels = [
 ];
 units.push(...batchDarkAngels);
 // Import des fiches extraites des 40 PDF fournis. Les fiches déjà transcrites manuellement restent prioritaires.
+const loadedPdfCatalogue = Array.isArray(window.pdfCatalogue) ? window.pdfCatalogue : null;
+if (!loadedPdfCatalogue || loadedPdfCatalogue.length === 0) {
+  console.error('Catalogue PDF absent : catalogue-pdf.js ne s’est pas chargé.');
+  const count = $('#unitCount');
+  if (count) count.textContent = 'Erreur : catalogue des factions non chargé. Rechargez la page ; si le problème persiste, vérifiez que catalogue-pdf.js est bien publié à la racine du site.';
+}
 const knownUnits=new Set(units.map(u=>(u.faction+'|'+u.name).toLowerCase()));
-for(const u of (window.pdfCatalogue || [])){const key=(u.faction+'|'+u.name).toLowerCase();if(!knownUnits.has(key)){units.push(u);knownUnits.add(key)}}
+for(const u of (loadedPdfCatalogue || [])){const key=(u.faction+'|'+u.name).toLowerCase();if(!knownUnits.has(key)){units.push(u);knownUnits.add(key)}}
 const factionFilter=$('#unitFaction');
 [...new Set(units.map(u=>u.faction))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;factionFilter.appendChild(o)});
 

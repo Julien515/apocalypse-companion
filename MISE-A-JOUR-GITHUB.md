@@ -39,4 +39,4 @@ Les transcriptions sources restent conservées. Les profils ou équipements non 
 - Cache du site et versions des ressources passés en v10.
 
 
-Correctif v11 : le catalogue PDF est exposé via `window.pdfCatalogue` afin que la bibliothèque charge les fiches et reconstruise la liste complète des factions. Le cache du service worker et les versions des scripts ont été incrémentés.
+Correctif v12 : le catalogue PDF est exposé via `window.pdfCatalogue` afin que la bibliothèque charge les fiches et reconstruise la liste complète des factions. Le cache du service worker et les versions des scripts ont été incrémentés.
