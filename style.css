@@ -225,3 +225,16 @@
 .unit-marker-controls input{accent-color:var(--accent,#c65b2b)}
 .unit-marker-controls label small{font-size:.78em;color:var(--muted,#777)}
 .unit-marker-controls input:disabled+*{opacity:.5}
+
+/* V61 — alternance et suivi des activations de détachements */
+.action-overview{margin:4px 0 16px;padding:16px;border:1px solid var(--line,#d8d2c8);border-left:4px solid var(--accent,#c65b2b);border-radius:12px;background:var(--soft,#f3f1ed)}
+.action-overview h3{margin:6px 0 10px}
+.action-overview p{line-height:1.5;margin:8px 0}
+.action-detachment-card{margin:10px 0;padding:14px 16px;border:1px solid var(--line,#d8d2c8);border-radius:10px;background:var(--panel,#fff)}
+.action-detachment-card.action-done{border-color:var(--success,#6b9b70);background:var(--soft,#f3f1ed)}
+.action-detachment-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.action-detachment-head>div{display:flex;flex-direction:column;gap:4px}
+.action-detachment-head small,.action-order-reminder span{color:var(--muted,#777);font-size:.84rem}
+.action-order-reminder{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:12px 0;padding:9px 11px;border-radius:8px;background:var(--soft,#f3f1ed)}
+.action-done-check{display:flex;align-items:center;gap:9px;margin-top:12px;font-weight:650;cursor:pointer}
+.action-done-check input{accent-color:var(--accent,#c65b2b);width:18px;height:18px}

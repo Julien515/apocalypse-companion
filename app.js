@@ -1575,12 +1575,16 @@ function activeDetachments(a){
  return (a?.detachments||[]).filter(d=>(d.units||[]).some(u=>aliveIds.has(String(u.instanceId))));
 }
 function ordersComplete(a){return !!a && activeDetachments(a).every(d=>!!orderFor(a,d));}
-function phaseComplete(i,a){return i===1?ordersComplete(a):done.includes(i);}
+function actionsComplete(a){
+ const active=activeDetachments(a),marks=get(`ac_action_done_${turn}:${a?.id||'none'}`,{});
+ return active.length>0&&active.every(d=>!!marks[String(d.id)]);
+}
+function phaseComplete(i,a){return i===1?ordersComplete(a):i===2?(actionsComplete(a)||done.includes(i)):done.includes(i);}
 function battleRuleText(i){
  const texts=[
   ['Initiative','Au début de chaque tour, les deux joueurs lancent 1D12. Le meilleur résultat donne l’Initiative pour le reste du tour. En cas d’égalité, l’Initiative revient au joueur qui ne l’avait pas au tour précédent. Au premier tour, en cas d’égalité, elle revient au joueur qui a terminé son déploiement en premier.'],
   ['Ordres','Attribuez un ordre à chaque détachement comportant encore au moins une unité active. Les détachements entièrement détruits sont exclus. La phase se valide automatiquement lorsque tous les détachements actifs ont reçu un ordre.'],
-  ['Action','Résolvez les actions des unités encore présentes dans la partie. Utilisez le rappel des profils pour consulter les caractéristiques et aptitudes.'],
+  ['Action','Activez les détachements à tour de rôle et cochez chaque action terminée.'],
   ['Dégâts','Résolvez les dégâts et leurs effets. Retirez ici les profils détruits de la partie en cours ; cela ne supprime pas les unités de votre liste d’armée.']
  ];
  return texts[i]||['',''];
@@ -1673,6 +1677,33 @@ function renderBattle(){
  $$('[data-cancel-order]').forEach(b=>b.onclick=()=>{
   const army=getArmy(battleArmyId),d=getDetachment(army,b.dataset.cancelOrder);if(!army||!d)return;
   delete pendingOrderSelections[`${turn}:${army.id}:${d.id}`];renderBattle();
+ });
+ if(orders&&stageIndex===2){
+  const actionMarks=get(`ac_action_done_${turn}:${a?.id||'none'}`,{});
+  const actionDet=activeDetachments(a);
+  const activated=actionDet.filter(d=>!!actionMarks[String(d.id)]).length;
+  orders.innerHTML=`<section class="action-overview">
+   <div class="eyebrow">PHASE ACTION · TOUR ${turn}</div>
+   <h3>Activation alternée</h3>
+   <p>Les joueurs activent leurs détachements <strong>à tour de rôle</strong> : un joueur active un détachement, puis l’autre joueur active un des siens, et ainsi de suite jusqu’à ce que tous les détachements aient été activés ou que les joueurs décident de ne plus en activer.</p>
+   <p class="sub">L’application suit uniquement les activations de l’armée sélectionnée. Elle ne choisit pas le joueur qui doit activer et ne résout aucune action automatiquement.</p>
+   <div class="orders-overview-stats"><span><strong>${activated}</strong> activé(s)</span><span><strong>${actionDet.length-activated}</strong> restant(s)</span><span><strong>${actionDet.length}</strong> détachement(s) actif(s)</span></div>
+   <div class="orders-progress-track"><span style="width:${actionDet.length?Math.round(activated/actionDet.length*100):0}%"></span></div>
+  </section>`+(actionDet.length?actionDet.map(d=>{
+   const id=String(d.id),isDone=!!actionMarks[id],assigned=orderFor(a,d);
+   const liveUnits=activeBattleUnits(a).filter(u=>String(u.detachmentId)===id);
+   return `<article class="action-detachment-card ${isDone?'action-done':''}">
+    <div class="action-detachment-head"><div><strong>${esc(detName(d))}</strong><small>${liveUnits.length} unité(s) active(s)</small></div><span class="order-status ${isDone?'assigned':'pending'}">${isDone?'ACTION EFFECTUÉE':'EN ATTENTE'}</span></div>
+    <div class="action-order-reminder"><span>Ordre attribué à la phase précédente</span><strong>${esc(orderLabel(assigned))}</strong></div>
+    <label class="action-done-check"><input type="checkbox" data-action-done="${esc(id)}" ${isDone?'checked':''}><span>Action du détachement effectuée</span></label>
+   </article>`;
+  }).join(''):'<p class="notice">Aucun détachement actif à activer pour cette armée.</p>');
+ }
+ $$('[data-action-done]').forEach(c=>c.onchange=()=>{
+  const army=getArmy(battleArmyId);if(!army)return;
+  const key=`ac_action_done_${turn}:${army.id}`,marks=get(key,{});
+  marks[String(c.dataset.actionDone)]=c.checked;
+  put(key,marks);renderBattle();
  });
  const action=$('#battleActionProfiles');
  const fullBattleUnit=(u)=>{const source=units.find(x=>String(x.id)===String(u.id)&&(!u.faction||x.faction===u.faction));return source?{...source,...u,profile:source.profile||u.profile,weapons:source.weapons||[],abilities:source.abilities||[],keywords:source.keywords||u.keywords||[],factionKeywords:source.factionKeywords||u.factionKeywords||[],sourceText:source.sourceText||''}:u};
