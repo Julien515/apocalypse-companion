@@ -40,3 +40,11 @@ Les transcriptions sources restent conservées. Les profils ou équipements non 
 
 
 Correctif v12 : le catalogue PDF est exposé via `window.pdfCatalogue` afin que la bibliothèque charge les fiches et reconstruise la liste complète des factions. Le cache du service worker et les versions des scripts ont été incrémentés.
+
+
+Version 13 : le catalogue PDF est embarqué dans app.js. Il n’est plus nécessaire de charger catalogue-pdf.js séparément pour alimenter le filtre des factions.
+
+
+## Version 14 — intégration des recueils complémentaires
+
+Catalogue conservé et enrichi avec les fiches extraites des 10 PDF complémentaires. Les fiches Dark Angels déjà présentes ne sont pas dupliquées. Les rôles tactiques des nouvelles entrées sont marqués « À vérifier » tant que le symbole officiel de chaque fiche n’a pas été contrôlé visuellement ; aucun rôle n’est inventé.
