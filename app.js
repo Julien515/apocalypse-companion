@@ -1340,7 +1340,7 @@ const batchDarkAngels = [
 units.push(...batchDarkAngels);
 // Import des fiches extraites des 40 PDF fournis. Les fiches déjà transcrites manuellement restent prioritaires.
 const knownUnits=new Set(units.map(u=>(u.faction+'|'+u.name).toLowerCase()));
-for(const u of pdfCatalogue){const key=(u.faction+'|'+u.name).toLowerCase();if(!knownUnits.has(key)){units.push(u);knownUnits.add(key)}}
+for(const u of (window.pdfCatalogue || [])){const key=(u.faction+'|'+u.name).toLowerCase();if(!knownUnits.has(key)){units.push(u);knownUnits.add(key)}}
 const factionFilter=$('#unitFaction');
 [...new Set(units.map(u=>u.faction))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;factionFilter.appendChild(o)});
 
