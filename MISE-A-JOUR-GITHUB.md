@@ -74,3 +74,11 @@ Les rôles déjà vérifiés à partir des symboles officiels sont conservés. L
 - Déplacement des calculateurs de dégâts, mission et transports dans cet onglet.
 - Ajout d'une synthèse consultable des règles photographiées : transports, tir, combat, phase de dégâts, terrain défendable et mission Assaut apocalyptique.
 - Les règles sont présentées comme aide-mémoire ; les fiches techniques et le texte complet du livre restent prioritaires.
+
+
+## Version 36 — dégâts par unité / figurine
+- Remplacement du calculateur de dégâts global par une liste d'entrées par unité/figurine du Détachement.
+- Pour chaque entrée : Commandement, Sauvegarde, Points de Vie, dégâts déjà subis, petits et grands pions Explosion.
+- Génération des dés de sauvegarde à lancer (D12 pour chaque petit pion, D6 pour chaque grand pion).
+- Indication du test de Moral : 1D6 + nombre total de pions Explosion, comparé au Commandement.
+- Conservation locale des entrées et de leurs valeurs.

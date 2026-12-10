@@ -124,3 +124,14 @@
 #rules .reference-columns h4{margin:12px 0 6px}
 #rules .reference-columns h4:first-child{margin-top:0}
 #rules .reference-columns li{line-height:1.45}
+
+/* V36 — roster dégâts */
+.damage-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.damage-figure{border:1px solid var(--line,#ccc);border-radius:10px;padding:12px;min-width:0}
+.damage-figure-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.damage-figure label{display:block;font-size:.88rem;margin:7px 0}
+.damage-figure input{display:block;width:100%;margin-top:4px}
+.damage-instruction{padding:10px 0;border-bottom:1px solid var(--line,#ccc);line-height:1.55}
+.damage-instruction:last-child{border-bottom:0}
+.text-button{border:0;background:transparent;text-decoration:underline;cursor:pointer;color:var(--text)}
+@media(max-width:700px){.damage-roster{grid-template-columns:1fr}}

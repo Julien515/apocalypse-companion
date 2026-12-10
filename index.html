@@ -18,24 +18,13 @@
   <h2>Règles spéciales et aide de jeu</h2><h3>Outils de résolution</h3>
   <p class="muted">Les jets restent réalisés par les joueurs. L’outil mémorise les résultats saisis et applique les seuils décrits dans les pages du livre.</p>
   <div class="rules-grid">
-    <section class="rule-module">
-      <h4>Phase de Dégâts</h4>
-      <label>Unité concernée<input id="rtUnit" placeholder="Nom de l’unité"></label>
-      <div class="two-inputs">
-        <label>Points de Vie<input id="rtWounds" type="number" min="1" value="2"></label>
-        <label>Commandement<input id="rtCommand" type="number" min="1" value="3"></label>
-      </div>
-      <div class="two-inputs">
-        <label>Pions Explosion<input id="rtExplosions" type="number" min="0" value="1"></label>
-        <label>Dégâts déjà subis<input id="rtDamageBefore" type="number" min="0" value="0"></label>
-      </div>
-      <div class="two-inputs">
-        <label>Sauvegardes ratées<input id="rtFailedSaves" type="number" min="0" value="0"></label>
-        <label>Jet de Moral (D6)<input id="rtMorale" type="number" min="1" max="6" value="3"></label>
-      </div>
-      <button type="button" class="primary" id="rtResolveDamage">Résoudre les dégâts</button>
-      <div id="rtDamageResult" class="rule-result" aria-live="polite">Saisissez les résultats des dés pour obtenir la résolution.</div>
-      <p class="small-note">Rappel : le test de Moral est réussi si D6 + pions Explosion est supérieur au Commandement. En cas d’échec, ajoutez 1 Dégât. À partir de la moitié des PV en Dégâts, les dégâts sont critiques.</p>
+    <section class="rule-module damage-roster-module">
+      <h4>Phase de Dégâts — figurines du Détachement</h4>
+      <p>Ajoutez chaque unité/figurine concernée, puis attribuez-lui ses pions Explosion. L’outil indique les dés à lancer à partir de sa Sauvegarde et de son Commandement. Il ne lance pas les dés à votre place.</p>
+      <div id="damageRoster" class="damage-roster"></div>
+      <button type="button" class="secondary" id="addDamageFigure">＋ Ajouter une figurine / unité</button>
+      <div class="rule-result" id="damageRosterInstructions" aria-live="polite">Aucune figurine ajoutée. Ajoutez une entrée pour préparer les jets de sauvegarde et de Moral.</div>
+      <p class="small-note">Règle : grand pion Explosion = 1 jet de sauvegarde au D6 ; petit pion Explosion = 1 jet de sauvegarde au D12. Puis, si l’unité survit, test de Moral : 1D6 + nombre total de pions Explosion. Si le résultat est inférieur ou égal au Commandement, le test échoue et 1 pion Dégât est ajouté. Un 1 non modifié rate toujours un jet de sauvegarde.</p>
     </section>
     <section class="rule-module">
       <h4>Mission — Assaut apocalyptique</h4>
@@ -151,4 +140,4 @@
     </div>
   </details>
 </div></section>
-</main><footer>APOCALYPSE COMPANION <span>·</span> Projet indépendant, non officiel</footer><script defer src="app.js?v=35"></script></body></html>
+</main><footer>APOCALYPSE COMPANION <span>·</span> Projet indépendant, non officiel</footer><script defer src="app.js?v=36"></script></body></html>

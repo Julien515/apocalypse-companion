@@ -1646,3 +1646,63 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
    persist();
  });
 })();
+
+
+/* V36 — préparation des jets de dégâts entrée par entrée pour les unités d'un Détachement. */
+(()=>{
+ const root=document.getElementById('damageRoster');
+ if(!root || root.dataset.ready==='1') return;
+ root.dataset.ready='1';
+ const storageKey='ac_damage_roster_v1';
+ let entries=[];
+ try{entries=JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{}
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(entries))}catch{}};
+ const render=()=>{
+   root.innerHTML=entries.map((e,i)=>`<article class="damage-figure" data-index="${i}">
+     <div class="damage-figure-head"><b>Entrée ${i+1}</b><button type="button" class="text-button remove-damage-figure" data-i="${i}">Retirer</button></div>
+     <label>Unité / figurine<input data-field="name" data-i="${i}" value="${esc(e.name)}" placeholder="Nom de l’unité ou de la figurine"></label>
+     <div class="two-inputs">
+       <label>Commandement<input data-field="command" data-i="${i}" type="number" min="1" value="${e.command??3}"></label>
+       <label>Sauvegarde<input data-field="save" data-i="${i}" type="text" value="${esc(e.save??'6+')} " placeholder="ex. 6+"></label>
+     </div>
+     <div class="two-inputs">
+       <label>Points de Vie<input data-field="wounds" data-i="${i}" type="number" min="1" value="${e.wounds??2}"></label>
+       <label>Dégâts déjà subis<input data-field="damage" data-i="${i}" type="number" min="0" value="${e.damage??0}"></label>
+     </div>
+     <div class="two-inputs">
+       <label>Petits pions Explosion<input data-field="small" data-i="${i}" type="number" min="0" value="${e.small??0}"></label>
+       <label>Grands pions Explosion<input data-field="large" data-i="${i}" type="number" min="0" value="${e.large??0}"></label>
+     </div>
+   </article>`).join('');
+   root.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('change',()=>{
+     const i=Number(el.dataset.i), f=el.dataset.field;
+     entries[i][f]=['name','save'].includes(f)?el.value:Math.max(0,Number(el.value||0));
+     persist(); instructions();
+   }));
+   root.querySelectorAll('.remove-damage-figure').forEach(b=>b.addEventListener('click',()=>{
+     entries.splice(Number(b.dataset.i),1);persist();render();instructions();
+   }));
+ };
+ const instructions=()=>{
+   const out=document.getElementById('damageRosterInstructions');
+   if(!entries.length){out.textContent='Aucune figurine ajoutée. Ajoutez une entrée pour préparer les jets de sauvegarde et de Moral.';return}
+   out.innerHTML=entries.map((e,i)=>{
+     const small=Math.max(0,Number(e.small||0)),large=Math.max(0,Number(e.large||0)),total=small+large;
+     const cmd=Math.max(1,Number(e.command||1)),hp=Math.max(1,Number(e.wounds||1)),dmg=Math.max(0,Number(e.damage||0));
+     const save=esc(e.save||'non renseignée'),name=esc(e.name||`Entrée ${i+1}`);
+     if(!total)return `<div class="damage-instruction"><b>${name}</b> : aucun pion Explosion attribué.</div>`;
+     const destroyed=dmg>=hp;
+     return `<div class="damage-instruction"><b>${name}</b> — ${total} pion(s) Explosion<br>
+       ${destroyed?'<b>Déjà détruite selon les dégâts saisis :</b> ne préparez pas de nouveaux jets.':`Sauvegardes à effectuer (Sauvegarde ${save}) : ${small?`<b>${small} jet(s) de D12</b> pour les petits pions` :''}${small&&large?' ; ':''}${large?`<b>${large} jet(s) de D6</b> pour les grands pions`:''}.<br>
+       Si l’unité survit aux sauvegardes : <b>1D6 + ${total}</b> (nombre de pions Explosion) contre Commandement <b>${cmd}</b>.<br>
+       Résultat requis pour réussir le Moral : strictement supérieur à ${cmd-total}. En pratique, lancez 1D6 et ajoutez ${total} ; si le total est inférieur ou égal à ${cmd}, le test échoue et ajoute 1 Dégât.`}
+       <span class="small-note">Dégâts saisis : ${dmg}/${hp} PV.</span></div>`;
+   }).join('');
+ };
+ document.getElementById('addDamageFigure')?.addEventListener('click',()=>{
+   entries.push({name:'',command:3,save:'6+',wounds:2,damage:0,small:0,large:0});
+   persist();render();instructions();
+ });
+ render();instructions();
+})();
