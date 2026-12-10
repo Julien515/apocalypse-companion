@@ -1546,12 +1546,16 @@ function renderBattle(){
  const a=getArmy(battleArmyId);if(window.renderBattleCardDraw)window.renderBattleCardDraw(a,turn,battleCasualties);const alive=activeBattleUnits(a),all= (a?.detachments||[]).flatMap(d=>(d.units||[]).map(u=>({...u,detachmentId:d.id,detachmentName:detName(d)})));
  $('#turnNum').textContent=turn;
  const orderDone=ordersComplete(a);
+ const activePhaseIndex=phases.findIndex((_,i)=>!phaseComplete(i,a));
+ const stageIndex=activePhaseIndex<0?phases.length-1:activePhaseIndex;
  $('#phases').innerHTML=phases.map(([name,desc],i)=>{
-  const checked=phaseComplete(i,a);
-  const disabled=i===1;
-  const phaseLabel=`<label class="phase ${checked?'done':''} ${disabled?'phase-auto':''}"><input type="checkbox" data-phase="${i}" ${checked?'checked':''} ${disabled?'disabled':''}><span>${name}<small>${desc}${i===1?' · validation automatique selon les ordres attribués':''}</small></span></label>`;
-  return phaseLabel+(i===1?`<div class="battle-orders-inline"><p class="sub">Attribuez un ordre à chaque détachement encore actif. Un détachement entièrement détruit n’a plus besoin d’ordre.</p><div id="battleOrders" class="stack"></div></div>`:'');
+  const checked=phaseComplete(i,a),disabled=i===1,active=i===stageIndex;
+  return `<div class="battle-phase-step ${checked?'done':''} ${active?'current':''}"><label class="phase ${checked?'done':''} ${disabled?'phase-auto':''}"><input type="checkbox" data-phase="${i}" ${checked?'checked':''} ${disabled?'disabled':''}><span><strong>${name}</strong><small>${desc}${i===1?' · validation automatique selon les ordres attribués':''}</small></span></label>${active?'<span class="phase-current-marker">ÉTAPE ACTIVE</span>':''}</div>`;
  }).join('');
+ const stageHeading=$('#battleStageHeading');
+ if(stageHeading){const [stageName,stageDesc]=phases[stageIndex]||['Tour terminé','Toutes les étapes sont terminées.'];stageHeading.innerHTML=`<h3>${esc(stageName)}</h3><p class="sub">${esc(stageDesc)}</p>`;}
+ const stageOrders=$('#battleOrders');
+ if(stageOrders)stageOrders.innerHTML=stageIndex===1?'<p class="sub">Attribuez un ordre à chaque détachement encore actif. Un détachement entièrement détruit n’a plus besoin d’ordre.</p>':'<p class="notice">Les informations et actions de cette étape sont affichées ici. Les jets de dés et décisions restent entre les mains du joueur.</p>';
  $$('[data-phase]').forEach(c=>c.onchange=()=>{
   const n=+c.dataset.phase;if(n===1)return;
   done=c.checked?[...new Set([...done,n])]:done.filter(x=>x!==n);
@@ -1559,7 +1563,7 @@ function renderBattle(){
  });
  const orders=$('#battleOrders');
  const orderable=activeDetachments(a);
- if(orders)orders.innerHTML=orderable.length?orderable.map(d=>{
+ if(orders&&stageIndex===1)orders.innerHTML+=orderable.length?orderable.map(d=>{
   const type=detachmentTypes[d.type],current=orderFor(a,d);
   const opts=[['avance','Avance'],['assaut','Assaut'],['tir','Tir Ajusté']];
   const orderVisual={avance:{icon:'➜',hint:'Se déplacer et prendre position',className:'advance'},assaut:{icon:'⚔',hint:'Engager l’ennemi au combat',className:'assault'},tir:{icon:'◎',hint:'Privilégier les attaques à distance',className:'shoot'}};

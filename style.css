@@ -147,3 +147,26 @@
 .common-ability p{margin:0 0 7px;line-height:1.5}
 .common-ability p:last-child{margin-bottom:0}
 @media(max-width:700px){.common-abilities-grid{grid-template-columns:1fr}}
+
+/* V55 — tableau de bord de bataille : progression verticale et espace de phase */
+.battle-dashboard{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,2fr);gap:16px;align-items:stretch}
+.battle-rail{display:flex;flex-direction:column;gap:12px;min-width:0}
+.battle-progress-card{flex:1;min-height:520px}
+.battle-phase-rail{display:flex;flex-direction:column;gap:0;margin-top:12px;position:relative}
+.battle-phase-step{position:relative;padding:0 0 22px 14px;border-left:2px solid var(--line,#ddd);margin-left:10px}
+.battle-phase-step:last-child{border-left-color:transparent;padding-bottom:4px}
+.battle-phase-step:before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--surface,#fff);border:2px solid var(--muted,#999)}
+.battle-phase-step.done:before{background:var(--accent,#c65b2b);border-color:var(--accent,#c65b2b)}
+.battle-phase-step.current:before{width:14px;height:14px;left:-8px;top:7px;border-color:var(--accent,#c65b2b);background:var(--accent,#c65b2b);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,#c65b2b) 18%,transparent)}
+.battle-phase-step .phase{display:flex;align-items:flex-start;gap:9px;margin:0;padding:0;background:transparent;border:0}
+.battle-phase-step .phase input{margin-top:4px;flex:0 0 auto}
+.battle-phase-step .phase span{display:flex;flex-direction:column;gap:4px}
+.battle-phase-step .phase strong{font-size:1rem}
+.battle-phase-step .phase small{color:var(--muted);line-height:1.4}
+.battle-phase-step.current .phase strong{color:var(--accent,#c65b2b)}
+.phase-current-marker{display:inline-block;margin:7px 0 0 27px;font-size:.65rem;font-weight:800;letter-spacing:.08em;color:var(--accent,#c65b2b)}
+.battle-workspace{display:flex;flex-direction:column;gap:14px;min-width:0}
+.battle-hand{order:0}.battle-stage{order:1;min-height:300px}.battle-stage h3{font-size:1.45rem;margin:5px 0}.battle-secondary-grid,.battle-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.battle-rules{order:2}
+.battle-reference-grid{order:3}.battle-dashboard .order-card{margin-top:12px}
+@media(max-width:850px){.battle-dashboard{grid-template-columns:1fr}.battle-progress-card{min-height:0}.battle-phase-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.battle-phase-step{padding-bottom:6px}.battle-secondary-grid,.battle-reference-grid{grid-template-columns:1fr}}
+@media(min-width:851px){.battle-rail{position:sticky;top:74px;align-self:stretch;min-height:calc(100vh - 110px)}.battle-progress-card{display:flex;flex-direction:column}.battle-phase-rail{flex:1}}
