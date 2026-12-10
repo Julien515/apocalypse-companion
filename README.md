@@ -36,12 +36,3 @@ Site : https://julien515.github.io/apocalypse-companion/
 - Les données sont stockées dans `localStorage` sur l'appareil. Effacer les données du site ou changer de navigateur peut les supprimer : effectuer une sauvegarde du navigateur avant une mise à jour majeure.
 
 Projet indépendant, non officiel. Warhammer 40,000 et ses éléments associés appartiennent à leurs ayants droit.
-
-
-## Intégration Adepta Sororitas (première série)
-- 27 fiches françaises extraites de *Adepta Sororitas – Gardiennes de la Foi* (pages 2 à 28).
-- Fiche Sororitas Repressor enrichie depuis le PDF officiel anglais de 2 pages.
-- Les rôles tactiques des fiches Sororitas sont renseignés à partir du symbole imprimé sur chaque fiche et marqués comme validés.
-- Les profils de caractéristiques et les mots-clés sont structurés ; les transcriptions sources intégrales sont conservées.
-- Les armes/options des 27 fiches françaises restent à structurer et vérifier avant d'être présentées comme données complètes.
-- Lorsqu'une fiche possède un rôle tactique validé, l'ajout à un détachement utilise automatiquement ce rôle officiel.
