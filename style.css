@@ -59,3 +59,21 @@
 .battle-casualty-row button{flex-shrink:0}
 #nextTurn:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:850px){.battle-layout{grid-template-columns:1fr}.battle-sidebar{position:static}.battle-casualty-row{align-items:flex-start}}
+
+/* Disposition bataille : commandes à gauche, suivi au centre, références à droite */
+.battle-layout{display:grid;grid-template-columns:minmax(210px,.68fr) minmax(300px,1.25fr) minmax(280px,1fr);gap:14px;align-items:start}
+.battle-reference{min-width:0;display:grid;gap:12px}
+.battle-reference .card{min-width:0}
+.battle-reference h3{margin-top:0}
+.battle-reference p{font-size:12px;color:var(--muted);line-height:1.45}
+.battle-detachment{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.battle-detachment summary{cursor:pointer;list-style:none;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.battle-detachment summary::-webkit-details-marker{display:none}
+.battle-detachment summary:after{content:'＋';color:var(--muted);font-weight:700}
+.battle-detachment[open] summary:after{content:'−'}
+.battle-detachment summary small{color:var(--muted);white-space:nowrap}
+.battle-detachment-content{padding:0 8px 8px;display:grid;gap:7px}
+.battle-detachment-content .battle-profile{padding:9px}
+.battle-faction{margin:0 0 10px}
+@media(max-width:1050px){.battle-layout{grid-template-columns:minmax(190px,.65fr) minmax(0,1.35fr)}.battle-reference{grid-column:2;grid-row:2}.battle-sidebar{grid-row:1;grid-column:1}.battle-main{grid-column:2;grid-row:1}}
+@media(max-width:700px){.battle-layout{grid-template-columns:1fr}.battle-sidebar,.battle-main,.battle-reference{grid-column:1;grid-row:auto}.battle-sidebar{position:static}}

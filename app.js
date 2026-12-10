@@ -1565,9 +1565,10 @@ function renderBattle(){
   setOrder(army,d,v);renderBattle();
  });
  const action=$('#battleActionProfiles');
- if(action)action.innerHTML=alive.length?alive.map(u=>`<article class="battle-profile"><div><strong>${esc(u.name)}</strong><small>${esc(u.detachmentName)} · ${esc(u.role||'Rôle non renseigné')} · ${Number(u.power)||0} PR</small><div class="battle-stats">${Object.entries(u.profile||{}).map(([k,v])=>`<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div></div></article>`).join(''):'<p class="notice">Aucun profil actif à rappeler. Les unités retirées sont considérées détruites pour cette partie.</p>';
+ const byDetachment=(list)=>{const groups=new Map();list.forEach(u=>{const key=u.detachmentId||u.detachmentName; if(!groups.has(key))groups.set(key,{name:u.detachmentName,units:[]});groups.get(key).units.push(u)});return [...groups.values()]};
+ if(action)action.innerHTML=alive.length?byDetachment(alive).map((g,i)=>`<details class="battle-detachment" ${i===0?'':''}><summary><strong>${esc(g.name)}</strong><small>${g.units.length} unité(s) active(s)</small></summary><div class="battle-detachment-content">${g.units.map(u=>`<article class="battle-profile"><div><strong>${esc(u.name)}</strong><small>${esc(u.role||'Rôle non renseigné')} · ${Number(u.power)||0} PR</small><div class="battle-stats">${Object.entries(u.profile||{}).map(([k,v])=>`<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div></div></article>`).join('')}</div></details>`).join(''):'<p class="notice">Aucun profil actif à rappeler. Les unités retirées sont considérées détruites pour cette partie.</p>';
  const damage=$('#battleDamageProfiles');
- if(damage)damage.innerHTML=alive.length?alive.map(u=>`<div class="battle-casualty-row"><span><strong>${esc(u.name)}</strong><small>${esc(u.detachmentName)} · ${esc(u.role||'')}</small></span><button class="textbutton" data-kill-unit="${esc(u.instanceId)}">Retirer (détruit)</button></div>`).join(''):'<p class="notice">Tous les profils ont été retirés de la partie en cours.</p>';
+ if(damage)damage.innerHTML=alive.length?byDetachment(alive).map(g=>`<details class="battle-detachment"><summary><strong>${esc(g.name)}</strong><small>${g.units.length} unité(s) active(s)</small></summary><div class="battle-detachment-content">${g.units.map(u=>`<div class="battle-casualty-row"><span><strong>${esc(u.name)}</strong><small>${esc(u.role||'')}</small></span><button class="textbutton" data-kill-unit="${esc(u.instanceId)}">Retirer (détruit)</button></div>`).join('')}</div></details>`).join(''):'<p class="notice">Tous les profils ont été retirés de la partie en cours.</p>';
  $$('[data-kill-unit]').forEach(b=>b.onclick=()=>{
   const uid=String(b.dataset.killUnit),unit=alive.find(u=>String(u.instanceId)===uid);
   if(!unit||!confirm(`Retirer ${unit.name} de la partie en cours ? Cette action ne modifiera pas la liste d’armée.`))return;
@@ -1578,7 +1579,7 @@ function renderBattle(){
   const currentIndex=phases.findIndex((_,i)=>!phaseComplete(i,a));
   const idx=currentIndex<0?phases.length-1:currentIndex;
   const [ruleTitle,ruleText]=battleRuleText(idx);
-  rulePanel.innerHTML=`<div class="eyebrow">RAPPEL DE L’ÉTAPE</div><h3>${esc(ruleTitle)}</h3><p>${esc(ruleText)}</p><small>Rappel d’organisation basé sur les étapes configurées dans l’application ; consultez votre livre de règles pour les règles détaillées et les séquences officielles.</small>`;
+  rulePanel.innerHTML=`<div class="eyebrow">RÈGLES & RAPPELS DE L’ARMÉE</div><h3>${esc(a?.name||'Aucune armée sélectionnée')}</h3><p class="battle-faction">Faction : ${esc(a?.faction||'Non renseignée')}</p><div class="divider"></div><div class="eyebrow">RAPPEL DE L’ÉTAPE</div><h3>${esc(ruleTitle)}</h3><p>${esc(ruleText)}</p><small>Rappel d’organisation basé sur les étapes configurées dans l’application ; consultez votre livre de règles pour les règles détaillées et les séquences officielles.</small>`;
  }
  const allDone=phases.every((_,i)=>phaseComplete(i,a));
  const next=$('#nextTurn');
