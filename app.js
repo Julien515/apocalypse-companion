@@ -1,3 +1,4 @@
+// Apocalypse Companion — build v15 (catalogue 1,496 fiches; cache busting corrigé)
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
