@@ -15,3 +15,28 @@
 #detachmentCapacity{margin-top:12px}
 #database .unitcard .unithead{align-items:flex-start}
 #database .unitcard .roleline{margin-bottom:8px}
+
+/* v25 — masquer les badges de validation à côté du rôle dans les profils */
+.unitcard .roleline em { display:none !important; }
+
+/* v26 — atelier de création de liste avec vue globale des détachements */
+.builder-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:16px;align-items:start}
+.builder-left,.builder-right{min-width:0}
+.army-total-panel{position:sticky;top:66px;z-index:3;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 16px;margin:0 0 12px;border:1px solid #806638;border-radius:13px;background:linear-gradient(120deg,#302b20,#19232b);box-shadow:0 8px 24px #0003}
+.army-total-panel .eyebrow{width:100%;margin-bottom:0}
+.army-total-panel strong{font-size:30px;line-height:1;color:var(--gold)}
+.army-total-panel small{color:var(--muted);font-size:12px}
+.army-overview{position:sticky;top:66px;max-height:calc(100vh - 84px);overflow:auto;padding-right:3px}
+.overview-heading{padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--panel);margin-bottom:12px}
+.overview-heading h3{margin:5px 0}
+.overview-heading small,.overview-det-head small,.overview-unit small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.overview-detachment{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}
+.overview-det-head,.overview-unit{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.overview-det-head{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.overview-units{display:grid;gap:7px;padding-top:9px}
+.overview-unit{font-size:12px;padding:6px 0;border-bottom:1px solid #34445166}
+.overview-unit:last-child{border-bottom:0}
+.overview-unit>span{min-width:0}
+.overview-unit strong{display:block;overflow-wrap:anywhere}
+.overview-unit .textbutton{flex-shrink:0}
+@media(max-width:850px){.builder-layout{grid-template-columns:1fr}.army-total-panel,.army-overview{position:static}.army-overview{max-height:none;overflow:visible}.builder-right{order:2}.builder-left{order:1}}
