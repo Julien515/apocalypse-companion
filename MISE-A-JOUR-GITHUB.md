@@ -53,3 +53,8 @@ Catalogue conservé et enrichi avec les fiches extraites des 10 PDF complémenta
 ## Version 16 — intégration de 12 recueils supplémentaires
 
 Import des fiches Harlequins, Heretic Astartes, Imperial Knights, Legiones Daemonica, Nécrons, Orks, Space Wolves, T’au Empire, Thousand Sons, Tyranids, Unaligned et Ynnari. Les doublons exacts faction/unité sont ignorés. Les transcriptions sources sont conservées ; les rôles tactiques et profils d’armes restent à vérifier/structurer lorsque non extraits automatiquement. Cache renouvelé en v16.
+
+
+## Version 17 — attribution tactique du catalogue
+
+Les rôles déjà vérifiés à partir des symboles officiels sont conservés. Les autres unités reçoivent une proposition tactique fondée sur les mots-clés, le nom et les éléments descriptifs de la fiche (personnage, transport, aéronef, fortification, unité lourde, cavalerie, unité de ligne). Les propositions restent explicitement non vérifiées et leur justification/confiance est stockée pour permettre une validation visuelle ultérieure.
