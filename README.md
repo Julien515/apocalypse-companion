@@ -30,7 +30,8 @@ Site : https://julien515.github.io/apocalypse-companion/
 ## Données et limites à connaître
 
 - Les anciennes unités enregistrées dans une armée sont conservées et migrées dans la rubrique « unités non affectées ». Il faut les affecter à un détachement et vérifier leur rôle tactique.
-- Le rôle tactique des fiches du catalogue n'est pas encore structuré de façon fiable pour les 920 entrées. Lors de l'ajout, le joueur doit choisir le rôle selon sa fiche de référence. « À définir » ne satisfait aucun choix obligatoire.
+- Les fiches ajoutées depuis les cinq nouveaux PDF disposent d'un rôle tactique confirmé par le symbole officiel. Les fiches plus anciennes sans symbole indexé restent « À définir » et doivent être vérifiées sur leur document de référence.
+- Les 203 nouvelles fiches conservent leur transcription intégrale ; le profil de base a été structuré lorsqu'il était lisible. Les profils d'armes et options ne sont pas encore tous convertis en champs séparés.
 - Les règles de détachement sont transcrites depuis les photographies fournies. Certaines règles détaillées (notamment les transports assignés, les Maîtres de Guerre, les ordres complets et les interactions spéciales) nécessitent encore les pages de référence correspondantes avant automatisation.
 - Les aptitudes de faction sont affichées comme aide de jeu. L'application ne résout pas automatiquement les effets de jeu ni les jets de dés.
 - Les données sont stockées dans `localStorage` sur l'appareil. Effacer les données du site ou changer de navigateur peut les supprimer : effectuer une sauvegarde du navigateur avant une mise à jour majeure.
@@ -45,3 +46,11 @@ Projet indépendant, non officiel. Warhammer 40,000 et ses éléments associés 
 - Les profils de caractéristiques et les mots-clés sont structurés ; les transcriptions sources intégrales sont conservées.
 - Les armes/options des 27 fiches françaises restent à structurer et vérifier avant d'être présentées comme données complètes.
 - Lorsqu'une fiche possède un rôle tactique validé, l'ajout à un détachement utilise automatiquement ce rôle officiel.
+
+
+## Mise à jour v10 — nouvelles factions et rôles tactiques
+- Catalogue porté à 1 150 entrées.
+- 203 nouvelles fiches ajoutées depuis les PDF Adeptus Astartes, Adeptus Custodes, Adeptus Mechanicus, Agents of the Imperium et Astra Militarum.
+- Deux fiches déjà présentes ont reçu le rôle tactique confirmé par leur symbole officiel.
+- Les fiches ajoutées conservent le texte intégral de leur page source ; le profil de base est structuré lorsqu’il a pu être extrait sans ambiguïté. Les profils d’armes/options ne sont pas encore tous convertis en champs séparés.
+- La bibliothèque affiche le rôle tactique et son statut de confirmation.

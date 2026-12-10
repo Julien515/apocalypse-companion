@@ -3,7 +3,7 @@
 Cette version corrige l'affichage du catalogue dans les deux interfaces du projet :
 
 - **Application Expo / mobile** : l'écran Bibliothèque lit maintenant le catalogue réel, avec recherche, filtre par faction, profils, rôle tactique, statut de validation et détails de fiche.
-- **Application web / GitHub Pages** : les 947 fiches indexées sont chargées depuis `catalogue-pdf.js` dans `index.html`.
+- **Application web / GitHub Pages** : les 1 150 fiches indexées sont chargées depuis `catalogue-pdf.js` dans `index.html`.
 - **Cache** : version du service worker incrémentée afin de forcer le téléchargement des nouveaux fichiers.
 
 ## Publication
@@ -13,7 +13,7 @@ Cette version corrige l'affichage du catalogue dans les deux interfaces du proje
 4. Sur mobile, fermer puis rouvrir l'application. Sur le web, actualiser la page ; si nécessaire, vider les données du site pour retirer un ancien cache.
 
 ## Contrôle du catalogue
-- 947 entrées dans le catalogue indexé.
+- 1 150 entrées dans le catalogue indexé après la mise à jour v10.
 - 28 entrées Adepta Sororitas : 27 fiches du document français et 1 Sororitas Repressor du document anglais.
 - Le rôle tactique est affiché comme validé uniquement lorsque le champ `roleVerified` est vrai.
 
@@ -27,3 +27,13 @@ Les transcriptions sources restent conservées. Les profils ou équipements non 
 - Cache et fichiers CSS/JS versionnés en v09.
 
 **Important pour GitHub :** ouvrir le dossier `apocalypse-companion-main` dans l'archive et téléverser ses fichiers directement à la racine du dépôt (`index.html`, `app.js`, `catalogue-pdf.js`, `sw.js`, etc.). Ne pas téléverser le dossier parent comme sous-dossier du dépôt.
+
+
+## Mise à jour v10 — cinq recueils de fiches et rôles tactiques
+- Ajout des fiches extraites des cinq PDF fournis : Adeptus Astartes, Adeptus Custodes, Adeptus Mechanicus, Agents of the Imperium et Astra Militarum.
+- 203 nouvelles entrées ajoutées ; 2 fiches déjà présentes ont reçu le rôle tactique officiel issu du symbole de leur fiche.
+- Catalogue total : 1 150 entrées au total.
+- Les rôles tactiques officiels sont enregistrés dans `tacticalRole`, `roleVerified` et `roleSource`.
+- Les fiches ajoutées conservent leur transcription PDF intégrale. Les profils et armements de ces nouvelles entrées ne sont pas encore tous structurés en champs séparés ; le texte source reste consultable.
+- L’interface Bibliothèque affiche maintenant le rôle tactique et précise s’il est confirmé par le symbole officiel. Les PR non relevés sont signalés au lieu d’afficher une valeur inventée.
+- Cache du site et versions des ressources passés en v10.
