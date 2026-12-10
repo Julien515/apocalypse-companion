@@ -1345,6 +1345,13 @@ const factionFilter=$('#unitFaction');
 [...new Set(units.map(u=>u.faction))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;factionFilter.appendChild(o)});
 
 let armies=get('ac_armies',[]),rules=get('ac_rules',[]),turn=get('ac_turn',1),done=get('ac_done',[]),notes=get('ac_notes','');
+/* Protection contre les anciennes sauvegardes locales mal formées. */
+if(!Array.isArray(armies)) armies=[];
+if(!Array.isArray(rules)) rules=[];
+if(!Array.isArray(done)) done=[];
+if(!Number.isFinite(Number(turn)) || Number(turn)<1) turn=1;
+if(typeof notes!=='string') notes=String(notes??'');
+
 let battleArmyId=get('ac_battle_army','');
 let orderLog=get('ac_order_log',{});
 const phases=[['Initiative','Déterminer l’initiative du tour'],['Ordres','Donner les ordres aux détachements'],['Action','Résoudre les actions des unités'],['Dégâts','Résoudre les dégâts et leurs effets']];
@@ -1419,4 +1426,9 @@ $('#saveRule').onclick=()=>{const title=$('#ruleTitle').value.trim(),text=$('#ru
 $('#nextTurn').onclick=()=>{turn++;done=[];put('ac_turn',turn);put('ac_done',done);renderBattle()};$('#prevTurn').onclick=()=>{turn=Math.max(1,turn-1);done=[];put('ac_turn',turn);put('ac_done',done);renderBattle()};$('#battleNotes').value=notes;$('#saveNotes').onclick=()=>{notes=$('#battleNotes').value;put('ac_notes',notes);alert('Notes enregistrées sur cet appareil.')};
 $('#unitSearch').oninput=renderUnits;$('#unitFaction').onchange=renderUnits;$('#armyTarget').onchange=renderDetachmentTarget;$('#detachmentArmy').onchange=renderParentDetachment;$('#detachmentType').onchange=()=>{const t=detachmentTypes[$('#detachmentType').value];$('#parentDetachment').disabled=t?.kind!=='special';renderParentDetachment()};$('#battleArmy').onchange=()=>{battleArmyId=$('#battleArmy').value;put('ac_battle_army',battleArmyId);renderBattle()};
 function renderAll(){renderArmies();renderArmyTarget();renderDetachmentSelectors();renderBattle()}
-renderAll();renderRules();renderUnits();renderBattle();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+/* La bibliothèque est rendue en premier : une erreur dans les données d'armée ne doit pas la masquer. */
+try{renderUnits()}catch(err){console.error('Erreur bibliothèque Apocalypse Companion:',err);const count=$('#unitCount'),list=$('#unitList');if(count)count.textContent='Erreur de chargement du catalogue — consultez la console.';if(list)list.innerHTML='<p class="notice">Le catalogue n’a pas pu être affiché. Rechargez la page après avoir vérifié les données locales.</p>'}
+try{renderAll()}catch(err){console.error('Erreur initialisation armées/bataille:',err)}
+try{renderRules()}catch(err){console.error('Erreur règles sauvegardées:',err);const list=$('#ruleList');if(list)list.innerHTML='<p class="notice">Les notes sauvegardées sont illisibles. La bibliothèque reste disponible.</p>'}
+try{renderBattle()}catch(err){console.error('Erreur initialisation bataille:',err)}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));

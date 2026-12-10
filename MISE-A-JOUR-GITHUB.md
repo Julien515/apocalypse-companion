@@ -18,3 +18,12 @@ Cette version corrige l'affichage du catalogue dans les deux interfaces du proje
 - Le rôle tactique est affiché comme validé uniquement lorsque le champ `roleVerified` est vrai.
 
 Les transcriptions sources restent conservées. Les profils ou équipements non structurés ne sont pas déclarés comme complètement vérifiés.
+
+
+## Correction v09 — bibliothèque qui reste visible
+- Les sauvegardes locales anciennes ou mal formées sont normalisées au démarrage.
+- La bibliothèque est affichée avant le rendu des autres écrans, afin qu'une erreur dans les armées ou les notes ne bloque plus le catalogue.
+- Les erreurs des autres écrans sont isolées et consignées dans la console.
+- Cache et fichiers CSS/JS versionnés en v09.
+
+**Important pour GitHub :** ouvrir le dossier `apocalypse-companion-main` dans l'archive et téléverser ses fichiers directement à la racine du dépôt (`index.html`, `app.js`, `catalogue-pdf.js`, `sw.js`, etc.). Ne pas téléverser le dossier parent comme sous-dossier du dépôt.
