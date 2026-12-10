@@ -1349,8 +1349,41 @@ if (!loadedPdfCatalogue || loadedPdfCatalogue.length === 0) {
   const count = $('#unitCount');
   if (count) count.textContent = 'Erreur : catalogue des factions non chargé. Rechargez la page ; si le problème persiste, vérifiez que catalogue-pdf.js est bien publié à la racine du site.';
 }
-const knownUnits=new Set(units.map(u=>(u.faction+'|'+u.name).toLowerCase()));
-for(const u of (loadedPdfCatalogue || [])){const key=(u.faction+'|'+u.name).toLowerCase();if(!knownUnits.has(key)){units.push(u);knownUnits.add(key)}}
+// Fusion du catalogue PDF : les fiches déjà présentes reçoivent aussi les métadonnées
+// tactiques du PDF, au lieu d'être simplement ignorées comme des doublons.
+const normalizeUnitKey = value => String(value || '')
+  .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+  .toLowerCase().replace(/^\\s*(un|une)\\s+/, '')
+  .replace(/[^a-z0-9]+/g, ' ').trim();
+const unitIndex = new Map();
+for (const existing of units) {
+  const key = normalizeUnitKey(existing.faction) + '|' + normalizeUnitKey(existing.name);
+  if (!unitIndex.has(key)) unitIndex.set(key, existing);
+}
+for (const pdfUnit of (loadedPdfCatalogue || [])) {
+  const key = normalizeUnitKey(pdfUnit.faction) + '|' + normalizeUnitKey(pdfUnit.name);
+  const existing = unitIndex.get(key);
+  if (existing) {
+    // Le profil déjà saisi reste prioritaire ; seules les métadonnées manquantes
+    // ou génériques sont enrichies depuis la fiche PDF.
+    if (pdfUnit.tacticalRole && (!existing.tacticalRole ||
+        ['À définir', 'A définir', 'À vérifier', 'A vérifier'].includes(existing.tacticalRole))) {
+      existing.tacticalRole = pdfUnit.tacticalRole;
+    }
+    if (pdfUnit.roleVerified === true) existing.roleVerified = true;
+    if (pdfUnit.roleSource) existing.roleSource = pdfUnit.roleSource;
+    if (pdfUnit.roleStatus) existing.roleStatus = pdfUnit.roleStatus;
+    if (pdfUnit.recommendedTacticalRole && !existing.recommendedTacticalRole) {
+      existing.recommendedTacticalRole = pdfUnit.recommendedTacticalRole;
+    }
+    if (pdfUnit.recommendedRoleBasis && !existing.recommendedRoleBasis) {
+      existing.recommendedRoleBasis = pdfUnit.recommendedRoleBasis;
+    }
+  } else {
+    units.push(pdfUnit);
+    unitIndex.set(key, pdfUnit);
+  }
+}
 const factionFilter=$('#unitFaction');
 [...new Set(units.map(u=>u.faction))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;factionFilter.appendChild(o)});
 
