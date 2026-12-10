@@ -48,3 +48,8 @@ Version 13 : le catalogue PDF est embarqué dans app.js. Il n’est plus nécess
 ## Version 14 — intégration des recueils complémentaires
 
 Catalogue conservé et enrichi avec les fiches extraites des 10 PDF complémentaires. Les fiches Dark Angels déjà présentes ne sont pas dupliquées. Les rôles tactiques des nouvelles entrées sont marqués « À vérifier » tant que le symbole officiel de chaque fiche n’a pas été contrôlé visuellement ; aucun rôle n’est inventé.
+
+
+## Version 16 — intégration de 12 recueils supplémentaires
+
+Import des fiches Harlequins, Heretic Astartes, Imperial Knights, Legiones Daemonica, Nécrons, Orks, Space Wolves, T’au Empire, Thousand Sons, Tyranids, Unaligned et Ynnari. Les doublons exacts faction/unité sont ignorés. Les transcriptions sources sont conservées ; les rôles tactiques et profils d’armes restent à vérifier/structurer lorsque non extraits automatiquement. Cache renouvelé en v16.
