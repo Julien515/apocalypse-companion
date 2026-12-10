@@ -1,30 +1,20 @@
-# Apocalypse Companion — paquet de mise à jour
+# Mise à jour – bibliothèque des unités
 
-Cette archive contient une copie complète du site à déposer à la racine du dépôt GitHub Pages.
+Cette version corrige l'affichage du catalogue dans les deux interfaces du projet :
 
-## Installation recommandée
-1. Téléchargez et décompressez `apocalypse-companion-github-update.zip`.
-2. Faites d'abord une sauvegarde de votre dépôt GitHub actuel.
-3. Dans `Julien515/apocalypse-companion`, remplacez les fichiers à la racine par ceux de l'archive.
-4. Vérifiez que `catalogue-pdf.js`, `manifest.webmanifest`, `icon-192.png` et `icon-512.png` sont bien présents après le remplacement.
-5. Validez avec **Commit changes**.
-6. Ouvrez le site sur Safari. Fermez l'ancien onglet puis rouvrez le site si l'ancienne version reste en cache.
+- **Application Expo / mobile** : l'écran Bibliothèque lit maintenant le catalogue réel, avec recherche, filtre par faction, profils, rôle tactique, statut de validation et détails de fiche.
+- **Application web / GitHub Pages** : les 947 fiches indexées sont chargées depuis `catalogue-pdf.js` dans `index.html`.
+- **Cache** : version du service worker incrémentée afin de forcer le téléchargement des nouveaux fichiers.
 
-## Fonctionnalités livrées
-- Armée → détachements → unités.
-- Détachements de base et spéciaux relevés sur les pages photographiées.
-- Contrôles de composition connus et rattachement des détachements spéciaux.
-- Aptitudes de faction transcrites des pages photographiées.
-- Ordres par détachement et par tour, restrictions Escadrille / Fortifications.
-- Historique des ordres et phases de tour.
-- Sauvegarde JSON export/import.
+## Publication
+1. Remplacer les fichiers du dépôt avec le contenu de cette archive.
+2. Vérifier que `catalogue.ts`, `catalogue-pdf.js`, `app/`, `index.tsx`, `index.html`, `app.js` et `sw.js` sont bien publiés.
+3. Faire un commit et attendre le déploiement GitHub Pages / Expo.
+4. Sur mobile, fermer puis rouvrir l'application. Sur le web, actualiser la page ; si nécessaire, vider les données du site pour retirer un ancien cache.
 
-## Vérifications à effectuer après publication
-- Créer une armée et un Bataillon.
-- Ajouter des unités en choisissant leur rôle tactique exact.
-- Vérifier les minima/maxima et l'aptitude de faction une fois la composition conforme.
-- Créer une Escadrille et vérifier que seul Avance est sélectionnable.
-- Créer un Réseau de fortifications et vérifier que seul Tir Ajusté est sélectionnable.
-- Attribuer des ordres sur plusieurs tours, puis exporter et réimporter une sauvegarde JSON.
+## Contrôle du catalogue
+- 947 entrées dans le catalogue indexé.
+- 28 entrées Adepta Sororitas : 27 fiches du document français et 1 Sororitas Repressor du document anglais.
+- Le rôle tactique est affiché comme validé uniquement lorsque le champ `roleVerified` est vrai.
 
-Les rôles tactiques des fiches de catalogue ne sont pas tous structurés : ils doivent être sélectionnés et vérifiés par le joueur. Les règles non visibles sur les photographies fournies (par exemple les détails de transports assignés et certains choix de commandement) ne sont pas inventées ni automatisées dans cette version.
+Les transcriptions sources restent conservées. Les profils ou équipements non structurés ne sont pas déclarés comme complètement vérifiés.
