@@ -37,3 +37,6 @@ Les transcriptions sources restent conservées. Les profils ou équipements non 
 - Les fiches ajoutées conservent leur transcription PDF intégrale. Les profils et armements de ces nouvelles entrées ne sont pas encore tous structurés en champs séparés ; le texte source reste consultable.
 - L’interface Bibliothèque affiche maintenant le rôle tactique et précise s’il est confirmé par le symbole officiel. Les PR non relevés sont signalés au lieu d’afficher une valeur inventée.
 - Cache du site et versions des ressources passés en v10.
+
+
+Correctif v11 : le catalogue PDF est exposé via `window.pdfCatalogue` afin que la bibliothèque charge les fiches et reconstruise la liste complète des factions. Le cache du service worker et les versions des scripts ont été incrémentés.
