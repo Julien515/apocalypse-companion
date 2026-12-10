@@ -67,3 +67,10 @@ Les rôles déjà vérifiés à partir des symboles officiels sont conservés. L
 - Ajout de rappels intégrés pour le Tir, le Combat, le Terrain Défendable et les Transports.
 - Les saisies de ces modules sont conservées localement sur l'appareil.
 - Les jets de dés restent effectués par les joueurs ; l'outil calcule uniquement les conséquences des résultats saisis.
+
+
+## Version 35 — onglet Règles spéciales
+- Création d'un onglet autonome « Règles spéciales », séparé du suivi de bataille.
+- Déplacement des calculateurs de dégâts, mission et transports dans cet onglet.
+- Ajout d'une synthèse consultable des règles photographiées : transports, tir, combat, phase de dégâts, terrain défendable et mission Assaut apocalyptique.
+- Les règles sont présentées comme aide-mémoire ; les fiches techniques et le texte complet du livre restent prioritaires.
