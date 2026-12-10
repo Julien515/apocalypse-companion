@@ -85,3 +85,30 @@
 .battle-rules-list li{margin:4px 0}
 .battle-source{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
 .battle-source summary{font-size:12px;cursor:pointer;color:var(--muted)}
+
+/* Identité visuelle des ordres */
+.battle-orders-inline{margin:8px 0 14px;padding:13px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(190,157,91,.09),rgba(20,27,34,.35))}
+.order-card{padding:13px;margin:9px 0;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 5px 16px rgba(0,0,0,.12);overflow:hidden}
+.order-card.has-order{border-color:rgba(190,157,91,.65)}
+.order-card-head{display:flex;align-items:center;gap:10px;min-width:0}
+.order-emblem{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;background:var(--panel2);color:var(--gold);font-size:20px;border:1px solid var(--line)}
+.order-title{min-width:0;flex:1}
+.order-title strong{display:block;font-size:14px}
+.order-title small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.order-status{font-size:8px;letter-spacing:.7px;font-weight:800;border-radius:20px;padding:5px 7px;white-space:nowrap}
+.order-status.pending{color:#d9b86f;background:rgba(190,157,91,.12);border:1px solid rgba(190,157,91,.35)}
+.order-status.assigned{color:#9bc6a5;background:rgba(91,153,107,.13);border:1px solid rgba(91,153,107,.4)}
+.orderchoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+.orderchoices .order-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:91px;padding:9px 5px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);transition:transform .15s,border-color .15s,background .15s}
+.order-button .order-icon{font-size:23px;line-height:1.2}
+.order-button .order-button-label{font-size:12px;font-weight:800}
+.order-button small{font-size:9px;line-height:1.25;text-align:center;color:var(--muted)}
+.orderchoices .order-button.advance.selected{border-color:#c49a48;background:rgba(196,154,72,.19);box-shadow:inset 0 0 0 1px #c49a48}
+.orderchoices .order-button.assault.selected{border-color:#bd6b56;background:rgba(189,107,86,.18);box-shadow:inset 0 0 0 1px #bd6b56}
+.orderchoices .order-button.shoot.selected{border-color:#6799bd;background:rgba(103,153,189,.18);box-shadow:inset 0 0 0 1px #6799bd}
+.orderchoices .order-button:disabled{opacity:.22;filter:grayscale(1)}
+.orderchoices .order-button:not(:disabled):active{transform:scale(.97)}
+.order-current{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--muted)}
+.order-current strong{color:var(--gold);font-size:11px}
+.order-locked{font-size:10px;color:var(--muted);padding:4px 0 8px}
+@media(max-width:450px){.orderchoices{gap:5px}.orderchoices .order-button{min-height:82px;padding:7px 3px}.order-button .order-button-label{font-size:10px}.order-button small{font-size:8px}.order-status{font-size:7px}}
