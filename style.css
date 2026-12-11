@@ -370,3 +370,6 @@
 .prep-workspace #builderLayout .builder-right{max-height:calc(100vh - 125px);overflow-y:auto}
 .prep-workspace .deck-workspace{min-width:0}
 @media(max-width:850px){.prep-shell{grid-template-columns:1fr}.prep-sidebar{position:static;max-height:none;overflow:visible}.prep-sidebar .prep-switch{grid-template-columns:1fr 1fr}.prep-sidebar .prep-switch button{text-align:center;padding:11px 8px}.prep-workspace #builderLayout{grid-template-columns:1fr}.prep-workspace #builderLayout .builder-left,.prep-workspace #builderLayout .builder-right{max-height:none;overflow:visible}.prep-workspace #builderLayout .army-overview{max-height:none;overflow:visible}}
+
+/* Correctif visibilité des panneaux de préparation */
+#builderLayout[hidden], #decks[hidden], .deck-workspace[hidden] { display: none !important; }
