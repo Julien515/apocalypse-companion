@@ -20,7 +20,8 @@ $$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$$('[data-go]').fo
   const libraryExtras=[...library.children].filter(node=>node!==header&&node!==shell&&node!==deckPanel);
   libraryExtras.forEach(node=>workspace.appendChild(node));
   deckPanel.classList.remove('panel','active');deckPanel.classList.add('deck-workspace');workspace.appendChild(deckPanel);deckPanel.hidden=true;
-  const setMode=mode=>{const deck=mode==='deck';builder.hidden=deck;deckPanel.hidden=!deck;$$('[data-prep-mode]').forEach(b=>b.classList.toggle('active',b.dataset.prepMode===mode));};
+  const sidebarTitle=sidebar.querySelector('.sidebar-section-title');
+  const setMode=mode=>{const deck=mode==='deck';builder.hidden=deck;deckPanel.hidden=!deck;sidebar.classList.toggle('deck-mode',deck);[...sidebar.children].forEach(node=>{if(node!==sidebarTitle&&node!==switcher)node.hidden=deck;});$$('[data-prep-mode]').forEach(b=>b.classList.toggle('active',b.dataset.prepMode===mode));};
   $$('[data-prep-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.prepMode)));setMode('army');
 })();
 // Données transcrites et vérifiées sur les pages indiquées du PDF Dark Angels fourni.
