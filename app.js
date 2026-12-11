@@ -4,12 +4,23 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function tab(id){if(id==='armies'||id==='decks')id='library';$$('.panel').forEach(x=>x.classList.toggle('active',x.id===id));$$('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0)}
 $$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$$('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go==='armies'?'library':b.dataset.go));
-// Espace unique de préparation : créateur à gauche, liste active à droite, deck dans le même espace.
-(()=>{const library=$('#library'),left=$('.builder-left'),armyPanel=$('#armies'),deckPanel=$('#decks');if(!library||!left||!armyPanel||!deckPanel)return;
-  const anchor=left.firstChild;[...armyPanel.children].forEach(node=>left.insertBefore(node,anchor));
+// Espace unique de préparation : navigation et gestion des armées à gauche,
+// espace de travail (composition d'armée ou deck) à droite.
+(()=>{const library=$('#library'),armyPanel=$('#armies'),deckPanel=$('#decks'),builder=$('#builderLayout');if(!library||!armyPanel||!deckPanel||!builder)return;
+  const header=library.querySelector('.prep-header');
+  const shell=document.createElement('div');shell.className='prep-shell';
+  const sidebar=document.createElement('aside');sidebar.className='prep-sidebar';sidebar.setAttribute('aria-label','Navigation de préparation');
+  const workspace=document.createElement('div');workspace.className='prep-workspace';
+  const switcher=header?.querySelector('.prep-switch');if(switcher){const title=document.createElement('div');title.className='sidebar-section-title';title.textContent='ESPACE DE PRÉPARATION';sidebar.append(title,switcher);}
+  [...armyPanel.children].forEach(node=>sidebar.appendChild(node));
   armyPanel.hidden=true;armyPanel.classList.remove('active');
-  deckPanel.classList.remove('panel','active');deckPanel.classList.add('deck-workspace');library.appendChild(deckPanel);deckPanel.hidden=true;
-  const setMode=mode=>{const deck=mode==='deck';$('#builderLayout').hidden=deck;deckPanel.hidden=!deck;$$('[data-prep-mode]').forEach(b=>b.classList.toggle('active',b.dataset.prepMode===mode));};
+  shell.append(sidebar,workspace);
+  if(header)header.after(shell);else library.prepend(shell);
+  workspace.appendChild(builder);
+  const libraryExtras=[...library.children].filter(node=>node!==header&&node!==shell&&node!==deckPanel);
+  libraryExtras.forEach(node=>workspace.appendChild(node));
+  deckPanel.classList.remove('panel','active');deckPanel.classList.add('deck-workspace');workspace.appendChild(deckPanel);deckPanel.hidden=true;
+  const setMode=mode=>{const deck=mode==='deck';builder.hidden=deck;deckPanel.hidden=!deck;$$('[data-prep-mode]').forEach(b=>b.classList.toggle('active',b.dataset.prepMode===mode));};
   $$('[data-prep-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.prepMode)));setMode('army');
 })();
 // Données transcrites et vérifiées sur les pages indiquées du PDF Dark Angels fourni.

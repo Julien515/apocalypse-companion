@@ -352,3 +352,21 @@
 .deck-workspace{margin-top:8px}
 @media(min-width:1000px){#builderLayout .builder-left{max-height:calc(100vh - 125px);overflow-y:auto;padding-right:6px}#builderLayout .builder-right{max-height:calc(100vh - 125px)}}
 @media(max-width:850px){#builderLayout{grid-template-columns:1fr}#builderLayout .builder-left{max-height:none;overflow:visible}#builderLayout .builder-right{position:static;max-height:none}#builderLayout .army-overview{max-height:none;overflow:visible}.prep-header{align-items:flex-start}.prep-switch{width:100%}.prep-switch button{flex:1;padding:10px 8px;font-size:13px}}
+
+/* Préparation de partie : barre latérale persistante et zone de travail à droite */
+#library{max-width:none;width:100%}
+#library>.prep-header{margin-bottom:14px}
+.prep-shell{display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);gap:18px;align-items:start}
+.prep-sidebar{min-width:0;position:sticky;top:82px;max-height:calc(100vh - 98px);overflow-y:auto;padding:12px;background:linear-gradient(180deg,#17232d,#111a22);border:1px solid var(--line);border-radius:16px;scrollbar-width:thin}
+.prep-sidebar>.card{margin:10px 0}
+.prep-sidebar .sectionhead{display:none}
+.prep-sidebar .prep-switch{display:grid;grid-template-columns:1fr;gap:8px;width:100%;margin:8px 0 14px}
+.prep-sidebar .prep-switch button{width:100%;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#0e161d;color:var(--muted);font-weight:800}
+.prep-sidebar .prep-switch button.active{background:#2a3031;border-color:#806533;color:var(--gold)}
+.sidebar-section-title{font-size:10px;letter-spacing:1.6px;color:var(--gold);font-weight:900;padding:4px 4px 8px}
+.prep-workspace{min-width:0}
+.prep-workspace #builderLayout{grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:16px}
+.prep-workspace #builderLayout .builder-left{max-height:calc(100vh - 125px);overflow-y:auto;padding-right:6px}
+.prep-workspace #builderLayout .builder-right{max-height:calc(100vh - 125px);overflow-y:auto}
+.prep-workspace .deck-workspace{min-width:0}
+@media(max-width:850px){.prep-shell{grid-template-columns:1fr}.prep-sidebar{position:static;max-height:none;overflow:visible}.prep-sidebar .prep-switch{grid-template-columns:1fr 1fr}.prep-sidebar .prep-switch button{text-align:center;padding:11px 8px}.prep-workspace #builderLayout{grid-template-columns:1fr}.prep-workspace #builderLayout .builder-left,.prep-workspace #builderLayout .builder-right{max-height:none;overflow:visible}.prep-workspace #builderLayout .army-overview{max-height:none;overflow:visible}}
