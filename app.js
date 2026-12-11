@@ -2,8 +2,16 @@
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function tab(id){$$('.panel').forEach(x=>x.classList.toggle('active',x.id===id));$$('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0)}
-$$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$$('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
+function tab(id){if(id==='armies'||id==='decks')id='library';$$('.panel').forEach(x=>x.classList.toggle('active',x.id===id));$$('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0)}
+$$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$$('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go==='armies'?'library':b.dataset.go));
+// Espace unique de préparation : créateur à gauche, liste active à droite, deck dans le même espace.
+(()=>{const library=$('#library'),left=$('.builder-left'),armyPanel=$('#armies'),deckPanel=$('#decks');if(!library||!left||!armyPanel||!deckPanel)return;
+  const anchor=left.firstChild;[...armyPanel.children].forEach(node=>left.insertBefore(node,anchor));
+  armyPanel.hidden=true;armyPanel.classList.remove('active');
+  deckPanel.classList.remove('panel','active');deckPanel.classList.add('deck-workspace');library.appendChild(deckPanel);deckPanel.hidden=true;
+  const setMode=mode=>{const deck=mode==='deck';$('#builderLayout').hidden=deck;deckPanel.hidden=!deck;$$('[data-prep-mode]').forEach(b=>b.classList.toggle('active',b.dataset.prepMode===mode));};
+  $$('[data-prep-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.prepMode)));setMode('army');
+})();
 // Données transcrites et vérifiées sur les pages indiquées du PDF Dark Angels fourni.
 const units=[
 {id:'da-azrael',name:'Azrael',faction:'Dark Angels',power:7,profile:{M:'6”',CC:'2+',CT:'2+',A:'1',PV:'1',Cd:'7',Sv:'4+'},weapons:[{name:'L’Épée des Secrets',type:'Mêlée',range:'Mêlée',attacks:'Util.',pap:'7+',pac:'8+',abilities:'—'}],abilities:['Heaume du Lion','Maître de Chapitre','Cercle Intérieur','Tacticien Suprême'],factionKeywords:['Imperium','Adeptus Astartes','Dark Angels','Deathwing'],keywords:['Léger','Infanterie','Personnage','Maître de Chapitre','Azrael'],source:'FRE Apoc_Datasheet_Dark_Angels_web.pdf, p. 2'},
