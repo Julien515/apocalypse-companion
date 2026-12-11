@@ -260,3 +260,41 @@
 .rules-section h4{margin:14px 16px 5px;color:var(--gold,#d4ad62)}
 .rules-caveat{margin:16px 0;padding:14px 16px;line-height:1.5}
 .rules-caveat p{margin:8px 0 0}
+
+
+/* V71 — fiches techniques interactives et confort mobile */
+.weapon-profile-list,.ability-card-list{display:grid;gap:9px;margin:9px 0 14px}
+.weapon-profile{border:1px solid var(--line,#39434c);border-radius:9px;background:var(--panel2,#202a33);overflow:hidden}
+.weapon-profile summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;list-style:none}
+.weapon-profile summary::-webkit-details-marker{display:none}
+.weapon-profile summary:after{content:"＋";color:var(--gold,#d4ad62);font-weight:800}
+.weapon-profile[open] summary:after{content:"−"}
+.weapon-profile summary span{color:var(--muted,#aab2ba);font-size:.82rem}
+.weapon-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 10px 11px}
+.weapon-profile-grid>div{display:grid;gap:3px;min-width:0;padding:8px;border-radius:7px;background:var(--soft,rgba(0,0,0,.14))}
+.weapon-profile-grid small{font-size:.72rem;color:var(--muted,#aab2ba)}
+.weapon-profile-grid strong{font-size:.9rem;overflow-wrap:anywhere}
+.unit-ability-card{padding:11px 12px;border:1px solid var(--line,#39434c);border-left:3px solid var(--gold,#d4ad62);border-radius:8px;background:var(--soft,#19232c);min-width:0}
+.unit-ability-card strong{display:block;color:var(--gold,#d4ad62);margin:0 0 5px}
+.unit-ability-card p{margin:0;line-height:1.5;overflow-wrap:anywhere}
+.unitcard,.detailbody,.unithead,.profilegrid{min-width:0}
+@media(max-width:700px){
+ .unithead{align-items:flex-start;flex-wrap:wrap}
+ .unithead>div{min-width:0;flex:1 1 180px}
+ .unithead .addunit{flex:1 1 100%;width:100%;min-height:42px}
+ .profilegrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .profilegrid>div{min-width:0;padding:7px 5px;text-align:center}
+ .profilegrid small,.profilegrid b{overflow-wrap:anywhere}
+ .unitcard{padding:12px}
+ .detailbody{padding:10px}
+ .detailbody h4{margin:13px 0 7px}
+ .weapon-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .unit-ability-card{padding:10px}
+}
+@media(max-width:420px){
+ .profilegrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .weapon-profile-grid{grid-template-columns:1fr 1fr}
+ .unithead .primary,.unithead button{min-height:42px}
+ .unitcard h3{font-size:1.05rem;overflow-wrap:anywhere}
+ .unit-ability-card p{font-size:.9rem}
+}
