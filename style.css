@@ -298,3 +298,32 @@
  .unitcard h3{font-size:1.05rem;overflow-wrap:anywhere}
  .unit-ability-card p{font-size:.9rem}
 }
+
+
+/* V73 — composition, armement et options PR dans le créateur d’armée */
+.unit-configurator{margin:12px 0;padding:12px;border:1px solid var(--line,#39434c);border-radius:10px;background:var(--panel2,#202a33);min-width:0}
+.unit-configurator>h4{margin:0 0 10px;color:var(--gold,#d4ad62)}
+.unit-config-field{display:grid;gap:6px;max-width:320px;margin:8px 0;font-weight:650}
+.unit-config-field select{width:100%;min-width:0}
+.unit-config-meta{margin:8px 0;color:var(--muted,#aab2ba);font-size:.9rem}
+.unit-config-base{padding:9px 10px;margin:9px 0;border-radius:8px;background:var(--soft,rgba(0,0,0,.14))}
+.unit-config-base strong{display:block;color:var(--text,#eee);font-size:.88rem}
+.unit-config-base p{margin:5px 0 0;line-height:1.45;color:var(--muted,#aab2ba);overflow-wrap:anywhere}
+.unit-config-group{display:grid;gap:8px;margin:10px 0;padding:10px;border:1px solid var(--line,#39434c);border-radius:8px;min-width:0}
+.unit-config-group legend{padding:0 5px;color:var(--gold,#d4ad62);font-weight:700}
+.unit-config-group label{display:flex;align-items:flex-start;gap:8px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.unit-config-group input{flex:0 0 auto;margin-top:3px;accent-color:var(--gold,#d4ad62);width:18px;height:18px}
+.unit-config-group small{color:var(--muted,#aab2ba);white-space:nowrap;margin-left:auto}
+.unit-config-total{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line,#39434c);font-weight:800;color:var(--gold,#d4ad62)}
+.overview-unit>span{min-width:0}
+.overview-unit>span small{display:block;overflow-wrap:anywhere;line-height:1.4;margin-top:3px}
+@media(max-width:520px){
+ .unit-configurator{padding:10px}
+ .unit-config-group{padding:8px}
+ .unit-config-group label{font-size:.9rem}
+ .unit-config-group small{font-size:.78rem}
+}
+
+.unit-config-transcription{margin-top:10px;border-top:1px solid var(--line,#39434c);padding-top:8px}
+.unit-config-transcription summary{cursor:pointer;color:var(--muted,#aab2ba);font-size:.88rem;font-weight:650}
+.unit-config-transcription pre{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}

@@ -1401,8 +1401,8 @@ if (!loadedPdfCatalogue || loadedPdfCatalogue.length === 0) {
 // Fusion du catalogue PDF : les fiches déjà présentes reçoivent aussi les métadonnées
 // tactiques du PDF, au lieu d'être simplement ignorées comme des doublons.
 const normalizeUnitKey = value => String(value || '')
-  .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
-  .toLowerCase().replace(/^\\s*(un|une)\\s+/, '')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/^\s*(un|une)\s+/, '')
   .replace(/[^a-z0-9]+/g, ' ').trim();
 const unitIndex = new Map();
 for (const existing of units) {
@@ -1413,6 +1413,8 @@ for (const pdfUnit of (loadedPdfCatalogue || [])) {
   const key = normalizeUnitKey(pdfUnit.faction) + '|' + normalizeUnitKey(pdfUnit.name);
   const existing = unitIndex.get(key);
   if (existing) {
+    // Fusionne aussi les profils Un/Une avec leur fiche sans article, en préservant les PR.
+    mergeUnitRecords(existing, pdfUnit);
     // Le profil déjà saisi reste prioritaire ; seules les métadonnées manquantes
     // ou génériques sont enrichies depuis la fiche PDF.
     if (pdfUnit.tacticalRole && (!existing.tacticalRole ||
@@ -1433,6 +1435,54 @@ for (const pdfUnit of (loadedPdfCatalogue || [])) {
     unitIndex.set(key, pdfUnit);
   }
 }
+
+// Regroupe les fiches dupliquées lorsque l'une commence par « Un/Une » et l'autre non.
+// La faction reste dans la clé pour ne pas fusionner des variantes de factions différentes.
+function mergeUnitRecords(preferred, incoming){
+ const out=preferred;
+ if((out.power===undefined||out.power===null||out.power==='') && incoming.power!==undefined) out.power=incoming.power;
+ const scoreProfile=o=>Object.values(o.profile||{}).filter(v=>v!==undefined&&v!==null&&String(v).trim()!=='').length;
+ if(scoreProfile(incoming)>scoreProfile(out)) out.profile={...(out.profile||{}),...(incoming.profile||{})};
+ else for(const [k,v] of Object.entries(incoming.profile||{})) if(out.profile?.[k]===undefined||out.profile[k]===null||out.profile[k]==='') (out.profile||(out.profile={}))[k]=v;
+ const mergeList=(key,identity)=>{const a=Array.isArray(out[key])?out[key]:[],b=Array.isArray(incoming[key])?incoming[key]:[];const seen=new Set(a.map(x=>identity(x)));for(const x of b){const id=identity(x);if(!seen.has(id)){a.push(x);seen.add(id)}}out[key]=a};
+ mergeList('weapons',x=>typeof x==='string'?x.toLowerCase():String(x.name||JSON.stringify(x)).toLowerCase());
+ mergeList('abilities',x=>String(x).toLowerCase());
+ mergeList('factionKeywords',x=>String(x).toLowerCase());
+ mergeList('keywords',x=>String(x).toLowerCase());
+ if((!out.sourceText||String(incoming.sourceText||'').length>String(out.sourceText).length)) out.sourceText=incoming.sourceText||out.sourceText;
+ if((!out.source||String(incoming.source||'').length>String(out.source).length)) out.source=incoming.source||out.source;
+ if((!out.dataStatus||String(incoming.dataStatus||'').length>String(out.dataStatus).length)) out.dataStatus=incoming.dataStatus||out.dataStatus;
+ if(incoming.roleVerified===true) out.roleVerified=true;
+ if((!out.tacticalRole||['À définir','A définir','À vérifier','A vérifier'].includes(out.tacticalRole))&&incoming.tacticalRole) out.tacticalRole=incoming.tacticalRole;
+ if(!out.roleSource&&incoming.roleSource) out.roleSource=incoming.roleSource;
+ if(!out.recommendedTacticalRole&&incoming.recommendedTacticalRole) out.recommendedTacticalRole=incoming.recommendedTacticalRole;
+ if(!out.recommendedRoleBasis&&incoming.recommendedRoleBasis) out.recommendedRoleBasis=incoming.recommendedRoleBasis;
+ // Nom canonique sans article indéfini ; conserver l'identifiant de la fiche la plus complète.
+ const plainName=value=>String(value||'').replace(/^\s*(un|une)\s+/i,'').trim();
+ if(!/^\s*(un|une)\s+/i.test(String(incoming.name||''))) out.name=incoming.name;
+ else if(!out.name) out.name=plainName(incoming.name);
+ return out;
+}
+function deduplicateArticleUnits(list){
+ const result=[],index=new Map();
+ for(const unit of list){
+  const key=normalizeUnitKey(unit.faction)+'|'+normalizeUnitKey(unit.name);
+  const existing=index.get(key);
+  if(!existing){result.push(unit);index.set(key,unit);continue;}
+  const existingHasArticle=/^\s*(un|une)\s+/i.test(String(existing.name||''));
+  const incomingHasArticle=/^\s*(un|une)\s+/i.test(String(unit.name||''));
+  if(existingHasArticle!==incomingHasArticle){
+   mergeUnitRecords(existing,unit);
+   if(!/^\s*(un|une)\s+/i.test(String(existing.name||''))) existing.name=String(existing.name).replace(/^\s*(un|une)\s+/i,'').trim();
+  }else{
+   // Les doublons stricts déjà présents dans les sources ne sont pas fusionnés ici,
+   // sauf s'ils ont été identifiés par la paire Un/Une + nom sans article.
+   result.push(unit);
+  }
+ }
+ return result;
+}
+units.splice(0,units.length,...deduplicateArticleUnits(units));
 const factionFilter=$('#unitFaction');
 [...new Set(units.map(u=>u.faction))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;factionFilter.appendChild(o)});
 
@@ -1443,6 +1493,12 @@ if(!Array.isArray(rules)) rules=[];
 if(!Array.isArray(done)) done=[];
 if(!Number.isFinite(Number(turn)) || Number(turn)<1) turn=1;
 if(typeof notes!=='string') notes=String(notes??'');
+// Harmonise les anciennes valeurs de rôle enregistrées (casse/accents) avec le catalogue.
+for(const army of armies){
+ for(const detachment of (army.detachments||[])) for(const unit of (detachment.units||[])) unit.role=canonicalTacticalRole(unit.role);
+ for(const unit of (army.unassignedUnits||[])) if(unit.role) unit.role=canonicalTacticalRole(unit.role);
+}
+put('ac_armies',armies);
 
 let battleArmyId=get('ac_battle_army','');
 let orderLog=get('ac_order_log',{});
@@ -1497,7 +1553,7 @@ function renderDetachmentTarget(){const army=getArmy($('#armyTarget')?.value)||a
 function renderDetachmentSelectors(){const armySel=$('#detachmentArmy'),parentSel=$('#parentDetachment');if(armySel)armySel.innerHTML=armies.length?armies.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join(''):'<option value="">Créez d’abord une armée</option>';renderParentDetachment()}
 function renderParentDetachment(){const a=getArmy($('#detachmentArmy')?.value)||armies[0],sel=$('#parentDetachment');if(!sel)return;const bases=(a?.detachments||[]).filter(d=>detachmentTypes[d.type]?.kind==='base');sel.innerHTML=bases.length?bases.map(d=>`<option value="${esc(d.id)}">${esc(detName(d))}</option>`).join(''):'<option value="">Ajoutez d’abord un détachement de base</option>'}
 function validateDetachment(a,d){const t=detachmentTypes[d.type],issues=[];if(!t)return ['Type de détachement inconnu'];const counts={};for(const r of roleNames)counts[r]=(d.units||[]).filter(u=>u.role===r).length;for(const [r,range] of Object.entries(t.roles)){if(counts[r]<range[0])issues.push(`${r} : ${counts[r]}/${range[0]} minimum`);if(counts[r]>range[1])issues.push(`${r} : ${counts[r]}/${range[1]} maximum`)}if(t.sameFaction){const wrong=(d.units||[]).filter(u=>u.faction&&u.faction!==a.faction&&!((u.factionKeywords||[]).includes(a.faction)));if(wrong.length)issues.push('Les unités doivent être de la même faction que le détachement.');}if(t.unique&&a.detachments.filter(x=>x.type===d.type).length>1)issues.push('Un seul exemplaire de ce détachement est autorisé par armée.');if(t.kind==='special'){const parent=getDetachment(a,d.parentId);if(!parent||detachmentTypes[parent.type]?.kind!=='base')issues.push('Ce détachement spécial doit être rattaché à un détachement de base.');else{const linked=a.detachments.filter(x=>x.parentId===d.parentId&&detachmentTypes[x.type]?.kind==='special').length;if(linked>3)issues.push('Maximum de trois détachements spéciaux par détachement de base.');}}return issues}
-function renderArmies(){const el=$('#armyList');if(!el)return;el.innerHTML=armies.length?armies.map(a=>{const unitsIn=allArmyUnits(a),armyPower=totalPower(unitsIn);return `<article class="item armyitem"><div class="unithead"><div><strong>${esc(a.name)}</strong><small>${esc(a.faction)} · ${unitsIn.length} unité(s) · ${armyPower} PR</small></div><button class="textbutton" data-rename-army="${esc(a.id)}">Renommer</button><button class="textbutton" data-del-army="${esc(a.id)}">Supprimer</button></div><div class="unitinarmy"><strong>Détachements (${a.detachments.length})</strong>${a.detachments.length?a.detachments.map(d=>{const t=detachmentTypes[d.type],issues=validateDetachment(a,d),ab=abilityForFaction(a.faction),orderName=({avance:'Avance',assaut:'Assaut',tir:'Tir Ajusté'})[d.order]||'Non défini';return `<div class="card"><div class="unithead"><div><strong>${esc(detName(d))}</strong><small>${(d.units||[]).length} unité(s) · ${totalPower(d.units||[])} PR · Ordre : ${orderName}</small></div><button class="textbutton" data-rename-det="${esc(a.id)}:${esc(d.id)}">Renommer</button><button class="textbutton" data-del-det="${esc(a.id)}:${esc(d.id)}">Supprimer</button></div><div class="warlord-setting"><label>Seigneur de guerre</label><select data-warlord="${esc(a.id)}:${esc(d.id)}"><option value="">À définir — choisissez un QG</option>${(d.units||[]).filter(u=>u.role==='QG').map(u=>`<option value="${esc(u.instanceId)}" ${d.warlordInstanceId===u.instanceId?'selected':''}>${esc(u.name)}</option>`).join('')}</select><small>Un seul QG par détachement peut être désigné.</small></div><small>${esc(t?.bonus||'')}</small>${issues.length?`<p class="notice">À corriger : ${issues.map(esc).join(' · ')}</p>`:`<p class="status">Effectifs conformes aux contrôles disponibles</p>`}${ab&&issues.length===0&&t?.bonus?.includes('Aptitude de faction')?`<div class="notice"><strong>Aptitude : ${esc(ab.name)}</strong><br>${esc(ab.text)}</div>`:''}<div class="unitinarmy">${(d.units||[]).map(u=>`<div>${esc(u.name)} <small>· ${esc(u.role||'À définir')} · ${Number(u.power)||0} PR</small><button class="textbutton" data-move-unit="${esc(a.id)}:${esc(d.id)}:${esc(u.instanceId)}">Déplacer</button><button class="textbutton" data-remove-unit="${esc(a.id)}:${esc(d.id)}:${esc(u.instanceId)}">Retirer</button></div>`).join('')||'<small>Aucune unité affectée.</small>'}</div></div>`}).join(''):'<p class="notice">Aucun détachement. Créez-en un ci-dessus.</p>'}</div>${a.unassignedUnits.length?`<div class="notice"><strong>${a.unassignedUnits.length} unité(s) non affectée(s)</strong>${a.unassignedUnits.map(u=>`<div>${esc(u.name)} <button class="textbutton" data-assign-old="${esc(a.id)}:${esc(u.id)}">Affecter</button></div>`).join('')}</div>`:''}</article>`}).join(''):'<p class="notice">Aucune armée enregistrée pour le moment.</p>';
+function renderArmies(){const el=$('#armyList');if(!el)return;el.innerHTML=armies.length?armies.map(a=>{const unitsIn=allArmyUnits(a),armyPower=totalPower(unitsIn);return `<article class="item armyitem"><div class="unithead"><div><strong>${esc(a.name)}</strong><small>${esc(a.faction)} · ${unitsIn.length} unité(s) · ${armyPower} PR</small></div><button class="textbutton" data-rename-army="${esc(a.id)}">Renommer</button><button class="textbutton" data-del-army="${esc(a.id)}">Supprimer</button></div><div class="unitinarmy"><strong>Détachements (${a.detachments.length})</strong>${a.detachments.length?a.detachments.map(d=>{const t=detachmentTypes[d.type],issues=validateDetachment(a,d),ab=abilityForFaction(a.faction),orderName=({avance:'Avance',assaut:'Assaut',tir:'Tir Ajusté'})[d.order]||'Non défini';return `<div class="card"><div class="unithead"><div><strong>${esc(detName(d))}</strong><small>${(d.units||[]).length} unité(s) · ${totalPower(d.units||[])} PR · Ordre : ${orderName}</small></div><button class="textbutton" data-rename-det="${esc(a.id)}:${esc(d.id)}">Renommer</button><button class="textbutton" data-del-det="${esc(a.id)}:${esc(d.id)}">Supprimer</button></div><div class="warlord-setting"><label>Seigneur de guerre</label><select data-warlord="${esc(a.id)}:${esc(d.id)}"><option value="">À définir — choisissez un QG</option>${(d.units||[]).filter(u=>u.role==='QG').map(u=>`<option value="${esc(u.instanceId)}" ${d.warlordInstanceId===u.instanceId?'selected':''}>${esc(displayUnitName(u))}</option>`).join('')}</select><small>Un seul QG par détachement peut être désigné.</small></div><small>${esc(t?.bonus||'')}</small>${issues.length?`<p class="notice">À corriger : ${issues.map(esc).join(' · ')}</p>`:`<p class="status">Effectifs conformes aux contrôles disponibles</p>`}${ab&&issues.length===0&&t?.bonus?.includes('Aptitude de faction')?`<div class="notice"><strong>Aptitude : ${esc(ab.name)}</strong><br>${esc(ab.text)}</div>`:''}<div class="unitinarmy">${(d.units||[]).map(u=>`<div>${esc(displayUnitName(u))} <small>· ${esc(u.role||'À définir')} · ${esc(displayUnitPower(u))}</small><button class="textbutton" data-move-unit="${esc(a.id)}:${esc(d.id)}:${esc(u.instanceId)}">Déplacer</button><button class="textbutton" data-remove-unit="${esc(a.id)}:${esc(d.id)}:${esc(u.instanceId)}">Retirer</button></div>`).join('')||'<small>Aucune unité affectée.</small>'}</div></div>`}).join(''):'<p class="notice">Aucun détachement. Créez-en un ci-dessus.</p>'}</div>${a.unassignedUnits.length?`<div class="notice"><strong>${a.unassignedUnits.length} unité(s) non affectée(s)</strong>${a.unassignedUnits.map(u=>`<div>${esc(displayUnitName(u))} <button class="textbutton" data-assign-old="${esc(a.id)}:${esc(u.id)}">Affecter</button></div>`).join('')}</div>`:''}</article>`}).join(''):'<p class="notice">Aucune armée enregistrée pour le moment.</p>';
 $$('[data-rename-army]').forEach(b=>b.onclick=()=>{const a=getArmy(b.dataset.renameArmy);if(!a)return;const value=prompt('Nouveau nom de l’armée :',a.name||'');if(value===null)return;const name=value.trim();if(!name){alert('Le nom de l’armée ne peut pas être vide.');return}a.name=name;saveArmies();renderAll()});
 $$('[data-rename-det]').forEach(b=>b.onclick=()=>{const [aid,did]=b.dataset.renameDet.split(':'),a=getArmy(aid),d=getDetachment(a,did);if(!d)return;const value=prompt('Nouveau nom du détachement :',detName(d));if(value===null)return;const name=value.trim();if(!name){alert('Le nom du détachement ne peut pas être vide.');return}d.customName=name;saveArmies();renderAll()});
 $$('[data-del-army]').forEach(b=>b.onclick=()=>{if(confirm('Supprimer cette armée et tous ses détachements ?')){armies=armies.filter(a=>a.id!==b.dataset.delArmy);saveArmies();renderAll()}});
@@ -1508,7 +1564,12 @@ $$('[data-move-unit]').forEach(b=>b.onclick=()=>{const [aid,did,uid]=b.dataset.m
 renderArmyTarget();renderDetachmentSelectors();bindWarlordSelectors();}
 function renderRules(){$('#ruleList').innerHTML=rules.map((r,i)=>`<div class="item"><strong>${esc(r.title)}</strong><small>${esc(r.text)}</small><button class="secondary" style="float:right;padding:6px 9px" data-del-rule="${i}">Supprimer</button></div>`).join('');$$('[data-del-rule]').forEach(b=>b.onclick=()=>{rules.splice(+b.dataset.delRule,1);put('ac_rules',rules);renderRules()})}
 function selectedLibraryTarget(){const a=getArmy($('#armyTarget')?.value),d=getDetachment(a,$('#detachmentTarget')?.value);return {army:a,detachment:d,type:d?detachmentTypes[d.type]:null};}
-function unitRoleFor(u){return u.tacticalRole||u.recommendedTacticalRole||'';}
+function canonicalTacticalRole(value){
+ const raw=String(value||'').trim();
+ const known=['QG','Troupes','Élite','Attaque rapide','Soutien','Aéronef','Fortification','Seigneur des Batailles','Transport assigné'];
+ return known.find(role=>role.toLocaleLowerCase('fr')===raw.toLocaleLowerCase('fr'))||raw;
+}
+function unitRoleFor(u){return canonicalTacticalRole(u.tacticalRole||u.recommendedTacticalRole||'');}
 function factionKey(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
 function unitAllowedInTarget(u,target){
   const {army,detachment,type}=target;
@@ -1546,8 +1607,11 @@ function renderDatabase(){
   const filtered=units.filter(u=>(faction==='Toutes'||factionKey(u.faction)===factionKey(faction))&&(!q||[u.name,u.faction,...(u.keywords||[]),...(u.factionKeywords||[]),...(u.abilities||[])].join(' ').toLowerCase().includes(q)));
   const count=$('#databaseCount');if(count)count.textContent=`${filtered.length} fiche(s) affichée(s) · ${units.length} fiche(s) dans la base`;
   const list=$('#databaseList');if(!list)return;
-  list.innerHTML=filtered.length?filtered.map(u=>`<article class="unitcard"><div class="unithead"><div><span class="eyebrow">${esc(u.faction)} · ${u.power?`${u.power} PR`:'PR non renseigné'}</span><h3>${esc(u.name)}</h3><div class="roleline"><span>Rôle tactique</span><strong>${esc(unitRoleFor(u)||'À vérifier')}</strong></div></div></div><div class="profilegrid">${Object.entries(u.profile||{}).map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div><details><summary>Armes, aptitudes et mots-clés</summary><div class="detailbody"><h4>Armes et profils</h4>${renderWeaponProfiles(u)}<h4>Aptitudes</h4>${renderAbilityCards(u)}<h4>Mots-clés de faction</h4><p>${(u.factionKeywords||[]).map(esc).join(', ')}</p><h4>Mots-clés</h4><p>${(u.keywords||[]).map(esc).join(', ')}</p>${u.sourceText?`<h4>Transcription intégrale</h4><pre class="sourcetext">${esc(u.sourceText)}</pre>`:''}<small class="source">Source : ${esc(u.source||'')}</small></div></details></article>`).join(''):'<p class="notice">Aucune fiche ne correspond.</p>';
+  list.innerHTML=filtered.length?filtered.map(u=>`<article class="unitcard"><div class="unithead"><div><span class="eyebrow">${esc(u.faction)} · ${u.power?`${u.power} PR`:'PR non renseigné'}</span><h3>${esc(u.name)}${parseUnitConfiguration(u).baseCount?` [${parseUnitConfiguration(u).baseCount}]`:''}</h3><div class="roleline"><span>Rôle tactique</span><strong>${esc(unitRoleFor(u)||'À vérifier')}</strong></div></div></div><div class="profilegrid">${Object.entries(u.profile||{}).map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div><details><summary>Armes, aptitudes et mots-clés</summary><div class="detailbody"><h4>Armes et profils</h4>${renderWeaponProfiles(u)}<h4>Aptitudes</h4>${renderAbilityCards(u)}<h4>Mots-clés de faction</h4><p>${(u.factionKeywords||[]).map(esc).join(', ')}</p><h4>Mots-clés</h4><p>${(u.keywords||[]).map(esc).join(', ')}</p>${u.sourceText?`<h4>Transcription intégrale</h4><pre class="sourcetext">${esc(u.sourceText)}</pre>`:''}<small class="source">Source : ${esc(u.source||'')}</small></div></details></article>`).join(''):'<p class="notice">Aucune fiche ne correspond.</p>';
 }
+function displayUnitName(u){return `${u.name||'Unité'}${u.modelCount?` [${u.modelCount}]`:''}`;}
+function displayUnitPower(u){return u.powerKnown===false?'PR non renseigné':`${Number(u.power)||0} PR`;}
+function displayUnitLoadout(u){let items=[...(u.baseEquipment||[])];for(const option of (u.selectedOptions||[])){const label=String(option.label||'');const match=label.match(/^Remplacer (.+?) par (.+)$/i);if(match){items=items.filter(x=>!String(x).toLowerCase().includes(match[1].replace(/^\d+\s*/,'').toLowerCase()));items.push(match[2]);}else if(label)items.push(label);}return items.length?items.join(' · '):'';}
 function renderListOverview(){
  const army=getArmy($('#armyTarget')?.value)||armies[0];
  const total=army?totalPower(allArmyUnits(army)):0;
@@ -1555,9 +1619,100 @@ function renderListOverview(){
  if(totalPanel) totalPanel.innerHTML=`<div class="eyebrow">TOTAL DE L’ARMÉE</div><strong>${total} PR</strong><small>${army?`${esc(army.name)} · ${esc(army.faction)}`:'Sélectionnez ou créez une armée'}</small>`;
  if(!overview)return;
  if(!army){overview.innerHTML='<div class="card"><h3>Votre liste</h3><p class="notice">Créez une armée dans l’onglet Armées, puis sélectionnez-la pour afficher ses détachements ici.</p></div>';return}
- overview.innerHTML=`<div class="overview-heading"><div><div class="eyebrow">VUE D’ENSEMBLE</div><h3>${esc(army.name)}</h3><small>${esc(army.faction)} · ${allArmyUnits(army).length} unité(s) · ${total} PR</small></div></div>${(army.detachments||[]).length?(army.detachments||[]).map(d=>{const t=detachmentTypes[d.type],issues=validateDetachment(army,d);return `<section class="overview-detachment"><div class="overview-det-head"><div><strong>${esc(detName(d))}</strong><small>${(d.units||[]).length} unité(s) · ${totalPower(d.units||[])} PR</small></div><button class="textbutton" data-del-det-overview="${esc(army.id)}:${esc(d.id)}">Supprimer</button></div>${issues.length?`<small class="notice">${issues.map(esc).join(' · ')}</small>`:''}<div class="overview-units">${(d.units||[]).map(u=>`<div class="overview-unit"><span><strong>${esc(u.name)}</strong><small>${esc(u.role||'À définir')} · ${Number(u.power)||0} PR</small></span><button class="textbutton" data-remove-overview="${esc(army.id)}:${esc(d.id)}:${esc(u.instanceId)}" aria-label="Retirer ${esc(u.name)}">Retirer</button></div>`).join('')||'<small>Aucune unité dans ce détachement.</small>'}</div></section>`}).join(''):'<p class="notice">Aucun détachement rattaché à cette armée.</p>'}`;
+ overview.innerHTML=`<div class="overview-heading"><div><div class="eyebrow">VUE D’ENSEMBLE</div><h3>${esc(army.name)}</h3><small>${esc(army.faction)} · ${allArmyUnits(army).length} unité(s) · ${total} PR</small></div></div>${(army.detachments||[]).length?(army.detachments||[]).map(d=>{const t=detachmentTypes[d.type],issues=validateDetachment(army,d);return `<section class="overview-detachment"><div class="overview-det-head"><div><strong>${esc(detName(d))}</strong><small>${(d.units||[]).length} unité(s) · ${totalPower(d.units||[])} PR</small></div><button class="textbutton" data-del-det-overview="${esc(army.id)}:${esc(d.id)}">Supprimer</button></div>${issues.length?`<small class="notice">${issues.map(esc).join(' · ')}</small>`:''}<div class="overview-units">${(d.units||[]).map(u=>`<div class="overview-unit"><span><strong>${esc(displayUnitName(u))}</strong><small>${esc(u.role||'À définir')} · ${esc(displayUnitPower(u))}</small>${displayUnitLoadout(u)?`<small>${esc(displayUnitLoadout(u))}</small>`:''}</span><button class="textbutton" data-remove-overview="${esc(army.id)}:${esc(d.id)}:${esc(u.instanceId)}" aria-label="Retirer ${esc(displayUnitName(u))}">Retirer</button></div>`).join('')||'<small>Aucune unité dans ce détachement.</small>'}</div></section>`}).join(''):'<p class="notice">Aucun détachement rattaché à cette armée.</p>'}`;
  $$('[data-remove-overview]').forEach(b=>b.onclick=()=>{const [aid,did,uid]=b.dataset.removeOverview.split(':');const a=getArmy(aid),d=getDetachment(a,did);if(!d)return;const u=d.units.find(x=>x.instanceId===uid);d.units=d.units.filter(x=>x.instanceId!==uid);if(u){a.unassignedUnits=a.unassignedUnits||[];a.unassignedUnits.push(u)}saveArmies();renderAll()});
  $$('[data-del-det-overview]').forEach(b=>b.onclick=()=>{const [aid,did]=b.dataset.delDetOverview.split(':');const a=getArmy(aid);if(!a||!confirm('Supprimer ce détachement ? Ses unités seront replacées dans les unités non affectées.'))return;const d=getDetachment(a,did);a.unassignedUnits=a.unassignedUnits||[];a.unassignedUnits.push(...(d?.units||[]));a.detachments=a.detachments.filter(x=>x.id!==did);saveArmies();renderAll()});
+}
+
+function parseUnitConfiguration(unit){
+ const text=String(unit.sourceText||'').replace(/\u0007/g,'').replace(/\r/g,'');
+ const countChoices=[];
+ const intro=text.slice(0,Math.min(text.length,1800));
+ const introFlat=intro.replace(/\s*\n\s*/g,' ');
+ const baseMatch=intro.match(/(?:contains?|comprenant|comprend|comprising)\s+(\d+)\s+(?:models?|figurines?)/i);
+ const baseCount=baseMatch?Number(baseMatch[1]):null;
+ let basePower=Number(unit.power)||0;
+ if(!basePower){const header=text.slice(0,240);const firstLine=header.split('\n')[0]||'';const trailing=firstLine.match(/\s(\d{1,2})\s*$/);const standalone=header.match(/(?:^|\n)\s*(\d{1,2})\s*(?:\n|$)/);basePower=trailing?Number(trailing[1]):(standalone?Number(standalone[1]):0);}
+ if(baseCount)countChoices.push({count:baseCount,power:basePower});
+ const countRe=/(\d+)\s+(?:models?|figurines?)\s*\((?:Power Rating|Rang de Puissance)\s*\+?\s*(\d+)\s*\)/gi;
+ let cm;
+ while((cm=countRe.exec(introFlat))!==null){
+  const count=Number(cm[1]),power=Number(cm[2]);
+  if(countChoices.every(x=>x.count!==count))countChoices.push({count,power});
+ }
+ const introParagraph=text.slice(0,Math.min(text.length,1800)).split(/\n\s*\n/)[0].replace(/\s*\n\s*/g,' ');
+ const equipMatch=introParagraph.match(/(?:equipped with|équipée? de|équipés? de)\s*:\s*(.+?)(?:\.|$)/i);
+ const baseEquipment=(equipMatch?equipMatch[1]:'').split(';').map(x=>x.trim()).filter(Boolean);
+ const upper=text.toUpperCase();
+ const starts=['WARGEAR OPTIONS','OPTIONS D’ÉQUIPEMENT',"OPTIONS D'EQUIPEMENT",'OPTIONS D’EQUIPEMENT'].map(x=>upper.indexOf(x)).filter(x=>x>=0);
+ const start=starts.length?Math.min(...starts):-1;
+ const optionGroups=[];
+ if(start>=0){
+  const tail=text.slice(start).split(/\n\s*(?:ABILITIES|APTITUDES|TRANSPORT|FACTION KEYWORDS|MOTS-CLÉS DE FACTION|MOTS-CLÉS)\s*:?\s*/i)[0];
+  const lines=tail.split('\n').map(x=>x.trim()).filter(Boolean).slice(1);
+  const blocks=[];let current=[];
+  for(const line of lines){
+   if(/^[•●▪]\s*/.test(line)){
+    if(current.length)blocks.push(current);
+    current=[line.replace(/^[•●▪]\s*/,'').trim()];
+   }else if(current.length)current.push(line);
+  }
+  if(current.length)blocks.push(current);
+  let groupIndex=0;
+  for(const linesInBlock of blocks){
+   const block=linesInBlock.join('\n');
+   const isChoice=/(?:one|two|three|1|2|3)\s+of\s+the\s+following|(?:one|two|three)\s+of\s+following|(?:1|2|3)\s+des choix suivants|un des choix suivants|l'un des choix suivants|les choix suivants/i.test(block);
+   const firstColon=block.indexOf(':');
+   const optionPrefix=firstColon>=0?block.slice(0,firstColon):block;
+   const defaultPRMatch=optionPrefix.match(/(?:Power Rating|Rang de Puissance)\s*\+?\s*(\d+)/i);
+   const defaultPR=defaultPRMatch?Number(defaultPRMatch[1]):0;
+   let choices=[];
+   if(isChoice){
+    const nested=linesInBlock.filter(line=>/^--\s*/.test(line)&&/(?:Power Rating|Rang de Puissance)\s*\+?\s*\d+/i.test(line));
+    if(nested.length){
+     choices=nested.map((line,i)=>{
+      const pm=line.match(/(?:Power Rating|Rang de Puissance)\s*\+?\s*(\d+)/i);
+      const label=line.replace(/^--\s*/,'').replace(/\s*\([^)]*(?:Power Rating|Rang de Puissance)[^)]*\)[\s\S]*$/i,'').replace(/^\d+\s+/,'').replace(/\.$/,'').trim();
+      return {id:`c${i}`,label,pr:pm?Number(pm[1]):defaultPR};
+     }).filter(x=>x.label);
+    }else{
+     const colon=block.indexOf(':');
+     if(colon>=0)choices=block.slice(colon+1).replace(/\n/g,' ').split(';').map(x=>{const pm=x.match(/(?:Power Rating|Rang de Puissance)\s*\+?\s*(\d+)/i);const label=x.replace(/\([^)]*(?:Power Rating|Rang de Puissance)[^)]*\)/ig,'').trim().replace(/^\d+\s+/,'').replace(/\.$/,'');return {label,pr:pm?Number(pm[1]):defaultPR};}).filter(x=>x.label).map((x,i)=>({id:`c${i}`,...x}));
+    }
+    if(choices.length){const anyCombination=/in any combination|en toute combinaison|(?:two|three|2|3)\s+of\s+the\s+following|for each|pour chaque|2 des choix|3 des choix/i.test(block);const replacement=block.match(/(?:Instead of|Au lieu de|Au lieu d[’'])\s+(.+?),\s*(?:this unit can be equipped with|cette unité peut être équipée de)\s+/i);if(replacement)choices=choices.map(x=>({...x,label:`Remplacer ${replacement[1].trim()} par ${x.label}`}));optionGroups.push({id:`choice-${groupIndex++}`,label:anyCombination?'Options combinables':(replacement?'Remplacement d’équipement':'Choisir une option'),mode:anyCombination?'checkbox':'radio',choices});}
+   }else{
+    const firstText=linesInBlock.filter(line=>!/^--\s*/.test(line)).join(' ').replace(/\s+/g,' ');
+    let label=firstText.replace(/\([^)]*(?:Power Rating|Rang de Puissance)[^)]*\)/ig,'').replace(/\s+(?:Dans ce cas|Si cette unité|If this unit|In that case)[\s\S]*$/i,'').replace(/\.$/,'').trim();
+    const replacement=label.match(/^(?:Au lieu d(?:e|['’])?|Instead of)\s+(.+?),\s*(?:cette unité peut être équipée de|this unit can be equipped with)\s+(.+)$/i);
+    if(replacement)label=`Remplacer ${replacement[1].trim()} par ${replacement[2].trim()}`;
+    else label=label.replace(/^(?:This unit|Cette unité)\s+/i,'').replace(/^(?:can also be equipped with|can be equipped with|can have|peut également être équipée? de|peut aussi être équipée? de|peut être équipée? de|peut avoir)\s*/i,'');
+    if(label)optionGroups.push({id:`option-${groupIndex++}`,label,mode:'checkbox',choices:[{id:'yes',label,pr:defaultPR,description:block}]});
+   }
+  }
+ }
+ return {baseCount,countChoices,baseEquipment,optionGroups};
+}
+function renderUnitConfiguration(u){
+ const cfg=parseUnitConfiguration(u),uid=esc(u.id);
+ const countUI=cfg.countChoices.length>1?`<label class="unit-config-field">Nombre de figurines<select data-config-count="${uid}">${cfg.countChoices.map((c,i)=>`<option value="${c.count}" data-power="${c.power}" ${i===0?'selected':''}>${c.count} figurines · ${c.power?`${c.power} PR`:'PR non renseigné'}</option>`).join('')}</select></label>`:(cfg.baseCount?`<p class="unit-config-meta">Effectif : ${cfg.baseCount} figurine(s)</p>`:'');
+ const gearUI=(cfg.baseEquipment.length?`<div class="unit-config-base"><strong>Équipement de base</strong><p>${cfg.baseEquipment.map(esc).join(' · ')}</p></div>`:'')+(u.weapons?.length?`<details class="unit-config-weapons"><summary>Profils des armes de la fiche</summary>${renderWeaponProfiles(u)}</details>`:'');
+ const optionsUI=cfg.optionGroups.map(g=>`<fieldset class="unit-config-group"><legend>${esc(g.label)}</legend>${g.mode==='radio'?`<label><input type="radio" name="cfg-${uid}-${g.id}" data-config-choice="${uid}:${g.id}" value="" checked> Aucun choix supplémentaire</label>${g.choices.map(c=>`<label><input type="radio" name="cfg-${uid}-${g.id}" data-config-choice="${uid}:${g.id}" value="${esc(c.id)}" data-pr="${c.pr}" data-label="${esc(c.label)}"> ${esc(c.label)} <small>${c.pr?`+${c.pr} PR`:'Sans surcoût indiqué'}</small></label>`).join('')}`:g.choices.map(c=>`<label><input type="checkbox" data-config-option="${uid}:${g.id}" data-pr="${c.pr}" data-label="${esc(c.label)}"> ${esc(c.label)} <small>${c.pr?`+${c.pr} PR`:'Sans surcoût indiqué'}</small></label>`).join('')}</fieldset>`).join('');
+ const sourceUI=u.sourceText?`<details class="unit-config-transcription"><summary>Transcription intégrale (armes et options)</summary><pre class="sourcetext">${esc(u.sourceText)}</pre></details>`:'';
+ return `<div class="unit-configurator"><h4>Composition et équipement</h4>${countUI}${gearUI}${optionsUI||'<p class="unit-config-meta">Aucune option d’équipement relevée dans la transcription.</p>'}${sourceUI}<p class="unit-config-total" data-config-total="${uid}">Coût : ${(cfg.countChoices[0]?.power??(Number(u.power)||0))?`${cfg.countChoices[0]?.power??Number(u.power)} PR`:'PR non renseigné'}</p></div>`;
+}
+function readUnitConfiguration(card,u){
+ const cfg=parseUnitConfiguration(u);
+ const countSelect=card.querySelector(`[data-config-count="${CSS.escape(String(u.id))}"]`);
+ const count=countSelect?Number(countSelect.value):cfg.baseCount;
+ let power=cfg.countChoices[0]?.power??(Number(u.power)||0);
+ let powerKnown=power>0;
+ if(countSelect){const opt=countSelect.selectedOptions[0];power=opt&&opt.dataset.power!==undefined?Number(opt.dataset.power):power;powerKnown=power>0}
+ const selectedOptions=[];
+ card.querySelectorAll(`[data-config-choice^="${CSS.escape(String(u.id))}:"]:checked`).forEach(el=>{if(el.value){selectedOptions.push({label:el.dataset.label||'',power:Number(el.dataset.pr)||0})}});
+ card.querySelectorAll(`[data-config-option^="${CSS.escape(String(u.id))}"]:checked`).forEach(el=>selectedOptions.push({label:el.dataset.label||'',power:Number(el.dataset.pr)||0}));
+ power+=selectedOptions.reduce((n,x)=>n+x.power,0);
+ if(!powerKnown)power=0;
+ return {count,power,powerKnown,selectedOptions,baseEquipment:cfg.baseEquipment};
 }
 function renderUnits(){
  renderListOverview();
@@ -1573,15 +1728,26 @@ function renderUnits(){
  if(capacity)capacity.textContent=Object.entries(target.type.roles||{}).map(([r,range])=>`${r} : ${counts[r]||0}/${range[1]}`).join(' · ')||'Ce détachement ne définit aucun rôle sélectionnable.';
  const filtered=units.filter(u=>(faction==='Toutes'||factionKey(u.faction)===factionKey(faction))&&(!q||[u.name,u.faction,...(u.keywords||[]),...(u.factionKeywords||[])].join(' ').toLowerCase().includes(q))&&(roleFilter==='Tous'||unitRoleFor(u)===roleFilter)&&unitAllowedInTarget(u,target));
  $('#unitCount').textContent=`${filtered.length} unité(s) admissible(s) · ${units.length} fiche(s) dans la base`;
- $('#unitList').innerHTML=filtered.length?filtered.map(u=>`<article class="unitcard"><div class="unithead"><div><span class="eyebrow">${esc(u.faction)} · ${u.power?`${u.power} PR`:'PR non renseigné'}</span><h3>${esc(u.name)}</h3><div class="roleline"><span>Rôle tactique</span><strong>${esc(unitRoleFor(u))}</strong></div></div><button class="primary addunit" data-add-unit="${esc(u.id)}">Ajouter</button></div><div class="profilegrid">${Object.entries(u.profile||{}).map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div><details><summary>Rôle tactique, armes, aptitudes et mots-clés</summary><div class="detailbody"><h4>Rôle tactique</h4><p><strong>${esc(unitRoleFor(u))}</strong> — ${esc(u.roleVerified?'Confirmé par la source officielle':(u.recommendedRoleBasis||u.roleSource||'Proposition à confirmer sur la fiche originale'))}</p><h4>Armes et profils</h4>${renderWeaponProfiles(u)}<h4>Aptitudes</h4>${renderAbilityCards(u)}<h4>Mots-clés de faction</h4><p>${(u.factionKeywords||[]).map(esc).join(', ')}</p><h4>Mots-clés</h4><p>${(u.keywords||[]).map(esc).join(', ')}</p>${u.sourceText?`<h4>Transcription intégrale</h4><pre class="sourcetext">${esc(u.sourceText)}</pre>`:''}<small class="source">Source : ${esc(u.source||'')}</small></div></details></article>`).join(''):'<p class="notice">Aucune fiche ne correspond aux filtres et contraintes du détachement. Vérifiez la faction de l’armée, le rôle autorisé et les quotas restants.</p>';
+ $('#unitList').innerHTML=filtered.length?filtered.map(u=>`<article class="unitcard"><div class="unithead"><div><span class="eyebrow">${esc(u.faction)} · ${(u.power||parseUnitConfiguration(u).countChoices[0]?.power)?`${u.power||parseUnitConfiguration(u).countChoices[0]?.power} PR`:'PR non renseigné'}</span><h3>${esc(u.name)}</h3><div class="roleline"><span>Rôle tactique</span><strong>${esc(unitRoleFor(u))}</strong></div></div><button class="primary addunit" data-add-unit="${esc(u.id)}">Ajouter</button></div><div class="profilegrid">${Object.entries(u.profile||{}).map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>${renderUnitConfiguration(u)}<details><summary>Rôle tactique, armes, aptitudes et mots-clés</summary><div class="detailbody"><h4>Rôle tactique</h4><p><strong>${esc(unitRoleFor(u))}</strong> — ${esc(u.roleVerified?'Confirmé par la source officielle':(u.recommendedRoleBasis||u.roleSource||'Proposition à confirmer sur la fiche originale'))}</p><h4>Armes et profils</h4>${renderWeaponProfiles(u)}<h4>Aptitudes</h4>${renderAbilityCards(u)}<h4>Mots-clés de faction</h4><p>${(u.factionKeywords||[]).map(esc).join(', ')}</p><h4>Mots-clés</h4><p>${(u.keywords||[]).map(esc).join(', ')}</p>${u.sourceText?`<h4>Transcription intégrale</h4><pre class="sourcetext">${esc(u.sourceText)}</pre>`:''}<small class="source">Source : ${esc(u.source||'')}</small></div></details></article>`).join(''):'<p class="notice">Aucune fiche ne correspond aux filtres et contraintes du détachement. Vérifiez la faction de l’armée, le rôle autorisé et les quotas restants.</p>';
+ $$('[data-config-count],[data-config-choice],[data-config-option]').forEach(control=>control.addEventListener('change',()=>{
+  const card=control.closest('.unitcard');if(!card)return;
+  const raw=control.dataset.configCount||control.dataset.configChoice||control.dataset.configOption||'';
+  const unitId=raw.split(':')[0];
+  const unit=units.find(x=>String(x.id)===unitId);if(!unit)return;
+  const total=card.querySelector(`[data-config-total="${CSS.escape(unitId)}"]`);
+  const config=readUnitConfiguration(card,unit);
+  if(total)total.textContent=`Coût configuré : ${config.powerKnown?`${config.power} PR`:'PR de base non renseigné'}`;
+  const heading=card.querySelector('.unithead h3');if(heading)heading.textContent=`${unit.name}${config.count?` [${config.count}]`:''}`;
+ }));
  $$('[data-add-unit]').forEach(b=>b.onclick=()=>{
   const a=getArmy($('#armyTarget')?.value),d=getDetachment(a,$('#detachmentTarget')?.value),u=units.find(x=>String(x.id)===b.dataset.addUnit);
   if(!a||!d||!u){alert('Sélectionnez une armée et un détachement.');return}
   const role=unitRoleFor(u),type=detachmentTypes[d.type],max=type?.roles?.[role]?.[1]??0,count=(d.units||[]).filter(x=>x.role===role).length;
   if(!unitAllowedInTarget(u,{army:a,detachment:d,type})){alert('Cette unité n’est plus admissible : rôle interdit, maximum atteint ou faction incompatible.');renderUnits();return}
-  d.units=d.units||[];d.units.push({instanceId:`unit-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,id:u.id,name:u.name,power:u.power||0,faction:u.faction,factionKeywords:u.factionKeywords||[],keywords:u.keywords||[],role});
+  const card=b.closest('.unitcard'),parsed=parseUnitConfiguration(u),config=card?readUnitConfiguration(card,u):{count:parsed.baseCount,power:Number(u.power)||0,powerKnown:Number(u.power)>0,selectedOptions:[],baseEquipment:parsed.baseEquipment};
+  d.units=d.units||[];d.units.push({instanceId:`unit-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,id:u.id,name:u.name,modelCount:config.count||null,power:config.power,powerKnown:config.powerKnown!==false,faction:u.faction,factionKeywords:u.factionKeywords||[],keywords:u.keywords||[],role,baseEquipment:config.baseEquipment||[],selectedOptions:config.selectedOptions||[],profile:u.profile||{},abilities:u.abilities||[]});
   a.unassignedUnits=(a.unassignedUnits||[]).filter(x=>x.id!==u.id);saveArmies();renderArmies();renderUnits();
-  alert(`${u.name} ajouté à ${detName(d)} avec le rôle ${role}.`);
+  alert(`${u.name}${config.count?` [${config.count}]`:''} ajouté à ${detName(d)} avec le rôle ${role} · ${config.powerKnown?`${config.power} PR`:'PR non renseigné'}.`);
  });
 }
 function orderLabel(v){return ({avance:'Avance',assaut:'Assaut',tir:'Tir Ajusté'})[v]||'Non défini'}
@@ -1745,9 +1911,9 @@ function renderBattle(){
  const action=$('#battleActionProfiles');
  const fullBattleUnit=(u)=>{const source=units.find(x=>String(x.id)===String(u.id)&&(!u.faction||x.faction===u.faction));return source?{...source,...u,profile:source.profile||u.profile,weapons:source.weapons||[],abilities:source.abilities||[],keywords:source.keywords||u.keywords||[],factionKeywords:source.factionKeywords||u.factionKeywords||[],sourceText:source.sourceText||''}:u};
  const byDetachment=(list)=>{const groups=new Map();list.forEach(raw=>{const u=fullBattleUnit(raw),key=u.detachmentId||u.detachmentName;if(!groups.has(key))groups.set(key,{name:u.detachmentName,units:[]});groups.get(key).units.push(u)});return [...groups.values()]};
- if(action)action.innerHTML=alive.length?byDetachment(alive).map(g=>`<details class="battle-detachment"><summary><strong>${esc(g.name)}</strong><small>${g.units.length} unité(s) active(s)</small></summary><div class="battle-detachment-content">${g.units.map(u=>`<article class="battle-profile"><div><strong>${esc(u.name)}</strong><small>${esc(u.role||'Rôle non renseigné')} · ${Number(u.power)||0} PR</small><div class="battle-stats">${Object.entries(u.profile||{}).map(([k,v])=>`<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div>${u.weapons?.length?`<h4>Armes</h4>${u.weapons.map(w=>`<div class="weapon"><b>${esc(w.name)}</b><small>${esc(w.type||'')} · ${esc(w.range||'')} · A ${esc(w.attacks||'')} · PAp ${esc(w.pap||'')} · PAc ${esc(w.pac||'')} · ${esc(w.abilities||'')}</small></div>`).join('')}`:''}<h4>Aptitudes et règles</h4>${u.abilities?.length?`<ul class="battle-rules-list">${u.abilities.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="sub">Aucune aptitude détaillée disponible dans la fiche importée.</p>'}<h4>Mots-clés</h4><p class="sub">${esc([...(u.factionKeywords||[]),...(u.keywords||[])].join(', ')||'Non renseignés')}</p>${u.sourceText?`<details class="battle-source"><summary>Transcription complète de la fiche</summary><pre class="sourcetext">${esc(u.sourceText)}</pre></details>`:''}</div></article>`).join('')}</div></details>`).join(''):'<p class="notice">Aucun profil actif à rappeler. Les unités retirées sont considérées détruites pour cette partie.</p>';
+ if(action)action.innerHTML=alive.length?byDetachment(alive).map(g=>`<details class="battle-detachment"><summary><strong>${esc(g.name)}</strong><small>${g.units.length} unité(s) active(s)</small></summary><div class="battle-detachment-content">${g.units.map(u=>`<article class="battle-profile"><div><strong>${esc(displayUnitName(u))}</strong><small>${esc(u.role||'Rôle non renseigné')} · ${esc(displayUnitPower(u))}</small>${displayUnitLoadout(u)?`<small>${esc(displayUnitLoadout(u))}</small>`:''}<div class="battle-stats">${Object.entries(u.profile||{}).map(([k,v])=>`<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div>${u.weapons?.length?`<h4>Armes</h4>${u.weapons.map(w=>`<div class="weapon"><b>${esc(w.name)}</b><small>${esc(w.type||'')} · ${esc(w.range||'')} · A ${esc(w.attacks||'')} · PAp ${esc(w.pap||'')} · PAc ${esc(w.pac||'')} · ${esc(w.abilities||'')}</small></div>`).join('')}`:''}<h4>Aptitudes et règles</h4>${u.abilities?.length?`<ul class="battle-rules-list">${u.abilities.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="sub">Aucune aptitude détaillée disponible dans la fiche importée.</p>'}<h4>Mots-clés</h4><p class="sub">${esc([...(u.factionKeywords||[]),...(u.keywords||[])].join(', ')||'Non renseignés')}</p>${u.sourceText?`<details class="battle-source"><summary>Transcription complète de la fiche</summary><pre class="sourcetext">${esc(u.sourceText)}</pre></details>`:''}</div></article>`).join('')}</div></details>`).join(''):'<p class="notice">Aucun profil actif à rappeler. Les unités retirées sont considérées détruites pour cette partie.</p>';
  const damage=$('#battleDamageProfiles');
- if(damage)damage.innerHTML=alive.length?byDetachment(alive).map(g=>`<details class="battle-detachment"><summary><strong>${esc(g.name)}</strong><small>${g.units.length} unité(s) active(s)</small></summary><div class="battle-detachment-content">${g.units.map(u=>`<div class="battle-casualty-row"><span><strong>${esc(u.name)}</strong><small>${esc(u.role||'')}</small></span><button class="textbutton" data-kill-unit="${esc(u.instanceId)}">Retirer (détruit)</button></div>`).join('')}</div></details>`).join(''):'<p class="notice">Tous les profils ont été retirés de la partie en cours.</p>';
+ if(damage)damage.innerHTML=alive.length?byDetachment(alive).map(g=>`<details class="battle-detachment"><summary><strong>${esc(g.name)}</strong><small>${g.units.length} unité(s) active(s)</small></summary><div class="battle-detachment-content">${g.units.map(u=>`<div class="battle-casualty-row"><span><strong>${esc(displayUnitName(u))}</strong><small>${esc(u.role||'')}</small></span><button class="textbutton" data-kill-unit="${esc(u.instanceId)}">Retirer (détruit)</button></div>`).join('')}</div></details>`).join(''):'<p class="notice">Tous les profils ont été retirés de la partie en cours.</p>';
  $$('[data-kill-unit]').forEach(b=>b.onclick=()=>{
   const uid=String(b.dataset.killUnit),unit=alive.find(u=>String(u.instanceId)===uid);
   if(!unit||!confirm(`Retirer ${unit.name} de la partie en cours ? Cette action ne modifiera pas la liste d’armée.`))return;
