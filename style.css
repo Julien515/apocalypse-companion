@@ -327,3 +327,12 @@
 .unit-config-transcription{margin-top:10px;border-top:1px solid var(--line,#39434c);padding-top:8px}
 .unit-config-transcription summary{cursor:pointer;color:var(--muted,#aab2ba);font-size:.88rem;font-weight:650}
 .unit-config-transcription pre{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Menu repliable du profil complet d'une figurine dans le créateur d'armée */
+.unit-figure-profile{margin-top:12px;border:1px solid var(--line,#39434c);border-radius:12px;background:var(--panel2,#202a33);overflow:hidden}
+.unit-figure-profile>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;cursor:pointer;list-style:none;color:var(--gold,#d4ad62)}
+.unit-figure-profile>summary::-webkit-details-marker{display:none}
+.unit-figure-profile>summary:after{content:'＋';font-weight:800}
+.unit-figure-profile[open]>summary:after{content:'−'}
+.unit-figure-profile>summary span{color:var(--muted,#aab2ba);font-size:.84rem;font-weight:600}
+.unit-figure-profile>.detailbody{padding:0 12px 12px}
