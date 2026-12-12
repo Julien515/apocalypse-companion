@@ -88,3 +88,19 @@ Les rôles déjà vérifiés à partir des symboles officiels sont conservés. L
 - Ajout d'une section « Aptitudes communes » dans l'onglet Règles spéciales.
 - Intégration des aptitudes visibles sur la page 51 fournie : Antiaérien, Barrage, Brasier, Découvert, Destructeur, Discrétion, Feu Sorcier, Frappe en Profondeur, Ignore les Dégâts, Infiltrateurs, Objectif Sécurisé, Sniper, Supersonique, Surcharge, Tir Rapide, Troupes de Terreur et Usage Unique.
 - Ajout d'un champ de recherche filtrant les aptitudes par nom ou par contenu.
+
+
+## Version 85 — structuration transversale du catalogue PDF
+
+- Conservation des 1 498 fiches et de leurs transcriptions sources.
+- Extraction automatique des profils d’armes sur les lignes de tableaux reconnues sans ambiguïté : 790 fiches disposent maintenant d’au moins un profil d’arme structuré (2 712 profils d’armes au total).
+- Extraction des sections d’aptitudes : 1 244 fiches disposent maintenant d’aptitudes structurées.
+- Ajout des variantes de profils liées aux effectifs lorsque plusieurs lignes de caractéristiques sont explicitement présentes : 223 fiches disposent de variantes. Le créateur d’armée relie le choix d’effectif au profil correspondant.
+- Ajout d’un audit de structuration par fiche (`structureAudit`) avec la page source lorsqu’elle est connue et un indicateur de vérification manuelle requise.
+- Les options d’équipement et les règles de transport restent consultables dans la transcription source et sont interprétées par le configurateur existant ; elles ne sont pas déclarées comme validées automatiquement.
+- Les jets de dés restent manuels.
+- Cache du service worker renouvelé en v85.
+
+**Limites connues :** cette passe est une structuration automatique prudente, pas une validation visuelle intégrale des 1 498 fiches. Les profils non structurés, PR manquants, tableaux extraits en colonnes séparées et options complexes nécessitent encore un contrôle PDF ciblé. Ne pas considérer les champs marqués comme automatiquement structurés comme une certification officielle.
+
+**Publication GitHub Pages :** téléverser le contenu du dossier `apocalypse-companion-main` à la racine du dépôt, puis effectuer un commit.
