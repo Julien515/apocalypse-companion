@@ -391,3 +391,7 @@
 .unit-stat-profile[open] > summary::after { content:'−'; }
 .unit-stat-profile > summary span { color:var(--muted, #aab3bb); font-size:.9em; text-align:right; }
 .unit-stat-profile .profilegrid { padding: 0 .75rem .75rem; }
+
+
+/* V83 — statut Data et profils personnalisés */
+.data-status{margin:.65rem 0 0;padding:.65rem .8rem;border-left:3px solid var(--border,#344452);background:rgba(255,255,255,.035);font-size:.92em}.data-status.success{border-color:#5aaf80}.data-status.warning{border-color:#d6ad55}.data-status.danger{border-color:#d66b6b}.data-status.info{border-color:#6b9fcb}.custom-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.custom-stat-grid label{min-width:0}.custom-profile-editor h4{margin:.8rem 0 .4rem;color:var(--gold,#d6ad55)}

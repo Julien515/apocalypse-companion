@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111820"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Apocalypse"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=80"><title>Apocalypse Companion</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111820"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Apocalypse"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=83"><title>Apocalypse Companion</title>
 
 <style>
 .deck-meter{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:700}.deck-progress{height:9px;background:var(--line,#ddd);border-radius:9px;overflow:hidden;margin:8px 0 12px}.deck-progress span{display:block;height:100%;width:0;background:var(--accent,#c65b2b);transition:width .2s}.card-entry{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.card-entry .card-copy{min-width:0;flex:1}.card-entry h4{margin:0 0 6px}.card-entry p{margin:4px 0}.card-entry button{flex-shrink:0}.card-meta{font-size:.82em;opacity:.78}.card-restriction{font-size:.84em;color:var(--accent,#a54b25);font-weight:600}.deck-card{padding:12px}.deck-card .textbutton{white-space:nowrap}.rules-grid>div{min-width:0}@media(max-width:760px){.rules-grid{grid-template-columns:1fr}}
@@ -212,7 +212,18 @@
   </details>
 </div></section>
 
-<section id="data" class="panel"><div class="eyebrow">BASE DE DONNÉES</div><h2>Data</h2><div class="card"><label for="dataMode">Que souhaitez-vous consulter ?</label><select id="dataMode"><option value="database">Fiches techniques</option><option value="cards">Atouts de commandement</option><option value="rules">Règles du jeu</option></select></div><div id="dataDatabaseView" class="data-view"><div class="eyebrow">RÉFÉRENCES COMPLÈTES</div><h2>Base de données</h2><div class="card"><h3>Toutes les fiches techniques</h3><p>Catalogue intégral en consultation libre. Les fiches de cette section n'ont pas besoin d'être ajoutées à une armée ou à un détachement.</p><label for="databaseSearch">Rechercher une unité ou un mot-clé</label><input id="databaseSearch" placeholder="Nom, aptitude, mot-clé…"><label for="databaseFaction">Faction</label><select id="databaseFaction"><option>Toutes</option></select><p id="databaseCount" class="catalogcount"></p></div><div id="databaseList" class="stack"></div></div><div id="dataCardsView" class="data-view">
+<section id="data" class="panel"><div class="eyebrow">BASE DE DONNÉES</div><h2>Data</h2><div class="card"><label for="dataMode">Que souhaitez-vous consulter ?</label><select id="dataMode"><option value="database">Fiches techniques</option><option value="cards">Atouts de commandement</option><option value="rules">Règles du jeu</option></select></div><div id="dataDatabaseView" class="data-view"><div class="eyebrow">RÉFÉRENCES COMPLÈTES</div><h2>Base de données</h2>
+<div class="card custom-profile-editor"><h3>Créer mon propre profil</h3><p>Créez une fiche personnalisée. Les champs sont facultatifs sauf le nom et la faction. Le profil sera conservé sur cet appareil et disponible dans le créateur d’armée.</p>
+<label for="customProfileName">Nom du profil</label><input id="customProfileName" placeholder="Ex. Champion de la Croisade">
+<label for="customProfileFaction">Faction</label><input id="customProfileFaction" placeholder="Ex. Dark Angels">
+<label for="customProfilePower">PR (facultatif)</label><input id="customProfilePower" type="number" min="0" step="1" placeholder="PR">
+<h4>Caractéristiques</h4><div class="custom-stat-grid"><label>M<input id="customStatM" placeholder="M"></label><label>CC<input id="customStatCC" placeholder="CC"></label><label>CT<input id="customStatCT" placeholder="CT"></label><label>A<input id="customStatA" placeholder="A"></label><label>PV<input id="customStatPV" placeholder="PV"></label><label>Cd<input id="customStatCd" placeholder="Cd"></label><label>Sv<input id="customStatSv" placeholder="Sv"></label></div>
+<label for="customProfileRole">Rôle tactique</label><select id="customProfileRole"><option>À définir</option><option>QG</option><option>Troupes</option><option>Élite</option><option>Attaque rapide</option><option>Soutien</option><option>Aéronef</option><option>Fortification</option><option>Seigneur des Batailles</option><option>Transport assigné</option></select>
+<label for="customProfileWeapons">Armes (une par ligne)</label><textarea id="customProfileWeapons" rows="4" placeholder="Nom | Type | Portée | Attaques | PAp | PAc | Aptitudes"></textarea>
+<label for="customProfileAbilities">Aptitudes (une par ligne, sous la forme Nom : règle)</label><textarea id="customProfileAbilities" rows="4" placeholder="Frappe en profondeur : règle..."></textarea>
+<label for="customProfileFactionKeywords">Mots-clés de faction (séparés par des virgules)</label><input id="customProfileFactionKeywords" placeholder="Imperium, Dark Angels">
+<label for="customProfileKeywords">Mots-clés (séparés par des virgules)</label><input id="customProfileKeywords" placeholder="Infanterie, Personnage">
+<button id="createCustomProfile" class="primary">Enregistrer le profil personnalisé</button></div><div class="card"><h3>Toutes les fiches techniques</h3><p>Catalogue intégral en consultation libre. Les fiches de cette section n'ont pas besoin d'être ajoutées à une armée ou à un détachement.</p><label for="databaseSearch">Rechercher une unité ou un mot-clé</label><input id="databaseSearch" placeholder="Nom, aptitude, mot-clé…"><label for="databaseFaction">Faction</label><select id="databaseFaction"><option>Toutes</option></select><p id="databaseCount" class="catalogcount"></p></div><div id="databaseList" class="stack"></div></div><div id="dataCardsView" class="data-view">
  <div class="eyebrow">BIBLIOTHÈQUE DE CARTES</div><h2>Atouts de commandement</h2>
  <div class="card"><p>Cartes universelles issues des photos fournies. Elles sont accessibles à toutes les factions, sauf condition indiquée sur la carte (par exemple : présence d’un Psyker).</p>
  <label for="commandCardSearch">Rechercher une carte</label><input id="commandCardSearch" placeholder="Nom, effet, mot-clé…">
@@ -475,7 +486,7 @@
  </details>
 
 </div>
-</section></main><footer>APOCALYPSE COMPANION <span>·</span> Projet indépendant, non officiel</footer><script defer src="app.js?v=80"></script>
+</section></main><footer>APOCALYPSE COMPANION <span>·</span> Projet indépendant, non officiel</footer><script defer src="app.js?v=83"></script>
 <script id="command-decks-v54">
 (()=> {
  const $=id=>document.getElementById(id), get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
