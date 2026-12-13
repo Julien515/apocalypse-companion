@@ -2015,7 +2015,23 @@ function renderBattle(){
   const currentIndex=phases.findIndex((_,i)=>!phaseComplete(i,a));
   const idx=currentIndex<0?phases.length-1:currentIndex;
   const [ruleTitle,ruleText]=battleRuleText(idx);
-  rulePanel.innerHTML=`<div class="eyebrow">RÈGLES & RAPPELS DE L’ARMÉE</div><h3>${esc(a?.name||'Aucune armée sélectionnée')}</h3><p class="battle-faction">Faction : ${esc(a?.faction||'Non renseignée')}</p><div class="divider"></div><div class="eyebrow">RAPPEL DE L’ÉTAPE</div><h3>${esc(ruleTitle)}</h3><p>${esc(ruleText)}</p><small>Rappel d’organisation basé sur les étapes configurées dans l’application ; consultez votre livre de règles pour les règles détaillées et les séquences officielles.</small>`;
+  const liveDetachments=activeDetachments(a);
+  const liveUnits=activeBattleUnits(a);
+  const casualtyCount=all.length-liveUnits.length;
+  const assigned=liveDetachments.filter(d=>!!orderFor(a,d)).length;
+  const actionMarks=get(`ac_action_done_${turn}:${a?.id||'none'}`,{});
+  const actionDone=liveDetachments.filter(d=>!!actionMarks[String(d.id)]).length;
+  const missingOrders=liveDetachments.filter(d=>!orderFor(a,d));
+  const contextByPhase={
+   0:{eyebrow:'AVANT DE COMMENCER',intro:'Effectuez le jet d’Initiative à la table, puis confirmez manuellement que cette étape est terminée.',items:['Chaque joueur lance physiquement 1D12.','Comparez les résultats et appliquez la règle d’égalité affichée dans le rappel.','Cochez l’étape Initiative après avoir déterminé le joueur qui a l’Initiative.'],action:'Aucun résultat de dé n’est saisi ni calculé par l’application.'},
+   1:{eyebrow:'ATTRIBUTION DES ORDRES',intro:`${assigned} détachement(s) sur ${liveDetachments.length} ont déjà un ordre confirmé.`,items:missingOrders.length?missingOrders.map(d=>`Attribuer un ordre à ${detName(d)}.`):['Tous les détachements actifs ont reçu un ordre.'],action:'Un choix n’est enregistré qu’après confirmation sur la carte du détachement.'},
+   2:{eyebrow:'ACTIVATIONS DES DÉTACHEMENTS',intro:`${actionDone} activation(s) terminée(s) sur ${liveDetachments.length}. Les profils et aptitudes disponibles sont consultables plus bas.`,items:liveDetachments.map(d=>`${detName(d)} : ${orderFor(a,d)?orderLabel(orderFor(a,d)):'aucun ordre enregistré'} · ${actionMarks[String(d.id)]?'action cochée':'action à effectuer'}`),action:'Les actions et leurs résultats sont effectués par les joueurs. Cochez chaque détachement après son activation.'},
+   3:{eyebrow:'SUIVI DES DÉGÂTS',intro:`${liveUnits.length} unité(s) encore active(s) · ${casualtyCount} unité(s) marquée(s) détruite(s) pour cette partie.`,items:['Consultez les profils et les règles utiles avant de résoudre les dégâts.','Saisissez manuellement les dégâts et les états dans le suivi des unités.','Marquez une unité comme détruite uniquement après confirmation du joueur.'],action:'Les jets, sauvegardes, effets et pertes sont résolus à la table ; l’application conserve uniquement les saisies.'}
+  };
+  const context=contextByPhase[idx]||contextByPhase[3];
+  const missingStructured=liveUnits.filter(u=>{const src=units.find(x=>String(x.id)===String(u.id)&&(!u.faction||x.faction===u.faction))||u;return !src.profile||!Array.isArray(src.weapons)||!src.weapons.length||!Array.isArray(src.abilities)||!src.abilities.length;}).length;
+  rulePanel.innerHTML=`<div class="eyebrow">ASSISTANT DE BATAILLE</div><h3>${esc(a?.name||'Aucune armée sélectionnée')}</h3><p class="battle-faction">Faction : ${esc(a?.faction||'Non renseignée')} · Tour ${turn}</p><div class="divider"></div><div class="battle-context-header"><div><div class="eyebrow">${esc(context.eyebrow)}</div><h3>${esc(ruleTitle)}</h3></div><span class="orders-overview-count">${idx+1} / ${phases.length}</span></div><p>${esc(context.intro)}</p><ul class="battle-context-list">${context.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="battle-context-note"><strong>À retenir</strong><p>${esc(context.action)}</p></div>${idx===2?'<button type="button" class="secondary" data-battle-jump="battleActionProfiles">Consulter les profils et aptitudes</button>':''}${idx===3?'<button type="button" class="secondary" data-battle-jump="battleDamageProfiles">Ouvrir le suivi des dégâts</button>':''}${missingStructured?`<p class="notice">${missingStructured} unité(s) active(s) ont au moins une catégorie de données structurées absente. Consultez leur fiche source avant de vous appuyer sur ces informations.</p>`:''}<details class="battle-context-rules"><summary>Rappel de l’étape</summary><p>${esc(ruleText)}</p><small>Rappel d’organisation basé sur les données présentes dans l’application ; le document de règles de référence reste prioritaire.</small></details>`;
+  $$('[data-battle-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.battleJump)?.scrollIntoView({behavior:'smooth',block:'start'}));
  }
  const allDone=phases.every((_,i)=>phaseComplete(i,a));
  const next=$('#nextTurn');

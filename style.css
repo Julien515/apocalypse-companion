@@ -446,3 +446,14 @@
 
 /* V91 — Audit de couverture des fiches */
 .data-audit-card{overflow:hidden}.data-audit-summary{margin:12px 0}.data-audit-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}.data-audit-kpis>div{background:#0e161d;border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.data-audit-kpis strong,.data-audit-kpis span,.data-audit-kpis small{display:block}.data-audit-kpis strong{font-size:20px;color:var(--gold)}.data-audit-kpis span{font-size:10px;color:var(--muted);line-height:1.35}.data-audit-kpis small{font-size:10px;margin-top:5px;color:var(--text)}.data-audit-table-wrap{overflow-x:auto;max-width:100%}.data-audit-table{width:100%;border-collapse:collapse;font-size:10px;white-space:nowrap}.data-audit-table th,.data-audit-table td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left}.data-audit-table th{color:var(--gold);font-weight:800}.data-audit-table td:not(:first-child){font-variant-numeric:tabular-nums}.data-audit-faction{float:none;padding:0;text-align:left}.data-audit-faction:hover{text-decoration:underline}
+
+/* V92 — assistant contextuel de bataille */
+.battle-context-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:10px 0}
+.battle-context-header h3{margin:4px 0}
+.battle-context-list{margin:12px 0;padding-left:22px;line-height:1.55}
+.battle-context-list li{margin:6px 0}
+.battle-context-note{border-left:3px solid var(--accent);background:var(--surface-2,rgba(127,127,127,.08));padding:10px 12px;margin:12px 0;border-radius:0 10px 10px 0}
+.battle-context-note p{margin:5px 0 0;line-height:1.5}
+.battle-context-rules{margin-top:14px;padding-top:10px;border-top:1px solid var(--border)}
+.battle-context-rules summary{cursor:pointer;font-weight:650}
+.battle-context-rules p{line-height:1.55}

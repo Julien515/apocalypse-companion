@@ -4,7 +4,7 @@ Application web progressive (PWA) dédiée à la préparation d'armées et au su
 
 | Élément | Valeur |
 |---|---|
-| Version | V91 |
+| Version | V92 |
 | Type | Application web progressive (PWA) |
 | Langue de l'interface | Français |
 | Déploiement web | GitHub Pages |
@@ -39,6 +39,15 @@ L'application fonctionne sur ordinateur, tablette et smartphone. Elle peut être
 - Persistance locale et inclusion dans l’export / import JSON.
 
 Les estimations affichées ne constituent pas une résolution de règles : elles dépendent des effectifs et caractéristiques saisis. Aucun jet de dé, test, sauvegarde ou action de jeu n’est automatisé.
+
+## Version V92 — assistant de bataille contextuel
+
+- Panneau d’assistance actualisé selon l’étape active : Initiative, Ordres, Action ou Dégâts.
+- Récapitulatif des détachements en attente d’ordre et des activations terminées.
+- Accès direct aux profils et aptitudes pendant les activations, ainsi qu’au suivi des dégâts.
+- Signalement des unités actives dont certaines catégories de données structurées sont absentes.
+- Rappels repliables afin de conserver une interface de bataille lisible.
+- Aucun jet, choix tactique, effet ou résultat de règle n’est automatisé ; les confirmations restent manuelles.
 
 ## Version V91 — audit de couverture de la base de données
 

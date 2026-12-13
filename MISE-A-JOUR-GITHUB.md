@@ -1,20 +1,29 @@
 # Guide de livraison et de déploiement
 
 **Projet :** Apocalypse Companion  
-**Version documentée :** V91  
+**Version documentée :** V92  
 **Cible principale :** GitHub Pages  
 **Format :** application web progressive (PWA)
 
 Ce document décrit la procédure de mise à jour du dépôt, les fichiers livrés et les points de contrôle à effectuer après déploiement.
 
-## 1. Contenu de la livraison V91
+## 1. Contenu de la livraison V92
 
-La V91 ajoute un tableau d’audit de couverture de la base de données, une synthèse par faction et des filtres de contrôle des champs structurés. Les transcriptions sources sont conservées et aucune donnée absente n’est générée automatiquement.
+La V92 ajoute un assistant de bataille contextuel qui adapte les rappels, compteurs et accès rapides à l’étape active. La V91 conserve son audit de couverture de la base de données, sa synthèse par faction et ses filtres de contrôle des champs structurés. Les transcriptions sources sont conservées et aucune donnée absente n’est générée automatiquement.
 
 
 Les fonctions de préparation d’armée, de configuration des unités et de suivi de bataille des versions précédentes sont conservées.
 
-## 2. Contrôles fonctionnels de la V91
+## 2. Contrôles fonctionnels de la V92
+
+1. Ouvrir le tableau de bord de bataille et vérifier que l’assistant indique l’étape active.
+2. En phase Ordres, vérifier le nombre de détachements ayant reçu un ordre et la liste des ordres en attente.
+3. En phase Action, vérifier le compteur d’activations et le raccourci vers les profils.
+4. En phase Dégâts, vérifier le compteur des unités actives/détruites et le raccourci vers le suivi des dégâts.
+5. Vérifier que les avertissements de données structurées incomplètes apparaissent sans bloquer la partie.
+6. Vérifier que les jets et décisions restent manuels.
+
+## 3. Contrôles de l’audit de données V91
 
 1. Ouvrir l’onglet **Data** puis **Fiches techniques**.
 2. Vérifier l’affichage des indicateurs de couverture et du tableau par faction.
@@ -22,7 +31,7 @@ Les fonctions de préparation d’armée, de configuration des unités et de sui
 4. Tester les filtres « Fiches à vérifier », « Profil non structuré », « Armes non structurées », « Aptitudes non structurées », « PR non renseigné », « Rôle tactique non confirmé » et « Source ou page à préciser ».
 5. Vérifier qu’une fiche conserve sa transcription source lorsqu’un champ structuré est absent.
 
-## 3. Fichiers à publier
+## 4. Fichiers à publier
 
 Publier ensemble tous les fichiers présents à la racine du dossier `apocalypse-companion-main` de l'archive, notamment :
 
@@ -44,7 +53,7 @@ Publier ensemble tous les fichiers présents à la racine du dossier `apocalypse
 
 Ne pas mélanger des fichiers provenant de versions différentes : les scripts, styles, données et ressources de cache doivent correspondre à la même livraison.
 
-## 4. Procédure de déploiement GitHub Pages
+## 5. Procédure de déploiement GitHub Pages
 
 1. Exporter une sauvegarde JSON des armées, decks et données de bataille présentes dans le navigateur.
 2. Télécharger et décompresser l'archive V91.
@@ -57,7 +66,7 @@ Ne pas mélanger des fichiers provenant de versions différentes : les scripts, 
 
 URL de production : https://julien515.github.io/apocalypse-companion/
 
-## 5. Contrôles après déploiement
+## 6. Contrôles après déploiement
 
 Effectuer au minimum les vérifications suivantes :
 
@@ -73,7 +82,7 @@ Effectuer au minimum les vérifications suivantes :
 
 En cas d'affichage d'une ancienne version, fermer l'application PWA puis la rouvrir. Si nécessaire, actualiser la page ou supprimer les données de site après avoir confirmé qu'une sauvegarde exploitable existe.
 
-## 6. Données et compatibilité
+## 7. Données et compatibilité
 
 Les données de l'application sont principalement conservées dans le stockage local du navigateur. Une mise à jour des fichiers publiés ne constitue pas une sauvegarde des données utilisateur et ne synchronise pas les appareils.
 
@@ -81,7 +90,7 @@ Les configurations d'unités reposent sur les champs structurés disponibles dan
 
 Les informations non structurées ne doivent pas être interprétées comme des options validées. Toute donnée signalée comme incomplète doit être contrôlée dans le document de référence avant utilisation en partie.
 
-## 7. Historique technique du catalogue
+## 8. Historique technique du catalogue
 
 Les jalons ci-dessous décrivent les évolutions de données documentées dans le projet. Ils ne constituent pas une certification de l'exhaustivité des règles.
 
@@ -97,7 +106,7 @@ Les jalons ci-dessous décrivent les évolutions de données documentées dans l
 | V87 | Configuration des effectifs et équipements depuis le récapitulatif des unités. |
 | V89 | Progression dynamique de création, filtre de faction synchronisé et duplication d’unités configurées avec contrôle des quotas. |
 
-## 7. Contraintes fonctionnelles à préserver
+## 9. Contraintes fonctionnelles à préserver
 
 - Les jets de dés sont toujours réalisés par les joueurs ; aucun résultat de dé n'est généré automatiquement.
 - L'application peut guider la saisie et le calcul, mais ne valide pas une action de jeu sans confirmation du joueur.
