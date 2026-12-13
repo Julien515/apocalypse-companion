@@ -1,76 +1,162 @@
-# Apocalypse Companion — mise à jour détachements et ordres
+# Apocalypse Companion
 
-Application web progressive (PWA) en français, utilisable sur iPhone via Safari et installable sur l'écran d'accueil.
+Application web progressive (PWA) dédiée à la préparation d'armées et au suivi des parties de **Warhammer 40,000 Apocalypse**.
 
-## Nouveautés de cette version
+| Élément | Valeur |
+|---|---|
+| Version | V87 |
+| Type | Application web progressive (PWA) |
+| Langue de l'interface | Français |
+| Déploiement web | GitHub Pages |
+| Dépôt source | [Julien515/apocalypse-companion](https://github.com/Julien515/apocalypse-companion) |
+| Application publiée | [julien515.github.io/apocalypse-companion](https://julien515.github.io/apocalypse-companion/) |
 
-- Hiérarchie de construction : **Armée → Détachements → Unités**.
-- Choix manuel du type de détachement par le joueur.
-- Détachements de base : Bataillon, Fer de Lance et Éclaireurs.
-- Détachements spéciaux : Avant-garde, Patrouille, Escadrille, Super-lourd, État-major suprême, Réseau de fortifications, Auxiliaire super-lourd et Ad Hoc.
-- Contrôles de composition minimum/maximum, limites d'exemplaires et rattachement des détachements spéciaux à un détachement de base.
-- Aptitudes de faction issues des pages 52–53 transmises, affichées sur les détachements lorsque la faction est reconnue.
-- Ordres par détachement et par tour : Avance, Assaut et Tir Ajusté.
-- Restrictions d'ordre connues : Escadrille = Avance ; Réseau de fortifications = Tir Ajusté.
-- Historique des ordres, phases de tour et notes de bataille.
-- Calcul de la puissance par détachement et par armée.
-- Export et import JSON des armées, détachements, unités, notes et historique des ordres.
+> Projet indépendant et non officiel. Warhammer 40,000 et les éléments associés sont la propriété de leurs ayants droit.
 
-## Installation sur GitHub Pages
+## Présentation
 
-1. Décompresser l'archive.
-2. Ouvrir le dépôt GitHub `Julien515/apocalypse-companion`.
-3. Remplacer les fichiers à la racine par ceux de cette archive (`index.html`, `style.css`, `app.js`, `sw.js`, `README.md`).
-4. **Conserver `catalogue-pdf.js`, `manifest.webmanifest`, `icon-192.png` et `icon-512.png`** : ils sont inclus dans l'archive pour faciliter un remplacement complet et préserver le catalogue.
-5. Commit les changements. GitHub Pages republiera le site.
-6. Sur iPhone, fermer l'ancien onglet Safari puis rouvrir le site pour charger le nouveau cache PWA.
+Apocalypse Companion regroupe les outils nécessaires à la préparation d'une armée et à l'accompagnement d'une partie :
 
-Site : https://julien515.github.io/apocalypse-companion/
+- gestion des armées, détachements et unités ;
+- consultation du catalogue de fiches techniques ;
+- configuration des effectifs et des équipements disponibles ;
+- calcul et suivi de la puissance (PR) ;
+- création de decks d'Atouts de Commandement ;
+- suivi des tours, phases, ordres, pertes et notes de bataille ;
+- consultation des règles spéciales et aptitudes communes.
 
-## Données et limites à connaître
+L'application fonctionne sur ordinateur, tablette et smartphone. Elle peut être installée comme PWA depuis un navigateur compatible.
 
-- Les anciennes unités enregistrées dans une armée sont conservées et migrées dans la rubrique « unités non affectées ». Il faut les affecter à un détachement et vérifier leur rôle tactique.
-- Les fiches ajoutées depuis les cinq nouveaux PDF disposent d'un rôle tactique confirmé par le symbole officiel. Les fiches plus anciennes sans symbole indexé restent « À définir » et doivent être vérifiées sur leur document de référence.
-- Les 203 nouvelles fiches conservent leur transcription intégrale ; le profil de base a été structuré lorsqu'il était lisible. Les profils d'armes et options ne sont pas encore tous convertis en champs séparés.
-- Les règles de détachement sont transcrites depuis les photographies fournies. Certaines règles détaillées (notamment les transports assignés, les Maîtres de Guerre, les ordres complets et les interactions spéciales) nécessitent encore les pages de référence correspondantes avant automatisation.
-- Les aptitudes de faction sont affichées comme aide de jeu. L'application ne résout pas automatiquement les effets de jeu ni les jets de dés.
-- Les données sont stockées dans `localStorage` sur l'appareil. Effacer les données du site ou changer de navigateur peut les supprimer : effectuer une sauvegarde du navigateur avant une mise à jour majeure.
+## Fonctionnalités
 
-Projet indépendant, non officiel. Warhammer 40,000 et ses éléments associés appartiennent à leurs ayants droit.
+### Construction d'armée
 
+La structure de données suit la hiérarchie **Armée → Détachements → Unités**.
 
-## Intégration Adepta Sororitas (première série)
-- 27 fiches françaises extraites de *Adepta Sororitas – Gardiennes de la Foi* (pages 2 à 28).
-- Fiche Sororitas Repressor enrichie depuis le PDF officiel anglais de 2 pages.
-- Les rôles tactiques des fiches Sororitas sont renseignés à partir du symbole imprimé sur chaque fiche et marqués comme validés.
-- Les profils de caractéristiques et les mots-clés sont structurés ; les transcriptions sources intégrales sont conservées.
-- Les armes/options des 27 fiches françaises restent à structurer et vérifier avant d'être présentées comme données complètes.
-- Lorsqu'une fiche possède un rôle tactique validé, l'ajout à un détachement utilise automatiquement ce rôle officiel.
+- Création et sélection d'une armée active.
+- Ajout et gestion des détachements depuis l'espace Préparation.
+- Catalogue d'unités avec recherche et filtres disponibles.
+- Contrôles de composition, quotas et limites intégrés à l'application.
+- Calcul de la puissance par détachement et pour l'armée.
+- Conservation des unités historiques qui nécessitent une réaffectation ou une vérification.
 
+### Configuration des unités — V87
 
-## Mise à jour v10 — nouvelles factions et rôles tactiques
-- Catalogue porté à 1 150 entrées.
-- 203 nouvelles fiches ajoutées depuis les PDF Adeptus Astartes, Adeptus Custodes, Adeptus Mechanicus, Agents of the Imperium et Astra Militarum.
-- Deux fiches déjà présentes ont reçu le rôle tactique confirmé par leur symbole officiel.
-- Les fiches ajoutées conservent le texte intégral de leur page source ; le profil de base est structuré lorsqu’il a pu être extrait sans ambiguïté. Les profils d’armes/options ne sont pas encore tous convertis en champs séparés.
-- La bibliothèque affiche le rôle tactique et son statut de confirmation.
+Chaque unité ajoutée à un détachement peut être modifiée depuis le récapitulatif de l'armée.
 
+- Modification de l'effectif lorsque la fiche comporte cette donnée.
+- Sélection des options d'équipement structurées dans le catalogue.
+- Enregistrement de la configuration dans les données locales de l'armée.
+- Actualisation du résumé et des valeurs de PR à partir des données disponibles.
+- Conservation des configurations dans les exports JSON pris en charge par l'application.
 
-## V86 — Création d’armée fluide (système hybride)
+Les options absentes ou insuffisamment structurées dans la source ne sont pas générées automatiquement. Une fiche incomplète doit être vérifiée dans son document de référence avant utilisation.
 
-- Création rapide d’une armée directement dans l’espace Préparation.
-- Sélection d’une armée active et ajout d’un détachement sans quitter la page.
-- Conservation du catalogue filtrable et de la configuration des unités.
-- Résumé de l’armée maintenu à portée de vue sur grand écran, replacé au-dessus du catalogue sur mobile.
-- Ajout d’une unité sans fenêtre d’alerte bloquante ; confirmation discrète dans l’interface.
-- Les règles de compatibilité, quotas et validations existantes restent en place.
-- Les données sont toujours enregistrées localement dans le navigateur.
+### Catalogue de fiches techniques
 
-## V87 — Configuration des unités depuis le récapitulatif
+- Recherche et filtrage par faction.
+- Consultation des profils, mots-clés, rôles tactiques et transcriptions disponibles.
+- Distinction entre rôles tactiques confirmés et propositions restant à vérifier.
+- Conservation du texte source lorsque l'extraction structurée est partielle.
 
-- Chaque unité déjà ajoutée à un détachement possède désormais un panneau « Modifier effectif et équipement » dans le récapitulatif.
-- Les choix d'effectif et les options structurées par la fiche source sont préchargés depuis la configuration enregistrée.
-- Le joueur peut ajuster les choix puis enregistrer ; le coût PR, l'effectif et l'équipement affichés dans l'armée sont actualisés.
-- Les choix sont conservés dans les données locales de l'armée et inclus dans les sauvegardes JSON existantes.
-- Les champs qui ne sont pas structurés dans la fiche source ne sont pas inventés ; les informations manquantes restent signalées.
-- Le numéro de cache du service worker passe à V87 pour éviter de conserver les anciens fichiers après mise à jour.
+La couverture et le niveau de structuration varient selon les fiches. La présence d'une transcription ne signifie pas que tous les profils, armes, options et aptitudes ont été vérifiés.
+
+### Détachements et ordres
+
+L'application prend en charge les détachements de base et plusieurs types de détachements spéciaux. Les contrôles de composition et les restrictions d'ordres sont appliqués selon les règles intégrées.
+
+Ordres disponibles : **Avance**, **Assaut** et **Tir Ajusté**. Les restrictions spécifiques à certains types de détachement sont signalées dans l'interface.
+
+### Decks d'Atouts de Commandement
+
+- Association d'un deck à une armée.
+- Construction d'un deck dans la limite de 30 cartes différentes, sans doublon.
+- Filtrage selon les restrictions de faction et de sous-faction connues.
+- Consultation des effets et des phases d'utilisation.
+- Gestion du tirage pendant la bataille selon les mécanismes intégrés.
+
+Les effets des cartes restent des références consultables : leur résolution en jeu demeure sous le contrôle du joueur.
+
+### Suivi de bataille
+
+- Suivi des tours et des phases.
+- Attribution et suivi des ordres par détachement.
+- Suivi des unités actives et des pertes sans suppression de la liste d'armée.
+- Rappels de règles, profils et aptitudes disponibles.
+- Notes et historique de bataille.
+- Outils de suivi des dégâts, pions Explosion, transports et objectifs selon les modules disponibles.
+
+## Principes de fonctionnement
+
+1. Les jets de dés sont effectués physiquement par les joueurs. L'application peut indiquer les dés à lancer et enregistrer les résultats saisis, mais ne génère aucun résultat aléatoire.
+2. Aucune action ni conséquence de règle n'est appliquée sans validation du joueur.
+3. Les données de construction d'armée sont distinctes du suivi temporaire d'une bataille.
+4. Les pertes en cours de partie ne suppriment pas les figurines de la liste d'armée.
+5. Les données absentes des sources ne sont pas remplacées par des valeurs supposées.
+
+## Architecture technique
+
+La version distribuée comprend une interface web statique et les ressources nécessaires au fonctionnement PWA.
+
+| Fichier | Responsabilité |
+|---|---|
+| `index.html` | Structure de l'interface et point d'entrée web |
+| `app.js` | Logique applicative côté navigateur |
+| `style.css` | Styles et mise en page responsive |
+| `sw.js` | Service worker et stratégie de cache |
+| `catalogue-pdf.js` | Catalogue de fiches techniques utilisé par l'interface web |
+| `catalogue.ts` | Données du catalogue dans la structure TypeScript |
+| `database.ts` | Accès et organisation des données |
+| `factions.ts` | Référentiel des factions |
+| `rules.ts` | Référentiel des règles |
+| `types.ts` | Types partagés |
+| `manifest.webmanifest` | Métadonnées d'installation PWA |
+| `icon-192.png`, `icon-512.png` | Icônes de l'application |
+
+Les fichiers d'une même archive constituent un ensemble cohérent et doivent être déployés dans la même version.
+
+## Installation et déploiement
+
+### Prérequis
+
+- Un dépôt GitHub configuré pour GitHub Pages.
+- Les droits d'écriture sur le dépôt.
+- Une copie de sauvegarde des données locales avant une mise à jour majeure.
+
+### Déploiement sur GitHub Pages
+
+1. Télécharger puis décompresser l'archive de la version souhaitée.
+2. Ouvrir le dépôt GitHub du projet.
+3. Copier le contenu du dossier `apocalypse-companion-main` à la racine du dépôt. Ne pas ajouter un niveau de dossier supplémentaire.
+4. Remplacer les fichiers de l'application par ceux de l'archive. Conserver l'ensemble des ressources fournies dans cette même archive.
+5. Vérifier les changements, puis créer un commit et le pousser sur la branche publiée par GitHub Pages.
+6. Attendre la fin du déploiement et ouvrir l'URL de l'application.
+7. Si une ancienne version reste en cache, fermer puis rouvrir l'application ou actualiser les données du site dans le navigateur.
+
+### Installation sur iOS
+
+Ouvrir l'application dans Safari, utiliser la commande **Partager**, puis **Sur l'écran d'accueil**. Le libellé peut varier selon la version d'iOS.
+
+## Données locales et sauvegardes
+
+Les armées, decks et données de bataille sont stockés localement dans le navigateur, notamment via `localStorage`. Ils ne sont pas automatiquement synchronisés entre plusieurs appareils.
+
+- Exporter régulièrement les données avec les fonctions de sauvegarde de l'application.
+- Conserver les fichiers JSON d'export dans un emplacement distinct de l'appareil.
+- Effectuer une sauvegarde avant toute mise à jour importante ou opération de nettoyage du navigateur.
+- Ne pas effacer les données du site avant d'avoir vérifié qu'une sauvegarde exploitable est disponible.
+
+## Qualité et limites des données
+
+Le catalogue agrège des transcriptions et des données structurées provenant de documents de référence. Le niveau de complétude varie d'une fiche à l'autre.
+
+- Certaines fiches disposent d'un profil de caractéristiques structuré, d'autres conservent principalement leur transcription source.
+- Les profils d'armes, aptitudes, options d'équipement, coûts et règles de transport peuvent nécessiter une structuration ou une vérification complémentaire.
+- Les rôles tactiques proposés automatiquement ne doivent pas être considérés comme confirmés sans indication de validation.
+- Les règles de composition et interactions spéciales doivent être confrontées aux documents de référence applicables.
+
+L'application constitue un outil d'organisation et d'aide au suivi ; elle ne remplace pas les documents de règles officiels.
+
+## Licence et propriété intellectuelle
+
+Ce projet est indépendant et n'est pas affilié à Games Workshop. Les marques, univers, illustrations et contenus Warhammer 40,000 restent la propriété de leurs détenteurs respectifs. Les données de référence sont utilisées pour un outil personnel d'aide au jeu ; vérifier les droits applicables avant toute redistribution de contenus tiers.
