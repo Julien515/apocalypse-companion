@@ -104,3 +104,12 @@ Les rôles déjà vérifiés à partir des symboles officiels sont conservés. L
 **Limites connues :** cette passe est une structuration automatique prudente, pas une validation visuelle intégrale des 1 498 fiches. Les profils non structurés, PR manquants, tableaux extraits en colonnes séparées et options complexes nécessitent encore un contrôle PDF ciblé. Ne pas considérer les champs marqués comme automatiquement structurés comme une certification officielle.
 
 **Publication GitHub Pages :** téléverser le contenu du dossier `apocalypse-companion-main` à la racine du dépôt, puis effectuer un commit.
+
+
+## V86 — Création d’armée fluide
+1. Remplacez les fichiers du dépôt par le contenu de cette archive.
+2. Conservez les fichiers de données et de sauvegarde existants.
+3. Publiez le dépôt GitHub Pages comme d’habitude.
+4. Rechargez l’application ; la version des fichiers CSS/JS est passée à V86 pour éviter le cache.
+
+La création guidée se trouve dans l’onglet « Préparation ». Les anciens écrans de gestion des armées restent accessibles dans « Mes armées ».

@@ -54,3 +54,14 @@ Projet indépendant, non officiel. Warhammer 40,000 et ses éléments associés 
 - Deux fiches déjà présentes ont reçu le rôle tactique confirmé par leur symbole officiel.
 - Les fiches ajoutées conservent le texte intégral de leur page source ; le profil de base est structuré lorsqu’il a pu être extrait sans ambiguïté. Les profils d’armes/options ne sont pas encore tous convertis en champs séparés.
 - La bibliothèque affiche le rôle tactique et son statut de confirmation.
+
+
+## V86 — Création d’armée fluide (système hybride)
+
+- Création rapide d’une armée directement dans l’espace Préparation.
+- Sélection d’une armée active et ajout d’un détachement sans quitter la page.
+- Conservation du catalogue filtrable et de la configuration des unités.
+- Résumé de l’armée maintenu à portée de vue sur grand écran, replacé au-dessus du catalogue sur mobile.
+- Ajout d’une unité sans fenêtre d’alerte bloquante ; confirmation discrète dans l’interface.
+- Les règles de compatibilité, quotas et validations existantes restent en place.
+- Les données sont toujours enregistrées localement dans le navigateur.
