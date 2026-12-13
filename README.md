@@ -4,7 +4,7 @@ Application web progressive (PWA) dédiée à la préparation d'armées et au su
 
 | Élément | Valeur |
 |---|---|
-| Version | V90 |
+| Version | V91 |
 | Type | Application web progressive (PWA) |
 | Langue de l'interface | Français |
 | Déploiement web | GitHub Pages |
@@ -39,6 +39,21 @@ L'application fonctionne sur ordinateur, tablette et smartphone. Elle peut être
 - Persistance locale et inclusion dans l’export / import JSON.
 
 Les estimations affichées ne constituent pas une résolution de règles : elles dépendent des effectifs et caractéristiques saisis. Aucun jet de dé, test, sauvegarde ou action de jeu n’est automatisé.
+
+## Version V91 — audit de couverture de la base de données
+
+- Indicateurs de présence des profils, armes, aptitudes, PR, rôles confirmés et références de page.
+- Tableau de couverture par faction, avec accès direct au filtre correspondant.
+- Filtres de contrôle pour isoler les fiches à vérifier et les champs structurés absents.
+- Conservation des transcriptions sources : aucune valeur ou règle absente n’est générée automatiquement.
+- Profils personnalisés exclus des indicateurs de couverture des fiches de référence.
+
+Les indicateurs décrivent la structure disponible dans le catalogue. Ils ne certifient pas l’exactitude réglementaire d’une fiche ; la transcription et le PDF d’origine restent les références de vérification.
+
+## Version V89 — optimisation de la construction d’armée
+
+- Suivi manuel de l’état des unités, des effectifs, des dégâts et des capacités utilisées.
+- Persistance locale et intégration dans les sauvegardes JSON.
 
 ## Version V89 — optimisation de la construction d’armée
 
@@ -183,8 +198,13 @@ L'application constitue un outil d'organisation et d'aide au suivi ; elle ne rem
 Ce projet est indépendant et n'est pas affilié à Games Workshop. Les marques, univers, illustrations et contenus Warhammer 40,000 restent la propriété de leurs détenteurs respectifs. Les données de référence sont utilisées pour un outil personnel d'aide au jeu ; vérifier les droits applicables avant toute redistribution de contenus tiers.
 
 
-## Suivi des unités en bataille (V90)
+## Suivi des unités en bataille (V91)
 
 Le tableau de bataille propose un suivi manuel par unité : effectif initial, points de vie par figurine, dégâts enregistrés, état tactique, notes et capacités marquées comme utilisées. Les valeurs restantes sont des estimations calculées à partir des valeurs saisies ; elles ne résolvent aucune règle et ne remplacent pas les décisions des joueurs. Une unité marquée détruite est retirée de la partie en cours sans être supprimée de la liste d’armée. Le suivi est stocké localement et inclus dans les sauvegardes JSON exportées.
 
 Aucun jet de dé, test, sauvegarde ou résolution d’action n’est automatisé. Les joueurs effectuent physiquement les jets et saisissent les résultats utiles.
+
+
+## V91 — Audit de couverture des fiches
+
+La version 91 ajoute une vue d’audit de la base de données : indicateurs de présence des profils, armes, aptitudes, rangs de puissance, rôles confirmés et références de page ; synthèse par faction ; filtres pour retrouver les fiches à vérifier. Les transcriptions sources restent conservées. L’absence d’un champ structuré est signalée comme un point à contrôler et n’est pas interprétée comme une règle inexistante. Les profils personnalisés ne sont pas inclus dans les statistiques de couverture.
