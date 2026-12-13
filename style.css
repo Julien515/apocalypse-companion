@@ -457,3 +457,7 @@
 .battle-context-rules{margin-top:14px;padding-top:10px;border-top:1px solid var(--border)}
 .battle-context-rules summary{cursor:pointer;font-weight:650}
 .battle-context-rules p{line-height:1.55}
+
+/* V93 — gestion du terrain */
+.terrain-manager{margin:14px 0}.terrain-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}.terrain-form label{display:block;font-size:.9rem;font-weight:650}.terrain-form input,.terrain-form select,.terrain-form textarea{display:block;width:100%;margin-top:5px}.terrain-form label:nth-child(4),.terrain-form button{grid-column:1/-1}.terrain-list{display:grid;gap:8px;margin-top:14px}.terrain-entry{border:1px solid var(--line,#ccc);border-radius:10px;padding:11px;background:var(--surface,#fff)}.terrain-entry-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.terrain-entry-head small{display:block;color:var(--muted);margin-top:3px}.terrain-entry p{margin:8px 0 0;white-space:pre-wrap}.terrain-reference{border-top:1px solid var(--line,#ccc);margin-top:14px;padding-top:12px}.terrain-reference summary{cursor:pointer;font-weight:700}.terrain-reference ul{padding-left:20px;line-height:1.5}.terrain-reference li{margin:5px 0}
+@media(max-width:600px){.terrain-form{grid-template-columns:1fr}.terrain-form label:nth-child(4),.terrain-form button{grid-column:auto}}

@@ -4,7 +4,7 @@ Application web progressive (PWA) dédiée à la préparation d'armées et au su
 
 | Élément | Valeur |
 |---|---|
-| Version | V92 |
+| Version | V93 |
 | Type | Application web progressive (PWA) |
 | Langue de l'interface | Français |
 | Déploiement web | GitHub Pages |
@@ -39,6 +39,14 @@ L'application fonctionne sur ordinateur, tablette et smartphone. Elle peut être
 - Persistance locale et inclusion dans l’export / import JSON.
 
 Les estimations affichées ne constituent pas une résolution de règles : elles dépendent des effectifs et caractéristiques saisis. Aucun jet de dé, test, sauvegarde ou action de jeu n’est automatisé.
+
+## Version V93 — gestion du terrain
+
+- Registre des éléments de terrain associé à l’armée suivie : nom, catégorie, état d’utilisation et notes.
+- Ajout et suppression des éléments sans modifier les données des unités.
+- Rappel consultable des règles de Terrain défendable déjà présentes dans les références intégrées.
+- Conservation locale et inclusion des éléments de terrain dans les sauvegardes JSON.
+- Les catégories servent au classement : aucun effet de jeu, couvert, visibilité ou mouvement n’est calculé automatiquement. Les joueurs appliquent les règles de leur partie et confirment leurs décisions.
 
 ## Version V92 — assistant de bataille contextuel
 

@@ -1,15 +1,19 @@
+## V93 — gestion du terrain
+
+Après déploiement, ouvrir l’onglet Bataille puis « Gestion du terrain ». Ajouter un élément en renseignant son nom, sa catégorie, son état d’utilisation et, si nécessaire, des notes. Les entrées sont enregistrées localement pour l’armée sélectionnée et sont incluses dans l’export JSON. La suppression d’une entrée ne modifie aucune unité. Le registre ne calcule pas les effets de couvert, de visibilité ou de mouvement.
+
 # Guide de livraison et de déploiement
 
 **Projet :** Apocalypse Companion  
-**Version documentée :** V92  
+**Version documentée :** V93  
 **Cible principale :** GitHub Pages  
 **Format :** application web progressive (PWA)
 
 Ce document décrit la procédure de mise à jour du dépôt, les fichiers livrés et les points de contrôle à effectuer après déploiement.
 
-## 1. Contenu de la livraison V92
+## 1. Contenu de la livraison V93
 
-La V92 ajoute un assistant de bataille contextuel qui adapte les rappels, compteurs et accès rapides à l’étape active. La V91 conserve son audit de couverture de la base de données, sa synthèse par faction et ses filtres de contrôle des champs structurés. Les transcriptions sources sont conservées et aucune donnée absente n’est générée automatiquement.
+La V93 ajoute un registre local des éléments de terrain, associé à l’armée suivie, avec notes, état d’utilisation et rappel des règles de Terrain défendable. Les entrées sont incluses dans les sauvegardes JSON. Les effets de terrain ne sont pas automatisés. La V92 ajoute un assistant de bataille contextuel qui adapte les rappels, compteurs et accès rapides à l’étape active. La V91 conserve son audit de couverture de la base de données, sa synthèse par faction et ses filtres de contrôle des champs structurés. Les transcriptions sources sont conservées et aucune donnée absente n’est générée automatiquement.
 
 
 Les fonctions de préparation d’armée, de configuration des unités et de suivi de bataille des versions précédentes sont conservées.
