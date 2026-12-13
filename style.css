@@ -414,3 +414,13 @@
 .saved-unit-editor .primary{width:100%;margin-top:8px;padding:9px;font-size:11px}
 .saved-unit-editor .unit-config-meta{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin:7px 0}
 .saved-unit-editor select{padding:9px;font-size:12px}
+
+
+/* V89 — progression dynamique et actions rapides de composition */
+.flow-steps span.done{color:#8fcca4;border-color:rgba(105,174,128,.55);background:rgba(105,174,128,.09)}
+.flow-steps span.active{box-shadow:0 0 0 2px rgba(190,157,91,.12)}
+.overview-unit-actions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.overview-unit-actions .textbutton{font-size:10px;padding:3px 5px}
+.overview-unit{align-items:flex-start}
+.saved-unit-editor{scroll-margin-top:90px}
+@media(max-width:480px){.overview-unit-actions{flex-direction:row;gap:8px}.overview-unit-actions .textbutton{font-size:11px}}

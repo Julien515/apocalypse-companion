@@ -4,7 +4,7 @@ Application web progressive (PWA) dédiée à la préparation d'armées et au su
 
 | Élément | Valeur |
 |---|---|
-| Version | V87 |
+| Version | V89 |
 | Type | Application web progressive (PWA) |
 | Langue de l'interface | Français |
 | Déploiement web | GitHub Pages |
@@ -27,6 +27,14 @@ Apocalypse Companion regroupe les outils nécessaires à la préparation d'une a
 
 L'application fonctionne sur ordinateur, tablette et smartphone. Elle peut être installée comme PWA depuis un navigateur compatible.
 
+## Version V89 — optimisation de la construction d’armée
+
+- Indicateur de progression dynamique entre création, détachements, unités et vérification.
+- Synchronisation du filtre de faction avec l’armée sélectionnée dans l’espace de préparation.
+- Duplication rapide d’une unité configurée depuis le récapitulatif, avec conservation de ses options et de son effectif.
+- Contrôle du quota de rôle avant duplication.
+- Conservation de la structure de données et des sauvegardes locales existantes.
+
 ## Fonctionnalités
 
 ### Construction d'armée
@@ -40,7 +48,7 @@ La structure de données suit la hiérarchie **Armée → Détachements → Unit
 - Calcul de la puissance par détachement et pour l'armée.
 - Conservation des unités historiques qui nécessitent une réaffectation ou une vérification.
 
-### Configuration des unités — V87
+### Configuration des unités — V89
 
 Chaque unité ajoutée à un détachement peut être modifiée depuis le récapitulatif de l'armée.
 
