@@ -4,7 +4,7 @@ Application web progressive (PWA) dédiée à la préparation d'armées et au su
 
 | Élément | Valeur |
 |---|---|
-| Version | V93 |
+| Version | V94 |
 | Type | Application web progressive (PWA) |
 | Langue de l'interface | Français |
 | Déploiement web | GitHub Pages |
@@ -39,6 +39,16 @@ L'application fonctionne sur ordinateur, tablette et smartphone. Elle peut être
 - Persistance locale et inclusion dans l’export / import JSON.
 
 Les estimations affichées ne constituent pas une résolution de règles : elles dépendent des effectifs et caractéristiques saisis. Aucun jet de dé, test, sauvegarde ou action de jeu n’est automatisé.
+
+## Version V94 — sauvegarde, restauration et historique local
+
+- Export JSON étendu à l’ensemble des espaces de données applicatifs préfixés `ac_`, notamment armées, profils personnalisés, suivi de bataille, terrain et notes.
+- Import compatible avec les sauvegardes historiques et le nouveau format complet.
+- Validation du fichier et de la structure des armées avant remplacement des données locales.
+- Création d’une copie locale de sécurité avant chaque import, avec commande de restauration du dernier état pré-import.
+- Journal local limité aux 150 dernières opérations de persistance, avec date, espace de données et taille indicative. Le journal ne conserve pas de copie des valeurs précédentes.
+
+L’export JSON reste nécessaire pour conserver une copie indépendante ou transférer les données vers un autre appareil. La copie pré-import est stockée dans le navigateur courant et ne remplace pas un export externe.
 
 ## Version V93 — gestion du terrain
 
