@@ -404,3 +404,13 @@
 #builderLayout{grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:14px}.builder-left{min-width:0}.builder-right{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto}.builder-left>.card:first-child{display:none}.builder-left>.card:nth-child(3){padding:13px}.builder-left>.card:nth-child(3)>p:first-of-type{display:none}#unitSearch{font-size:16px}.catalogcount{font-weight:700;color:var(--gold)}.unitcard{transition:border-color .15s,transform .15s}.unitcard:focus-within{border-color:var(--gold)}.unitcard .unithead{align-items:center}.unitcard .unithead h3{margin:4px 0}.unitcard .addunit{min-width:88px}.unitcard details{margin-top:8px}.overview-heading{position:sticky;top:0;background:var(--panel);z-index:1;padding-bottom:8px}
 @media(max-width:850px){.builder-flow-head{display:block}.flow-steps{justify-content:flex-start;margin-top:10px}#builderLayout{grid-template-columns:1fr}.builder-right{position:static;max-height:none;order:-1}.flow-create-grid,.flow-detachment-grid{grid-template-columns:1fr 1fr}.flow-create-action{grid-column:1/-1}.flow-create-action button{width:100%}}
 @media(max-width:480px){.builder-flow{padding:12px}.flow-create-grid,.flow-detachment-grid{grid-template-columns:1fr}.flow-create-action{grid-column:auto}.flow-steps{gap:4px}.flow-steps span{font-size:9px;padding:5px 7px}.builder-right{order:-1}}
+
+/* V87 — édition directe des unités déjà ajoutées à l'armée */
+.saved-unit-editor{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
+.saved-unit-editor>summary{cursor:pointer;color:var(--gold);font-size:11px;font-weight:800;padding:3px 0}
+.saved-unit-editor .unit-config-group{margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
+.saved-unit-editor .unit-config-group label{display:flex;align-items:flex-start;gap:7px;font-size:11px;margin:7px 0}
+.saved-unit-editor input[type=checkbox],.saved-unit-editor input[type=radio]{width:auto;flex:0 0 auto;margin:2px 0;accent-color:var(--gold)}
+.saved-unit-editor .primary{width:100%;margin-top:8px;padding:9px;font-size:11px}
+.saved-unit-editor .unit-config-meta{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin:7px 0}
+.saved-unit-editor select{padding:9px;font-size:12px}

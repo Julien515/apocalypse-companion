@@ -113,3 +113,9 @@ Les rôles déjà vérifiés à partir des symboles officiels sont conservés. L
 4. Rechargez l’application ; la version des fichiers CSS/JS est passée à V86 pour éviter le cache.
 
 La création guidée se trouve dans l’onglet « Préparation ». Les anciens écrans de gestion des armées restent accessibles dans « Mes armées ».
+
+## V87 — Configuration directe des unités
+
+Cette version ajoute un panneau de modification à chaque unité présente dans le récapitulatif de l'armée. Déplier « Modifier effectif et équipement », ajuster les choix proposés par la fiche, puis cliquer sur « Enregistrer la configuration ». Les PR et le résumé de l'unité sont recalculés à partir des données structurées disponibles.
+
+Les options absentes ou insuffisamment structurées dans la base ne sont pas reconstituées automatiquement. Vérifier les fiches signalées comme incomplètes avant d'utiliser leurs options en partie.

@@ -65,3 +65,12 @@ Projet indépendant, non officiel. Warhammer 40,000 et ses éléments associés 
 - Ajout d’une unité sans fenêtre d’alerte bloquante ; confirmation discrète dans l’interface.
 - Les règles de compatibilité, quotas et validations existantes restent en place.
 - Les données sont toujours enregistrées localement dans le navigateur.
+
+## V87 — Configuration des unités depuis le récapitulatif
+
+- Chaque unité déjà ajoutée à un détachement possède désormais un panneau « Modifier effectif et équipement » dans le récapitulatif.
+- Les choix d'effectif et les options structurées par la fiche source sont préchargés depuis la configuration enregistrée.
+- Le joueur peut ajuster les choix puis enregistrer ; le coût PR, l'effectif et l'équipement affichés dans l'armée sont actualisés.
+- Les choix sont conservés dans les données locales de l'armée et inclus dans les sauvegardes JSON existantes.
+- Les champs qui ne sont pas structurés dans la fiche source ne sont pas inventés ; les informations manquantes restent signalées.
+- Le numéro de cache du service worker passe à V87 pour éviter de conserver les anciens fichiers après mise à jour.
