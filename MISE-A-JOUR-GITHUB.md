@@ -1,13 +1,13 @@
 # Guide de livraison et de déploiement
 
 **Projet :** Apocalypse Companion  
-**Version documentée :** V89  
+**Version documentée :** V90  
 **Cible principale :** GitHub Pages  
 **Format :** application web progressive (PWA)
 
 Ce document décrit la procédure de mise à jour du dépôt, les fichiers livrés et les points de contrôle à effectuer après déploiement.
 
-## 1. Contenu de la livraison V89
+## 1. Contenu de la livraison V90
 
 La V89 améliore le flux de création d’armée : progression dynamique, synchronisation du filtre de faction et duplication d’unités configurées avec contrôle des quotas. Les données existantes et les mécanismes de configuration sont conservés.
 
@@ -39,11 +39,11 @@ Ne pas mélanger des fichiers provenant de versions différentes : les scripts, 
 ## 3. Procédure de déploiement GitHub Pages
 
 1. Exporter une sauvegarde JSON des armées, decks et données de bataille présentes dans le navigateur.
-2. Télécharger et décompresser l'archive V89.
+2. Télécharger et décompresser l'archive V90.
 3. Ouvrir le dépôt `Julien515/apocalypse-companion`.
 4. Copier le contenu du dossier `apocalypse-companion-main` à la racine du dépôt, sans créer de sous-dossier supplémentaire.
 5. Vérifier que les fichiers du catalogue, le manifeste PWA, les icônes et le service worker sont présents.
-6. Examiner le diff Git, puis créer un commit explicite (par exemple `Release V89 – army builder workflow`).
+6. Examiner le diff Git, puis créer un commit explicite (par exemple `Release V90 – battle unit tracking`).
 7. Pousser les modifications sur la branche configurée pour GitHub Pages.
 8. Attendre la fin du workflow de publication avant d'effectuer les tests fonctionnels.
 
@@ -112,3 +112,8 @@ Les jalons ci-dessous décrivent les évolutions de données documentées dans l
 - Dépôt source : https://github.com/Julien515/apocalypse-companion
 - Application : https://julien515.github.io/apocalypse-companion/
 - Documentation générale : `README.md`
+
+
+## Mise à jour V90 — suivi des unités
+
+La V90 ajoute un suivi manuel par unité. Après déploiement, ouvrir l’onglet Bataille puis la section « Suivi des unités — Dégâts ». Les effectifs, PV par figurine, dégâts, états, notes et capacités utilisées sont modifiables manuellement. Les sauvegardes JSON exportées depuis cette version incluent le suivi des unités ; l’import d’une ancienne sauvegarde reste compatible et initialise ce suivi à vide.

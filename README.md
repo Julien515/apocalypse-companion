@@ -4,7 +4,7 @@ Application web progressive (PWA) dédiée à la préparation d'armées et au su
 
 | Élément | Valeur |
 |---|---|
-| Version | V89 |
+| Version | V90 |
 | Type | Application web progressive (PWA) |
 | Langue de l'interface | Français |
 | Déploiement web | GitHub Pages |
@@ -26,6 +26,19 @@ Apocalypse Companion regroupe les outils nécessaires à la préparation d'une a
 - consultation des règles spéciales et aptitudes communes.
 
 L'application fonctionne sur ordinateur, tablette et smartphone. Elle peut être installée comme PWA depuis un navigateur compatible.
+
+
+## Version V90 — suivi détaillé des unités en bataille
+
+- Saisie de l’effectif initial et des points de vie par figurine.
+- Enregistrement manuel des dégâts et estimation des figurines / PV restants à partir des valeurs renseignées.
+- États tactiques sélectionnables : normal, réserve, hors de commandement ou retirée temporairement.
+- Notes libres pour consigner des effets temporaires et rappels.
+- Cases à cocher pour suivre les capacités déclarées comme utilisées.
+- Réinitialisation individuelle du suivi et marquage d’une unité comme détruite sans la supprimer de la liste d’armée.
+- Persistance locale et inclusion dans l’export / import JSON.
+
+Les estimations affichées ne constituent pas une résolution de règles : elles dépendent des effectifs et caractéristiques saisis. Aucun jet de dé, test, sauvegarde ou action de jeu n’est automatisé.
 
 ## Version V89 — optimisation de la construction d’armée
 
@@ -168,3 +181,10 @@ L'application constitue un outil d'organisation et d'aide au suivi ; elle ne rem
 ## Licence et propriété intellectuelle
 
 Ce projet est indépendant et n'est pas affilié à Games Workshop. Les marques, univers, illustrations et contenus Warhammer 40,000 restent la propriété de leurs détenteurs respectifs. Les données de référence sont utilisées pour un outil personnel d'aide au jeu ; vérifier les droits applicables avant toute redistribution de contenus tiers.
+
+
+## Suivi des unités en bataille (V90)
+
+Le tableau de bataille propose un suivi manuel par unité : effectif initial, points de vie par figurine, dégâts enregistrés, état tactique, notes et capacités marquées comme utilisées. Les valeurs restantes sont des estimations calculées à partir des valeurs saisies ; elles ne résolvent aucune règle et ne remplacent pas les décisions des joueurs. Une unité marquée détruite est retirée de la partie en cours sans être supprimée de la liste d’armée. Le suivi est stocké localement et inclus dans les sauvegardes JSON exportées.
+
+Aucun jet de dé, test, sauvegarde ou résolution d’action n’est automatisé. Les joueurs effectuent physiquement les jets et saisissent les résultats utiles.
